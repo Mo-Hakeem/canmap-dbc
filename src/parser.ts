@@ -1,0 +1,124 @@
+export interface DbcSignal {
+  name: string;
+  multiplexer?: string;
+  startBit: number;
+  bitLen: number;
+  endian: 'Motorola' | 'Intel';
+  signed: boolean;
+  scale: number;
+  offset: number;
+  min: number;
+  max: number;
+  unit: string;
+  receivers: string[];
+  comment?: string;
+  values?: { val: number; label: string }[];
+}
+
+export interface DbcMessage {
+  id: number;
+  isExtended: boolean;
+  name: string;
+  dlc: number;
+  transmitter: string;
+  comment?: string;
+  signals: DbcSignal[];
+}
+
+export interface ParsedDbc {
+  version?: string;
+  ecus: string[];
+  messages: DbcMessage[];
+}
+
+export function parseDbc(text: string): ParsedDbc {
+  const lines = text.split(/\r?\n/);
+  let version: string | undefined;
+  const ecus: string[] = [];
+  const messages: DbcMessage[] = [];
+  const msgMap = new Map<number, DbcMessage>();
+  let curMsg: DbcMessage | null = null;
+
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+
+    const verM = /^VERSION\s+"([^"]*)"/.exec(trimmed);
+    if (verM) { version = verM[1]; continue; }
+
+    const buM = /^BU_:\s*(.*)$/.exec(trimmed);
+    if (buM) {
+      for (const n of buM[1].split(/\s+/)) if (n) ecus.push(n);
+      continue;
+    }
+
+    const boM = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
+    if (boM) {
+      const rawId = parseInt(boM[1], 10);
+      const isExtended = (rawId & 0x80000000) !== 0;
+      const id = isExtended ? (rawId & 0x1fffffff) >>> 0 : rawId;
+      curMsg = {
+        id,
+        isExtended,
+        name: boM[2],
+        dlc: parseInt(boM[3], 10),
+        transmitter: boM[4],
+        signals: [],
+      };
+      messages.push(curMsg);
+      msgMap.set(rawId, curMsg);
+      continue;
+    }
+
+    const sgM = /^SG_\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:(M|m\d+)\s+)?:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]+)\|([^\]]+)\]\s*"([^"]*)"\s*(.*)$/.exec(trimmed);
+    if (sgM && curMsg) {
+      curMsg.signals.push({
+        name: sgM[1],
+        multiplexer: sgM[2] || undefined,
+        startBit: parseInt(sgM[3], 10),
+        bitLen: parseInt(sgM[4], 10),
+        endian: sgM[5] === '0' ? 'Motorola' : 'Intel',
+        signed: sgM[6] === '-',
+        scale: parseFloat(sgM[7]),
+        offset: parseFloat(sgM[8]),
+        min: parseFloat(sgM[9]),
+        max: parseFloat(sgM[10]),
+        unit: sgM[11],
+        receivers: sgM[12].split(',').map((s) => s.trim()).filter(Boolean),
+      });
+      continue;
+    }
+
+    const valM = /^VAL_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
+    if (valM) {
+      const msg = msgMap.get(parseInt(valM[1], 10));
+      const sig = msg?.signals.find((s) => s.name === valM[2]);
+      if (sig) {
+        const entries: { val: number; label: string }[] = [];
+        const re = /(-?\d+)\s+"([^"]*)"/g;
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(valM[3])) !== null) {
+          entries.push({ val: parseInt(m[1], 10), label: m[2] });
+        }
+        sig.values = entries;
+      }
+      continue;
+    }
+
+    const cmMsgM = /^CM_\s+BO_\s+(\d+)\s+"([^"]*)"\s*;/.exec(trimmed);
+    if (cmMsgM) {
+      const msg = msgMap.get(parseInt(cmMsgM[1], 10));
+      if (msg) msg.comment = cmMsgM[2];
+      continue;
+    }
+
+    const cmSigM = /^CM_\s+SG_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+"([^"]*)"\s*;/.exec(trimmed);
+    if (cmSigM) {
+      const msg = msgMap.get(parseInt(cmSigM[1], 10));
+      const sig = msg?.signals.find((s) => s.name === cmSigM[2]);
+      if (sig) sig.comment = cmSigM[3];
+    }
+  }
+
+  return { version, ecus, messages };
+}

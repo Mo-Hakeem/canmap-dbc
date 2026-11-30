@@ -1,0 +1,279 @@
+import { ParsedDbc } from './parser';
+
+export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string): string {
+  const payload = JSON.stringify({ fileName, ...parsed }).replace(/<\//g, '<\\/');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<style>
+  :root { color-scheme: dark light; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    font-size: 12px;
+    background: var(--vscode-editor-background, #1e1e1e);
+    color: var(--vscode-editor-foreground, #d4d4d4);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mono { font-family: var(--vscode-editor-font-family, 'Cascadia Code', Consolas, monospace); }
+  #toolbar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 8px 12px; background: var(--vscode-editorWidget-background, #252526);
+    border-bottom: 1px solid var(--vscode-panel-border, #3c3c3c); flex: 0 0 auto;
+  }
+  #title { font-weight: 600; font-size: 13px; margin-right: 4px; }
+  input[type="text"], button {
+    background: var(--vscode-input-background, #3c3c3c); color: var(--vscode-input-foreground, #d4d4d4);
+    border: 1px solid var(--vscode-input-border, #555); padding: 3px 8px; border-radius: 3px; font: inherit;
+  }
+  input[type="text"] { width: 220px; }
+  button { cursor: pointer; }
+  button:hover { filter: brightness(1.15); }
+  .right { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
+  #tabs {
+    display: flex; gap: 2px; padding: 6px 12px 0;
+    background: var(--vscode-editorWidget-background, #252526);
+    border-bottom: 1px solid var(--vscode-panel-border, #3c3c3c); flex: 0 0 auto;
+  }
+  .tab {
+    padding: 6px 12px; border: 1px solid transparent; border-bottom: none;
+    border-radius: 4px 4px 0 0; background: transparent;
+    color: var(--vscode-descriptionForeground, #999); cursor: pointer;
+  }
+  .tab.active {
+    background: var(--vscode-editor-background, #1e1e1e); color: #fff;
+    border-color: var(--vscode-panel-border, #3c3c3c); font-weight: 600;
+  }
+  .badge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 8px; font-size: 10px; background: rgba(128,128,128,0.22); }
+  #content { flex: 1 1 auto; overflow: auto; padding: 12px; }
+  .card {
+    background: var(--vscode-editorWidget-background, #252526);
+    border: 1px solid var(--vscode-panel-border, #3c3c3c);
+    border-radius: 5px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--vscode-panel-border, #2d2d2d); vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--vscode-editorWidget-background, #252526); color: #aaa; font-size: 11px; }
+  .num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sec-name { color: var(--vscode-symbolIcon-structForeground, #c586c0); font-weight: 600; }
+  .val-hex { color: var(--vscode-textLink-foreground, #569cd6); }
+  .val-num { color: var(--vscode-debugTokenExpression-number, #b5cea8); }
+  .pill { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; background: rgba(86,156,214,0.16); color: #9cdcfe; }
+  .bit-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top: 6px; max-width: 680px; }
+  .bit-cell { padding: 3px 4px; border-radius: 3px; font-size: 10px; text-align: center; background: rgba(86,156,214,0.16); border: 1px solid rgba(86,156,214,0.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bit-empty { background: rgba(128,128,128,0.08); border: 1px dashed rgba(128,128,128,0.25); color: #777; }
+  .copyable { cursor: pointer; }
+  .copyable:hover { text-decoration: underline; }
+  .muted { color: var(--vscode-descriptionForeground, #888); }
+  #toast {
+    position: fixed; bottom: 18px; right: 18px; padding: 4px 10px;
+    background: var(--vscode-notifications-background, #333); color: #fff;
+    border: 1px solid var(--vscode-focusBorder, #007fd4); border-radius: 3px;
+    font-size: 11px; opacity: 0; pointer-events: none; transition: opacity 0.15s;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <span id="title" class="mono"></span>
+  <input id="search" type="text" placeholder="Filter messages, signals, ECUs...">
+  <span class="right">
+    <button id="expHeaderBtn" type="button">Export C Header</button>
+    <button id="expCsvBtn" type="button">Export CSV</button>
+    <button id="openRawBtn" type="button">Open Raw Text</button>
+  </span>
+</div>
+<div id="tabs"></div>
+<div id="content"></div>
+<div id="toast"></div>
+
+<script>
+const vscode = typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : null;
+let DATA = ${payload};
+let activeTab = 'messages';
+let collapsedMsgs = new Set();
+
+const titleEl = document.getElementById('title');
+const searchEl = document.getElementById('search');
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+const toastEl = document.getElementById('toast');
+
+function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function showToast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1400);
+}
+
+function renderTabs() {
+  const sigCount = DATA.messages.reduce((a, m) => a + m.signals.length, 0);
+  const tabs = [
+    { id: 'messages', label: 'Messages', count: DATA.messages.length },
+    { id: 'signals', label: 'All Signals', count: sigCount },
+    { id: 'ecus', label: 'ECUs', count: DATA.ecus.length },
+  ];
+  tabsEl.innerHTML = tabs.map(t =>
+    '<button class="tab' + (activeTab === t.id ? ' active' : '') + '" data-tab="' + t.id + '">' +
+      esc(t.label) + '<span class="badge">' + t.count + '</span>' +
+    '</button>'
+  ).join('');
+}
+
+function renderMessages(q) {
+  const rows = DATA.messages.filter(m =>
+    !q || m.name.toLowerCase().includes(q) || m.transmitter.toLowerCase().includes(q) ||
+    ('0x' + m.id.toString(16)).toLowerCase().includes(q) ||
+    m.signals.some(s => s.name.toLowerCase().includes(q))
+  );
+  let html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+    '<span class="muted">CAN Messages (' + rows.length + ')</span>' +
+    '<span style="display:inline-flex;gap:6px;"><button id="expAllBtn" type="button">Expand All</button><button id="colAllBtn" type="button">Collapse All</button></span>' +
+  '</div>';
+  for (const m of rows.slice(0, 250)) {
+    const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
+    const isCol = collapsedMsgs.has(m.id + ':' + m.name);
+    const byteSlots = Array.from({ length: Math.min(8, m.dlc) }, () => []);
+    for (const s of m.signals) {
+      const sb = Math.floor(s.startBit / 8);
+      const eb = Math.min(7, Math.floor((s.startBit + s.bitLen - 1) / 8));
+      for (let b = sb; b <= eb && b < byteSlots.length; b++) byteSlots[b].push(s.name);
+    }
+    html += '<div class="card">' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;' + (isCol ? '' : 'margin-bottom:6px;') + '">' +
+        '<button data-togglemsg="' + esc(m.id + ':' + m.name) + '" type="button" style="padding:1px 6px;">' + (isCol ? '&#9656;' : '&#9662;') + '</button>' +
+        '<span class="mono sec-name" style="font-size:13px;">' + esc(m.name) + '</span>' +
+        '<span class="pill mono copyable" data-copy="' + idHex + '">' + idHex + (m.isExtended ? ' (Ext)' : '') + '</span>' +
+        '<span class="mono">TX: <strong>' + esc(m.transmitter) + '</strong></span>' +
+        '<span class="mono muted">DLC: ' + m.dlc + ' B &bull; ' + m.signals.length + ' signals</span>' +
+      '</div>';
+    if (!isCol) {
+      html += '<div class="bit-grid">' + byteSlots.map((names, bi) =>
+        '<div class="bit-cell mono' + (names.length ? '' : ' bit-empty') + '" title="' + esc(names.join(', ') || 'unused') + '">B' + bi + (names.length ? ': ' + esc(names[0]) : '') + '</div>'
+      ).join('') + '</div>';
+      if (m.signals.length) {
+        html += '<table style="margin-top:8px;"><thead><tr><th>Signal</th><th class="num">Start</th><th class="num">Len</th><th>Endian/Sign</th><th>Scale / Offset</th><th>Range</th><th>Unit</th><th>Values</th></tr></thead><tbody>';
+        for (const s of m.signals) {
+          const vals = s.values ? s.values.slice(0, 6).map(v => v.val + '=' + v.label).join(', ') + (s.values.length > 6 ? '...' : '') : '-';
+          html += '<tr>' +
+            '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong></td>' +
+            '<td class="num mono val-num">' + s.startBit + '</td>' +
+            '<td class="num mono val-num">' + s.bitLen + '</td>' +
+            '<td class="mono muted">' + s.endian + ' ' + (s.signed ? 'i' : 'u') + '</td>' +
+            '<td class="mono val-num">' + s.scale + ' / ' + s.offset + '</td>' +
+            '<td class="mono muted">[' + s.min + '..' + s.max + ']</td>' +
+            '<td class="mono val-hex">' + esc(s.unit || '-') + '</td>' +
+            '<td class="mono muted">' + esc(vals) + '</td>' +
+          '</tr>';
+        }
+        html += '</tbody></table>';
+      }
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+function renderSignals(q) {
+  const rows = [];
+  for (const m of DATA.messages) {
+    for (const s of m.signals) {
+      if (!q || s.name.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || (s.unit || '').toLowerCase().includes(q)) {
+        rows.push({ m, s });
+      }
+    }
+  }
+  let html = '<table><thead><tr><th>Message</th><th>Signal</th><th class="num">Start</th><th class="num">Len</th><th>Scale/Offset</th><th>Unit</th><th>Receivers</th></tr></thead><tbody>';
+  for (const { m, s } of rows.slice(0, 1000)) {
+    html += '<tr>' +
+      '<td class="mono sec-name">' + esc(m.name) + '</td>' +
+      '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong></td>' +
+      '<td class="num mono val-num">' + s.startBit + '</td>' +
+      '<td class="num mono val-num">' + s.bitLen + '</td>' +
+      '<td class="mono val-num">' + s.scale + ' / ' + s.offset + '</td>' +
+      '<td class="mono val-hex">' + esc(s.unit || '-') + '</td>' +
+      '<td class="mono muted">' + esc(s.receivers.join(', ')) + '</td>' +
+    '</tr>';
+  }
+  html += '</tbody></table>';
+  return html;
+}
+
+function renderEcus(q) {
+  const ecus = DATA.ecus.filter(e => !q || e.toLowerCase().includes(q));
+  return '<div class="card"><div class="mono">' +
+    ecus.map(e => '<span class="pill" style="margin:3px;">' + esc(e) + '</span>').join('') +
+  '</div></div>';
+}
+
+function generateCHeader() {
+  const lines = ['/* Auto-generated by CanMap from ' + DATA.fileName + ' */', '#pragma once', '#include <stdint.h>', ''];
+  for (const m of DATA.messages) {
+    const up = m.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+    const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
+    lines.push('#define CAN_ID_' + up + ' ' + idHex + 'u');
+    lines.push('#define CAN_DLC_' + up + ' ' + m.dlc + 'u');
+    for (const s of m.signals) {
+      const sup = s.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+      lines.push('#define CAN_SIG_' + sup + '_START ' + s.startBit + 'u');
+      lines.push('#define CAN_SIG_' + sup + '_LEN ' + s.bitLen + 'u');
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+function render() {
+  titleEl.textContent = DATA.fileName;
+  renderTabs();
+  const q = searchEl.value.trim().toLowerCase();
+  if (activeTab === 'messages') contentEl.innerHTML = renderMessages(q);
+  else if (activeTab === 'signals') contentEl.innerHTML = renderSignals(q);
+  else contentEl.innerHTML = renderEcus(q);
+}
+
+tabsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) { activeTab = b.dataset.tab; render(); }
+});
+contentEl.addEventListener('click', (e) => {
+  const tm = e.target.closest('[data-togglemsg]');
+  if (tm) {
+    const k = tm.dataset.togglemsg;
+    if (collapsedMsgs.has(k)) collapsedMsgs.delete(k); else collapsedMsgs.add(k);
+    render(); return;
+  }
+  if (e.target.id === 'expAllBtn') { collapsedMsgs.clear(); render(); return; }
+  if (e.target.id === 'colAllBtn') { DATA.messages.forEach(m => collapsedMsgs.add(m.id + ':' + m.name)); render(); return; }
+});
+document.addEventListener('click', (e) => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp && cp.dataset.copy) {
+    if (vscode) vscode.postMessage({ type: 'copy', text: cp.dataset.copy });
+    showToast('Copied ' + cp.dataset.copy);
+  }
+});
+document.getElementById('expHeaderBtn').addEventListener('click', () => {
+  if (vscode) vscode.postMessage({ type: 'exportFile', ext: 'h', content: generateCHeader() });
+});
+document.getElementById('expCsvBtn').addEventListener('click', () => {
+  const lines = ['Message,ID,DLC,Signal,StartBit,BitLen,Endian,Scale,Offset,Unit'];
+  for (const m of DATA.messages) {
+    for (const s of m.signals) lines.push([JSON.stringify(m.name), '0x' + m.id.toString(16), m.dlc, JSON.stringify(s.name), s.startBit, s.bitLen, s.endian, s.scale, s.offset, JSON.stringify(s.unit)].join(','));
+  }
+  if (vscode) vscode.postMessage({ type: 'exportFile', ext: 'csv', content: lines.join('\n') });
+});
+document.getElementById('openRawBtn').addEventListener('click', () => { if (vscode) vscode.postMessage({ type: 'openRaw' }); });
+searchEl.addEventListener('input', render);
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'update' && e.data.payload) { DATA = e.data.payload; render(); }
+});
+render();
+</script>
+</body>
+</html>`;
+}
