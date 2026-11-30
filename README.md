@@ -1,11 +1,25 @@
 # CanMap — CAN DBC Syntax & Analyzer
 
-Syntax highlighting, outline symbols, hover docs, bit-layout visualizer, and C header/CSV export for CAN DBC (`.dbc`) files.
+Syntax highlighting, outline symbols, and an interactive **CAN Database Analyzer** for `.dbc` files.
 
-## Features
+---
 
-- **Syntax highlighting** — `VERSION`, `BU_`, `BO_`, `SG_`, `VAL_`, `CM_`, `BA_`, bit offsets, endian/sign (`@0+`, `@1-`), scaling, and units.
-- **Interactive Analyzer**: ECUs, CAN Messages (11-bit & 29-bit extended IDs) with 8-byte bit-layout grid, Expand/Collapse All, Signals, Value Tables, Click-to-Copy, and **Export C Header / CSV**.
+## Why CanMap?
+
+Raw `.dbc` files pack message IDs, signal start bits, Motorola/Intel byte orders, scaling, and enum tables into hard-to-read lines. **CanMap** turns any `.dbc` file into a structured, searchable reference:
+
+- **Messages & 8-Byte Bit-Layout** — displays Standard (11-bit) and Extended (29-bit) CAN IDs, DLC, transmitter ECU, an **8-byte bit-layout grid**, and **Expand All / Collapse All**.
+- **Signals & Value Tables** — inspect start bit, length, endianness (`Motorola` / `Intel`), signedness, scale/offset, `[min..max]`, unit, receivers, and `VAL_` enum labels.
+- **ECUs** — view all `BU_` network nodes at a glance.
+- **Export & Copy** — **Export C Header (`.h`)** with `CAN_ID_*`, `CAN_DLC_*`, and signal bit-offset `#define`s, **Export CSV**, and **Click-to-Copy** IDs and signal names.
+- **Text Editor Support** — syntax highlighting and Outline (`Ctrl+Shift+O`) across `BO_` messages and `SG_` signals, plus a one-click toggle between **CanMap DBC Analyzer** and **Open Raw Text**.
+
+---
+
+## EmbeddedMap Suite
+
+Part of the **EmbeddedMap Pack** (`MohamedHakeem.embeddedmap-pack`):
+- **HexMap** (`hexmap-viewer`) · **LinkMap** (`linkmap-ld`) · **MemMap** (`ldmap-syntax`) · **ElfMap** (`elfmap-viewer`) · **LinMap** (`ldf-syntax-analyzer`) · **CanMap** (`canmap-dbc`) · **StackMap** (`stackmap-su`) · **SvdMap** (`svdmap-svd`)
 
 ## License
 
