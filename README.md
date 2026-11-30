@@ -1,5 +1,7 @@
 # CanMap — CAN DBC Syntax & Analyzer
 
+![CanMap Preview](https://raw.githubusercontent.com/Mo-Hakeem/canmap-dbc/main/screenshots/preview.png)
+
 Syntax highlighting, outline symbols, and an interactive **CAN Database Analyzer** for `.dbc` files.
 
 ---

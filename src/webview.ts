@@ -224,7 +224,7 @@ function generateCHeader() {
     }
     lines.push('');
   }
-  return lines.join('\n');
+  return lines.join('\\n');
 }
 
 function render() {
@@ -265,7 +265,7 @@ document.getElementById('expCsvBtn').addEventListener('click', () => {
   for (const m of DATA.messages) {
     for (const s of m.signals) lines.push([JSON.stringify(m.name), '0x' + m.id.toString(16), m.dlc, JSON.stringify(s.name), s.startBit, s.bitLen, s.endian, s.scale, s.offset, JSON.stringify(s.unit)].join(','));
   }
-  if (vscode) vscode.postMessage({ type: 'exportFile', ext: 'csv', content: lines.join('\n') });
+  if (vscode) vscode.postMessage({ type: 'exportFile', ext: 'csv', content: lines.join('\\n') });
 });
 document.getElementById('openRawBtn').addEventListener('click', () => { if (vscode) vscode.postMessage({ type: 'openRaw' }); });
 searchEl.addEventListener('input', render);
