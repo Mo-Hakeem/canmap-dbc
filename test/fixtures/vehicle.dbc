@@ -1,0 +1,1582 @@
+VERSION ""
+NS_ :
+	NS_DESC_
+	CM_
+
+BS_:
+	BU_: Engine ECU Display Gateway Diag Logger
+
+BO_ 259 Msg_Speed_0: 8 Engine
+ SG_ Msg_Speed_0_Sig_0 M : 0|1@0+ (1,0) [0|10] "unit0" ECU,Display
+ SG_ Msg_Speed_0_Sig_1 m1M : 12|4@1- (1,0) [0|40] "unit1" Display,Gateway
+ SG_ Msg_Speed_0_Sig_2 m2M : 27|8@0+ (1,0) [0|80] "unit2" Gateway,Diag
+VAL_ 259 Msg_Speed_0_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+CM_ BO_ 259 "Message 0 description with "quotes" and symbols";
+CM_ SG_ 259 Msg_Speed_0_Sig_1 "Signal 0 comment";
+SIG_VALTYPE_ 259 Msg_Speed_0_Sig_1 : 1;
+SIG_VALTYPE_ 259 Msg_Speed_0_Sig_2 : 2;
+
+BO_ 262 Msg_Temp_1: 8 ECU
+ SG_ Msg_Temp_1_Sig_0 : 7|4@1- (1,0) [0|40] "unit0" Display,Gateway
+ SG_ Msg_Temp_1_Sig_1 : 22|8@0+ (1,0) [0|80] "unit1" Gateway,Diag
+ SG_ Msg_Temp_1_Sig_2 : 41|12@1- (1,0) [0|120] "unit2" Diag,Logger
+ SG_ Msg_Temp_1_Sig_3 : 32|16@0+ (1,0) [0|160] "unit3" Logger,Engine
+
+BO_ 265 Msg_Volt_2: 8 Display
+ SG_ Msg_Volt_2_Sig_0 : 14|8@0+ (1,0) [0|80] "unit0" Gateway,Diag
+ SG_ Msg_Volt_2_Sig_1 : 33|12@1- (1,0) [0|120] "unit1" Diag,Logger
+ SG_ Msg_Volt_2_Sig_2 : 24|16@0+ (1,0) [0|160] "unit2" Logger,Engine
+ SG_ Msg_Volt_2_Sig_3 : 51|20@1- (1,0) [0|200] "unit3" Engine,ECU
+ SG_ Msg_Volt_2_Sig_4 : 18|32@0+ (1,0) [0|320] "unit4" ECU,Display
+
+BO_ 268 Msg_Curr_3: 8 Gateway
+ SG_ Msg_Curr_3_Sig_0 : 21|12@1- (1,0) [0|120] "unit0" Diag,Logger
+ SG_ Msg_Curr_3_Sig_1 : 12|16@0+ (1,0) [0|160] "unit1" Logger,Engine
+ SG_ Msg_Curr_3_Sig_2 : 39|20@1- (1,0) [0|200] "unit2" Engine,ECU
+ SG_ Msg_Curr_3_Sig_3 : 6|32@0+ (1,0) [0|320] "unit3" ECU,Display
+ SG_ Msg_Curr_3_Sig_4 : 17|1@1- (1,0) [0|10] "unit4" Display,Gateway
+ SG_ Msg_Curr_3_Sig_5 : 29|4@0+ (1,0) [0|40] "unit5" Gateway,Diag
+
+BO_ 271 Msg_Status_4: 8 Diag
+ SG_ Msg_Status_4_Sig_0 : 28|16@0+ (1,0) [0|160] "unit0" Logger,Engine
+ SG_ Msg_Status_4_Sig_1 : 23|20@1- (1,0) [0|200] "unit1" Engine,ECU
+ SG_ Msg_Status_4_Sig_2 : 54|32@0+ (1,0) [0|320] "unit2" ECU,Display
+ SG_ Msg_Status_4_Sig_3 : 33|1@1- (1,0) [0|10] "unit3" Display,Gateway
+ SG_ Msg_Status_4_Sig_4 : 13|4@0+ (1,0) [0|40] "unit4" Gateway,Diag
+ SG_ Msg_Status_4_Sig_5 : 28|8@1- (1,0) [0|80] "unit5" Diag,Logger
+ SG_ Msg_Status_4_Sig_6 : 47|12@0+ (1,0) [0|120] "unit6" Logger,Engine
+
+BO_ 274 Msg_Count_5: 8 Logger
+ SG_ Msg_Count_5_Sig_0 M : 3|20@1- (1,0) [0|200] "unit0" Engine,ECU
+ SG_ Msg_Count_5_Sig_1 m1M : 34|32@0+ (1,0) [0|320] "unit1" ECU,Display
+ SG_ Msg_Count_5_Sig_2 m2M : 13|1@1- (1,0) [0|10] "unit2" Display,Gateway
+ SG_ Msg_Count_5_Sig_3 m0M : 57|4@0+ (1,0) [0|40] "unit3" Gateway,Diag
+ SG_ Msg_Count_5_Sig_4 m1M : 8|8@1- (1,0) [0|80] "unit4" Diag,Logger
+ SG_ Msg_Count_5_Sig_5 m2M : 27|12@0+ (1,0) [0|120] "unit5" Logger,Engine
+ SG_ Msg_Count_5_Sig_6 m0M : 18|16@1- (1,0) [0|160] "unit6" Engine,ECU
+ SG_ Msg_Count_5_Sig_7 m1M : 45|20@0+ (1,0) [0|200] "unit7" ECU,Display
+
+BO_ 277 Msg_Flag_6: 8 Engine
+ SG_ Msg_Flag_6_Sig_0 : 10|32@0+ (1,0) [0|320] "unit0" ECU,Display
+ SG_ Msg_Flag_6_Sig_1 : 53|1@1- (1,0) [0|10] "unit1" Display,Gateway
+ SG_ Msg_Flag_6_Sig_2 : 33|4@0+ (1,0) [0|40] "unit2" Gateway,Diag
+
+BO_ 280 Msg_Press_7: 8 ECU
+ SG_ Msg_Press_7_Sig_0 : 17|1@1- (1,0) [0|10] "unit0" Display,Gateway
+ SG_ Msg_Press_7_Sig_1 : 29|4@0+ (1,0) [0|40] "unit1" Gateway,Diag
+ SG_ Msg_Press_7_Sig_2 : 12|8@1- (1,0) [0|80] "unit2" Diag,Logger
+ SG_ Msg_Press_7_Sig_3 : 31|12@0+ (1,0) [0|120] "unit3" Logger,Engine
+VAL_ 280 Msg_Press_7_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 283 Msg_Torque_8: 8 Display
+ SG_ Msg_Torque_8_Sig_0 : 24|4@0+ (1,0) [0|40] "unit0" Gateway,Diag
+ SG_ Msg_Torque_8_Sig_1 : 7|8@1- (1,0) [0|80] "unit1" Diag,Logger
+ SG_ Msg_Torque_8_Sig_2 : 26|12@0+ (1,0) [0|120] "unit2" Logger,Engine
+ SG_ Msg_Torque_8_Sig_3 : 49|16@1- (1,0) [0|160] "unit3" Engine,ECU
+ SG_ Msg_Torque_8_Sig_4 : 44|20@0+ (1,0) [0|200] "unit4" ECU,Display
+
+BO_ 286 Msg_Rpm_9: 8 Gateway
+ SG_ Msg_Rpm_9_Sig_0 : 31|8@1- (1,0) [0|80] "unit0" Diag,Logger
+ SG_ Msg_Rpm_9_Sig_1 : 18|12@0+ (1,0) [0|120] "unit1" Logger,Engine
+ SG_ Msg_Rpm_9_Sig_2 : 41|16@1- (1,0) [0|160] "unit2" Engine,ECU
+ SG_ Msg_Rpm_9_Sig_3 : 36|20@0+ (1,0) [0|200] "unit3" ECU,Display
+ SG_ Msg_Rpm_9_Sig_4 : 3|32@1- (1,0) [0|320] "unit4" Display,Gateway
+ SG_ Msg_Rpm_9_Sig_5 : 46|1@0+ (1,0) [0|10] "unit5" Gateway,Diag
+
+BO_ 289 Msg_Speed_10: 8 Diag
+ SG_ Msg_Speed_10_Sig_0 M : 6|12@0+ (1,0) [0|120] "unit0" Logger,Engine
+ SG_ Msg_Speed_10_Sig_1 m1M : 29|16@1- (1,0) [0|160] "unit1" Engine,ECU
+ SG_ Msg_Speed_10_Sig_2 m2M : 56|20@0+ (1,0) [0|200] "unit2" ECU,Display
+ SG_ Msg_Speed_10_Sig_3 m0M : 55|32@1- (1,0) [0|320] "unit3" Display,Gateway
+ SG_ Msg_Speed_10_Sig_4 m1M : 34|1@0+ (1,0) [0|10] "unit4" Gateway,Diag
+ SG_ Msg_Speed_10_Sig_5 m2M : 46|4@1- (1,0) [0|40] "unit5" Diag,Logger
+ SG_ Msg_Speed_10_Sig_6 m0M : 29|8@0+ (1,0) [0|80] "unit6" Logger,Engine
+
+BO_ 292 Msg_Temp_11: 8 Logger
+ SG_ Msg_Temp_11_Sig_0 : 13|16@1- (1,0) [0|160] "unit0" Engine,ECU
+ SG_ Msg_Temp_11_Sig_1 : 40|20@0+ (1,0) [0|200] "unit1" ECU,Display
+ SG_ Msg_Temp_11_Sig_2 : 39|32@1- (1,0) [0|320] "unit2" Display,Gateway
+ SG_ Msg_Temp_11_Sig_3 : 18|1@0+ (1,0) [0|10] "unit3" Gateway,Diag
+ SG_ Msg_Temp_11_Sig_4 : 30|4@1- (1,0) [0|40] "unit4" Diag,Logger
+ SG_ Msg_Temp_11_Sig_5 : 13|8@0+ (1,0) [0|80] "unit5" Logger,Engine
+ SG_ Msg_Temp_11_Sig_6 : 32|12@1- (1,0) [0|120] "unit6" Engine,ECU
+ SG_ Msg_Temp_11_Sig_7 : 55|16@0+ (1,0) [0|160] "unit7" ECU,Display
+CM_ BO_ 292 "Message 11 description with "quotes" and symbols";
+
+BO_ 295 Msg_Volt_12: 8 Engine
+ SG_ Msg_Volt_12_Sig_0 : 20|20@0+ (1,0) [0|200] "unit0" ECU,Display
+ SG_ Msg_Volt_12_Sig_1 : 51|32@1- (1,0) [0|320] "unit1" Display,Gateway
+ SG_ Msg_Volt_12_Sig_2 : 62|1@0+ (1,0) [0|10] "unit2" Gateway,Diag
+
+BO_ 298 Msg_Curr_13: 8 ECU
+ SG_ Msg_Curr_13_Sig_0 : 27|32@1- (1,0) [0|320] "unit0" Display,Gateway
+ SG_ Msg_Curr_13_Sig_1 : 38|1@0+ (1,0) [0|10] "unit1" Gateway,Diag
+ SG_ Msg_Curr_13_Sig_2 : 50|4@1- (1,0) [0|40] "unit2" Diag,Logger
+ SG_ Msg_Curr_13_Sig_3 : 1|8@0+ (1,0) [0|80] "unit3" Logger,Engine
+CM_ SG_ 298 Msg_Curr_13_Sig_1 "Signal 13 comment";
+
+BO_ 301 Msg_Status_14: 8 Display
+ SG_ Msg_Status_14_Sig_0 : 2|1@0+ (1,0) [0|10] "unit0" Gateway,Diag
+ SG_ Msg_Status_14_Sig_1 : 14|4@1- (1,0) [0|40] "unit1" Diag,Logger
+ SG_ Msg_Status_14_Sig_2 : 29|8@0+ (1,0) [0|80] "unit2" Logger,Engine
+ SG_ Msg_Status_14_Sig_3 : 16|12@1- (1,0) [0|120] "unit3" Engine,ECU
+ SG_ Msg_Status_14_Sig_4 : 39|16@0+ (1,0) [0|160] "unit4" ECU,Display
+VAL_ 301 Msg_Status_14_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 304 Msg_Count_15: 8 Gateway
+ SG_ Msg_Count_15_Sig_0 M : 9|4@1- (1,0) [0|40] "unit0" Diag,Logger
+ SG_ Msg_Count_15_Sig_1 m1M : 24|8@0+ (1,0) [0|80] "unit1" Logger,Engine
+ SG_ Msg_Count_15_Sig_2 m2M : 43|12@1- (1,0) [0|120] "unit2" Engine,ECU
+ SG_ Msg_Count_15_Sig_3 m0M : 34|16@0+ (1,0) [0|160] "unit3" ECU,Display
+ SG_ Msg_Count_15_Sig_4 m1M : 61|20@1- (1,0) [0|200] "unit4" Display,Gateway
+ SG_ Msg_Count_15_Sig_5 m2M : 60|32@0+ (1,0) [0|320] "unit5" Gateway,Diag
+
+BO_ 307 Msg_Flag_16: 8 Diag
+ SG_ Msg_Flag_16_Sig_0 : 16|8@0+ (1,0) [0|80] "unit0" Logger,Engine
+ SG_ Msg_Flag_16_Sig_1 : 35|12@1- (1,0) [0|120] "unit1" Engine,ECU
+ SG_ Msg_Flag_16_Sig_2 : 26|16@0+ (1,0) [0|160] "unit2" ECU,Display
+ SG_ Msg_Flag_16_Sig_3 : 53|20@1- (1,0) [0|200] "unit3" Display,Gateway
+ SG_ Msg_Flag_16_Sig_4 : 20|32@0+ (1,0) [0|320] "unit4" Gateway,Diag
+ SG_ Msg_Flag_16_Sig_5 : 31|1@1- (1,0) [0|10] "unit5" Diag,Logger
+ SG_ Msg_Flag_16_Sig_6 : 43|4@0+ (1,0) [0|40] "unit6" Logger,Engine
+
+BO_ 310 Msg_Press_17: 8 Logger
+ SG_ Msg_Press_17_Sig_0 : 23|12@1- (1,0) [0|120] "unit0" Engine,ECU
+ SG_ Msg_Press_17_Sig_1 : 14|16@0+ (1,0) [0|160] "unit1" ECU,Display
+ SG_ Msg_Press_17_Sig_2 : 41|20@1- (1,0) [0|200] "unit2" Display,Gateway
+ SG_ Msg_Press_17_Sig_3 : 8|32@0+ (1,0) [0|320] "unit3" Gateway,Diag
+ SG_ Msg_Press_17_Sig_4 : 19|1@1- (1,0) [0|10] "unit4" Diag,Logger
+ SG_ Msg_Press_17_Sig_5 : 31|4@0+ (1,0) [0|40] "unit5" Logger,Engine
+ SG_ Msg_Press_17_Sig_6 : 46|8@1- (1,0) [0|80] "unit6" Engine,ECU
+ SG_ Msg_Press_17_Sig_7 : 33|12@0+ (1,0) [0|120] "unit7" ECU,Display
+SIG_VALTYPE_ 310 Msg_Press_17_Sig_1 : 1;
+
+BO_ 313 Msg_Torque_18: 8 Engine
+ SG_ Msg_Torque_18_Sig_0 : 30|16@0+ (1,0) [0|160] "unit0" ECU,Display
+ SG_ Msg_Torque_18_Sig_1 : 25|20@1- (1,0) [0|200] "unit1" Display,Gateway
+ SG_ Msg_Torque_18_Sig_2 : 56|32@0+ (1,0) [0|320] "unit2" Gateway,Diag
+
+BO_ 316 Msg_Rpm_19: 8 ECU
+ SG_ Msg_Rpm_19_Sig_0 : 5|20@1- (1,0) [0|200] "unit0" Display,Gateway
+ SG_ Msg_Rpm_19_Sig_1 : 36|32@0+ (1,0) [0|320] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_19_Sig_2 : 15|1@1- (1,0) [0|10] "unit2" Diag,Logger
+ SG_ Msg_Rpm_19_Sig_3 : 59|4@0+ (1,0) [0|40] "unit3" Logger,Engine
+SIG_VALTYPE_ 316 Msg_Rpm_19_Sig_2 : 2;
+
+BO_ 319 Msg_Speed_20: 8 Display
+ SG_ Msg_Speed_20_Sig_0 M : 12|32@0+ (1,0) [0|320] "unit0" Gateway,Diag
+ SG_ Msg_Speed_20_Sig_1 m1M : 55|1@1- (1,0) [0|10] "unit1" Diag,Logger
+ SG_ Msg_Speed_20_Sig_2 m2M : 35|4@0+ (1,0) [0|40] "unit2" Logger,Engine
+ SG_ Msg_Speed_20_Sig_3 m0M : 50|8@1- (1,0) [0|80] "unit3" Engine,ECU
+ SG_ Msg_Speed_20_Sig_4 m1M : 5|12@0+ (1,0) [0|120] "unit4" ECU,Display
+
+BO_ 322 Msg_Temp_21: 8 Gateway
+ SG_ Msg_Temp_21_Sig_0 : 19|1@1- (1,0) [0|10] "unit0" Diag,Logger
+ SG_ Msg_Temp_21_Sig_1 : 31|4@0+ (1,0) [0|40] "unit1" Logger,Engine
+ SG_ Msg_Temp_21_Sig_2 : 14|8@1- (1,0) [0|80] "unit2" Engine,ECU
+ SG_ Msg_Temp_21_Sig_3 : 33|12@0+ (1,0) [0|120] "unit3" ECU,Display
+ SG_ Msg_Temp_21_Sig_4 : 56|16@1- (1,0) [0|160] "unit4" Display,Gateway
+ SG_ Msg_Temp_21_Sig_5 : 51|20@0+ (1,0) [0|200] "unit5" Gateway,Diag
+VAL_ 322 Msg_Temp_21_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 325 Msg_Volt_22: 8 Diag
+ SG_ Msg_Volt_22_Sig_0 : 26|4@0+ (1,0) [0|40] "unit0" Logger,Engine
+ SG_ Msg_Volt_22_Sig_1 : 9|8@1- (1,0) [0|80] "unit1" Engine,ECU
+ SG_ Msg_Volt_22_Sig_2 : 28|12@0+ (1,0) [0|120] "unit2" ECU,Display
+ SG_ Msg_Volt_22_Sig_3 : 51|16@1- (1,0) [0|160] "unit3" Display,Gateway
+ SG_ Msg_Volt_22_Sig_4 : 46|20@0+ (1,0) [0|200] "unit4" Gateway,Diag
+ SG_ Msg_Volt_22_Sig_5 : 13|32@1- (1,0) [0|320] "unit5" Diag,Logger
+ SG_ Msg_Volt_22_Sig_6 : 56|1@0+ (1,0) [0|10] "unit6" Logger,Engine
+CM_ BO_ 325 "Message 22 description with "quotes" and symbols";
+
+BO_ 328 Msg_Curr_23: 8 Logger
+ SG_ Msg_Curr_23_Sig_0 : 1|8@1- (1,0) [0|80] "unit0" Engine,ECU
+ SG_ Msg_Curr_23_Sig_1 : 20|12@0+ (1,0) [0|120] "unit1" ECU,Display
+ SG_ Msg_Curr_23_Sig_2 : 43|16@1- (1,0) [0|160] "unit2" Display,Gateway
+ SG_ Msg_Curr_23_Sig_3 : 38|20@0+ (1,0) [0|200] "unit3" Gateway,Diag
+ SG_ Msg_Curr_23_Sig_4 : 5|32@1- (1,0) [0|320] "unit4" Diag,Logger
+ SG_ Msg_Curr_23_Sig_5 : 48|1@0+ (1,0) [0|10] "unit5" Logger,Engine
+ SG_ Msg_Curr_23_Sig_6 : 28|4@1- (1,0) [0|40] "unit6" Engine,ECU
+ SG_ Msg_Curr_23_Sig_7 : 43|8@0+ (1,0) [0|80] "unit7" ECU,Display
+
+BO_ 331 Msg_Status_24: 8 Engine
+ SG_ Msg_Status_24_Sig_0 : 8|12@0+ (1,0) [0|120] "unit0" ECU,Display
+ SG_ Msg_Status_24_Sig_1 : 31|16@1- (1,0) [0|160] "unit1" Display,Gateway
+ SG_ Msg_Status_24_Sig_2 : 58|20@0+ (1,0) [0|200] "unit2" Gateway,Diag
+
+BO_ 334 Msg_Count_25: 8 ECU
+ SG_ Msg_Count_25_Sig_0 M : 15|16@1- (1,0) [0|160] "unit0" Display,Gateway
+ SG_ Msg_Count_25_Sig_1 m1M : 42|20@0+ (1,0) [0|200] "unit1" Gateway,Diag
+ SG_ Msg_Count_25_Sig_2 m2M : 41|32@1- (1,0) [0|320] "unit2" Diag,Logger
+ SG_ Msg_Count_25_Sig_3 m0M : 20|1@0+ (1,0) [0|10] "unit3" Logger,Engine
+
+BO_ 337 Msg_Flag_26: 8 Display
+ SG_ Msg_Flag_26_Sig_0 : 22|20@0+ (1,0) [0|200] "unit0" Gateway,Diag
+ SG_ Msg_Flag_26_Sig_1 : 21|32@1- (1,0) [0|320] "unit1" Diag,Logger
+ SG_ Msg_Flag_26_Sig_2 : 0|1@0+ (1,0) [0|10] "unit2" Logger,Engine
+ SG_ Msg_Flag_26_Sig_3 : 12|4@1- (1,0) [0|40] "unit3" Engine,ECU
+ SG_ Msg_Flag_26_Sig_4 : 59|8@0+ (1,0) [0|80] "unit4" ECU,Display
+CM_ SG_ 337 Msg_Flag_26_Sig_1 "Signal 26 comment";
+
+BO_ 340 Msg_Press_27: 8 Gateway
+ SG_ Msg_Press_27_Sig_0 : 29|32@1- (1,0) [0|320] "unit0" Diag,Logger
+ SG_ Msg_Press_27_Sig_1 : 40|1@0+ (1,0) [0|10] "unit1" Logger,Engine
+ SG_ Msg_Press_27_Sig_2 : 52|4@1- (1,0) [0|40] "unit2" Engine,ECU
+ SG_ Msg_Press_27_Sig_3 : 3|8@0+ (1,0) [0|80] "unit3" ECU,Display
+ SG_ Msg_Press_27_Sig_4 : 54|12@1- (1,0) [0|120] "unit4" Display,Gateway
+ SG_ Msg_Press_27_Sig_5 : 13|16@0+ (1,0) [0|160] "unit5" Gateway,Diag
+
+BO_ 343 Msg_Torque_28: 8 Diag
+ SG_ Msg_Torque_28_Sig_0 : 4|1@0+ (1,0) [0|10] "unit0" Logger,Engine
+ SG_ Msg_Torque_28_Sig_1 : 16|4@1- (1,0) [0|40] "unit1" Engine,ECU
+ SG_ Msg_Torque_28_Sig_2 : 31|8@0+ (1,0) [0|80] "unit2" ECU,Display
+ SG_ Msg_Torque_28_Sig_3 : 18|12@1- (1,0) [0|120] "unit3" Display,Gateway
+ SG_ Msg_Torque_28_Sig_4 : 41|16@0+ (1,0) [0|160] "unit4" Gateway,Diag
+ SG_ Msg_Torque_28_Sig_5 : 4|20@1- (1,0) [0|200] "unit5" Diag,Logger
+ SG_ Msg_Torque_28_Sig_6 : 3|32@0+ (1,0) [0|320] "unit6" Logger,Engine
+VAL_ 343 Msg_Torque_28_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 346 Msg_Rpm_29: 8 Logger
+ SG_ Msg_Rpm_29_Sig_0 : 11|4@1- (1,0) [0|40] "unit0" Engine,ECU
+ SG_ Msg_Rpm_29_Sig_1 : 26|8@0+ (1,0) [0|80] "unit1" ECU,Display
+ SG_ Msg_Rpm_29_Sig_2 : 13|12@1- (1,0) [0|120] "unit2" Display,Gateway
+ SG_ Msg_Rpm_29_Sig_3 : 36|16@0+ (1,0) [0|160] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_29_Sig_4 : 63|20@1- (1,0) [0|200] "unit4" Diag,Logger
+ SG_ Msg_Rpm_29_Sig_5 : 62|32@0+ (1,0) [0|320] "unit5" Logger,Engine
+ SG_ Msg_Rpm_29_Sig_6 : 41|1@1- (1,0) [0|10] "unit6" Engine,ECU
+ SG_ Msg_Rpm_29_Sig_7 : 53|4@0+ (1,0) [0|40] "unit7" ECU,Display
+
+BO_ 349 Msg_Speed_30: 8 Engine
+ SG_ Msg_Speed_30_Sig_0 M : 18|8@0+ (1,0) [0|80] "unit0" ECU,Display
+ SG_ Msg_Speed_30_Sig_1 m1M : 37|12@1- (1,0) [0|120] "unit1" Display,Gateway
+ SG_ Msg_Speed_30_Sig_2 m2M : 28|16@0+ (1,0) [0|160] "unit2" Gateway,Diag
+
+BO_ 352 Msg_Temp_31: 8 ECU
+ SG_ Msg_Temp_31_Sig_0 : 25|12@1- (1,0) [0|120] "unit0" Display,Gateway
+ SG_ Msg_Temp_31_Sig_1 : 16|16@0+ (1,0) [0|160] "unit1" Gateway,Diag
+ SG_ Msg_Temp_31_Sig_2 : 43|20@1- (1,0) [0|200] "unit2" Diag,Logger
+ SG_ Msg_Temp_31_Sig_3 : 10|32@0+ (1,0) [0|320] "unit3" Logger,Engine
+
+BO_ 355 Msg_Volt_32: 8 Display
+ SG_ Msg_Volt_32_Sig_0 : 0|16@0+ (1,0) [0|160] "unit0" Gateway,Diag
+ SG_ Msg_Volt_32_Sig_1 : 27|20@1- (1,0) [0|200] "unit1" Diag,Logger
+ SG_ Msg_Volt_32_Sig_2 : 58|32@0+ (1,0) [0|320] "unit2" Logger,Engine
+ SG_ Msg_Volt_32_Sig_3 : 5|1@1- (1,0) [0|10] "unit3" Engine,ECU
+ SG_ Msg_Volt_32_Sig_4 : 17|4@0+ (1,0) [0|40] "unit4" ECU,Display
+
+BO_ 358 Msg_Curr_33: 8 Gateway
+ SG_ Msg_Curr_33_Sig_0 : 7|20@1- (1,0) [0|200] "unit0" Diag,Logger
+ SG_ Msg_Curr_33_Sig_1 : 38|32@0+ (1,0) [0|320] "unit1" Logger,Engine
+ SG_ Msg_Curr_33_Sig_2 : 17|1@1- (1,0) [0|10] "unit2" Engine,ECU
+ SG_ Msg_Curr_33_Sig_3 : 61|4@0+ (1,0) [0|40] "unit3" ECU,Display
+ SG_ Msg_Curr_33_Sig_4 : 12|8@1- (1,0) [0|80] "unit4" Display,Gateway
+ SG_ Msg_Curr_33_Sig_5 : 31|12@0+ (1,0) [0|120] "unit5" Gateway,Diag
+CM_ BO_ 358 "Message 33 description with "quotes" and symbols";
+
+BO_ 361 Msg_Status_34: 8 Diag
+ SG_ Msg_Status_34_Sig_0 : 14|32@0+ (1,0) [0|320] "unit0" Logger,Engine
+ SG_ Msg_Status_34_Sig_1 : 57|1@1- (1,0) [0|10] "unit1" Engine,ECU
+ SG_ Msg_Status_34_Sig_2 : 37|4@0+ (1,0) [0|40] "unit2" ECU,Display
+ SG_ Msg_Status_34_Sig_3 : 52|8@1- (1,0) [0|80] "unit3" Display,Gateway
+ SG_ Msg_Status_34_Sig_4 : 7|12@0+ (1,0) [0|120] "unit4" Gateway,Diag
+ SG_ Msg_Status_34_Sig_5 : 62|16@1- (1,0) [0|160] "unit5" Diag,Logger
+ SG_ Msg_Status_34_Sig_6 : 25|20@0+ (1,0) [0|200] "unit6" Logger,Engine
+SIG_VALTYPE_ 361 Msg_Status_34_Sig_1 : 1;
+
+BO_ 364 Msg_Count_35: 8 Logger
+ SG_ Msg_Count_35_Sig_0 M : 21|1@1- (1,0) [0|10] "unit0" Engine,ECU
+ SG_ Msg_Count_35_Sig_1 m1M : 1|4@0+ (1,0) [0|40] "unit1" ECU,Display
+ SG_ Msg_Count_35_Sig_2 m2M : 16|8@1- (1,0) [0|80] "unit2" Display,Gateway
+ SG_ Msg_Count_35_Sig_3 m0M : 35|12@0+ (1,0) [0|120] "unit3" Gateway,Diag
+ SG_ Msg_Count_35_Sig_4 m1M : 26|16@1- (1,0) [0|160] "unit4" Diag,Logger
+ SG_ Msg_Count_35_Sig_5 m2M : 53|20@0+ (1,0) [0|200] "unit5" Logger,Engine
+ SG_ Msg_Count_35_Sig_6 m0M : 20|32@1- (1,0) [0|320] "unit6" Engine,ECU
+ SG_ Msg_Count_35_Sig_7 m1M : 31|1@0+ (1,0) [0|10] "unit7" ECU,Display
+VAL_ 364 Msg_Count_35_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 367 Msg_Flag_36: 8 Engine
+ SG_ Msg_Flag_36_Sig_0 : 28|4@0+ (1,0) [0|40] "unit0" ECU,Display
+ SG_ Msg_Flag_36_Sig_1 : 11|8@1- (1,0) [0|80] "unit1" Display,Gateway
+ SG_ Msg_Flag_36_Sig_2 : 30|12@0+ (1,0) [0|120] "unit2" Gateway,Diag
+
+BO_ 370 Msg_Press_37: 8 ECU
+ SG_ Msg_Press_37_Sig_0 : 3|8@1- (1,0) [0|80] "unit0" Display,Gateway
+ SG_ Msg_Press_37_Sig_1 : 22|12@0+ (1,0) [0|120] "unit1" Gateway,Diag
+ SG_ Msg_Press_37_Sig_2 : 45|16@1- (1,0) [0|160] "unit2" Diag,Logger
+ SG_ Msg_Press_37_Sig_3 : 40|20@0+ (1,0) [0|200] "unit3" Logger,Engine
+
+BO_ 373 Msg_Torque_38: 8 Display
+ SG_ Msg_Torque_38_Sig_0 : 10|12@0+ (1,0) [0|120] "unit0" Gateway,Diag
+ SG_ Msg_Torque_38_Sig_1 : 33|16@1- (1,0) [0|160] "unit1" Diag,Logger
+ SG_ Msg_Torque_38_Sig_2 : 28|20@0+ (1,0) [0|200] "unit2" Logger,Engine
+ SG_ Msg_Torque_38_Sig_3 : 59|32@1- (1,0) [0|320] "unit3" Engine,ECU
+ SG_ Msg_Torque_38_Sig_4 : 38|1@0+ (1,0) [0|10] "unit4" ECU,Display
+SIG_VALTYPE_ 373 Msg_Torque_38_Sig_2 : 2;
+
+BO_ 376 Msg_Rpm_39: 8 Gateway
+ SG_ Msg_Rpm_39_Sig_0 : 17|16@1- (1,0) [0|160] "unit0" Diag,Logger
+ SG_ Msg_Rpm_39_Sig_1 : 44|20@0+ (1,0) [0|200] "unit1" Logger,Engine
+ SG_ Msg_Rpm_39_Sig_2 : 43|32@1- (1,0) [0|320] "unit2" Engine,ECU
+ SG_ Msg_Rpm_39_Sig_3 : 22|1@0+ (1,0) [0|10] "unit3" ECU,Display
+ SG_ Msg_Rpm_39_Sig_4 : 34|4@1- (1,0) [0|40] "unit4" Display,Gateway
+ SG_ Msg_Rpm_39_Sig_5 : 17|8@0+ (1,0) [0|80] "unit5" Gateway,Diag
+CM_ SG_ 376 Msg_Rpm_39_Sig_1 "Signal 39 comment";
+
+BO_ 379 Msg_Speed_40: 8 Diag
+ SG_ Msg_Speed_40_Sig_0 M : 24|20@0+ (1,0) [0|200] "unit0" Logger,Engine
+ SG_ Msg_Speed_40_Sig_1 m1M : 23|32@1- (1,0) [0|320] "unit1" Engine,ECU
+ SG_ Msg_Speed_40_Sig_2 m2M : 2|1@0+ (1,0) [0|10] "unit2" ECU,Display
+ SG_ Msg_Speed_40_Sig_3 m0M : 14|4@1- (1,0) [0|40] "unit3" Display,Gateway
+ SG_ Msg_Speed_40_Sig_4 m1M : 61|8@0+ (1,0) [0|80] "unit4" Gateway,Diag
+ SG_ Msg_Speed_40_Sig_5 m2M : 16|12@1- (1,0) [0|120] "unit5" Diag,Logger
+ SG_ Msg_Speed_40_Sig_6 m0M : 39|16@0+ (1,0) [0|160] "unit6" Logger,Engine
+
+BO_ 382 Msg_Temp_41: 8 Logger
+ SG_ Msg_Temp_41_Sig_0 : 31|32@1- (1,0) [0|320] "unit0" Engine,ECU
+ SG_ Msg_Temp_41_Sig_1 : 42|1@0+ (1,0) [0|10] "unit1" ECU,Display
+ SG_ Msg_Temp_41_Sig_2 : 54|4@1- (1,0) [0|40] "unit2" Display,Gateway
+ SG_ Msg_Temp_41_Sig_3 : 37|8@0+ (1,0) [0|80] "unit3" Gateway,Diag
+ SG_ Msg_Temp_41_Sig_4 : 56|12@1- (1,0) [0|120] "unit4" Diag,Logger
+ SG_ Msg_Temp_41_Sig_5 : 15|16@0+ (1,0) [0|160] "unit5" Logger,Engine
+ SG_ Msg_Temp_41_Sig_6 : 10|20@1- (1,0) [0|200] "unit6" Engine,ECU
+ SG_ Msg_Temp_41_Sig_7 : 41|32@0+ (1,0) [0|320] "unit7" ECU,Display
+
+BO_ 385 Msg_Volt_42: 8 Engine
+ SG_ Msg_Volt_42_Sig_0 : 6|1@0+ (1,0) [0|10] "unit0" ECU,Display
+ SG_ Msg_Volt_42_Sig_1 : 18|4@1- (1,0) [0|40] "unit1" Display,Gateway
+ SG_ Msg_Volt_42_Sig_2 : 33|8@0+ (1,0) [0|80] "unit2" Gateway,Diag
+VAL_ 385 Msg_Volt_42_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 388 Msg_Curr_43: 8 ECU
+ SG_ Msg_Curr_43_Sig_0 : 13|4@1- (1,0) [0|40] "unit0" Display,Gateway
+ SG_ Msg_Curr_43_Sig_1 : 28|8@0+ (1,0) [0|80] "unit1" Gateway,Diag
+ SG_ Msg_Curr_43_Sig_2 : 15|12@1- (1,0) [0|120] "unit2" Diag,Logger
+ SG_ Msg_Curr_43_Sig_3 : 38|16@0+ (1,0) [0|160] "unit3" Logger,Engine
+
+BO_ 391 Msg_Status_44: 8 Display
+ SG_ Msg_Status_44_Sig_0 : 20|8@0+ (1,0) [0|80] "unit0" Gateway,Diag
+ SG_ Msg_Status_44_Sig_1 : 39|12@1- (1,0) [0|120] "unit1" Diag,Logger
+ SG_ Msg_Status_44_Sig_2 : 30|16@0+ (1,0) [0|160] "unit2" Logger,Engine
+ SG_ Msg_Status_44_Sig_3 : 57|20@1- (1,0) [0|200] "unit3" Engine,ECU
+ SG_ Msg_Status_44_Sig_4 : 56|32@0+ (1,0) [0|320] "unit4" ECU,Display
+CM_ BO_ 391 "Message 44 description with "quotes" and symbols";
+
+BO_ 394 Msg_Count_45: 8 Gateway
+ SG_ Msg_Count_45_Sig_0 M : 27|12@1- (1,0) [0|120] "unit0" Diag,Logger
+ SG_ Msg_Count_45_Sig_1 m1M : 18|16@0+ (1,0) [0|160] "unit1" Logger,Engine
+ SG_ Msg_Count_45_Sig_2 m2M : 45|20@1- (1,0) [0|200] "unit2" Engine,ECU
+ SG_ Msg_Count_45_Sig_3 m0M : 12|32@0+ (1,0) [0|320] "unit3" ECU,Display
+ SG_ Msg_Count_45_Sig_4 m1M : 23|1@1- (1,0) [0|10] "unit4" Display,Gateway
+ SG_ Msg_Count_45_Sig_5 m2M : 35|4@0+ (1,0) [0|40] "unit5" Gateway,Diag
+
+BO_ 397 Msg_Flag_46: 8 Diag
+ SG_ Msg_Flag_46_Sig_0 : 2|16@0+ (1,0) [0|160] "unit0" Logger,Engine
+ SG_ Msg_Flag_46_Sig_1 : 29|20@1- (1,0) [0|200] "unit1" Engine,ECU
+ SG_ Msg_Flag_46_Sig_2 : 60|32@0+ (1,0) [0|320] "unit2" ECU,Display
+ SG_ Msg_Flag_46_Sig_3 : 7|1@1- (1,0) [0|10] "unit3" Display,Gateway
+ SG_ Msg_Flag_46_Sig_4 : 19|4@0+ (1,0) [0|40] "unit4" Gateway,Diag
+ SG_ Msg_Flag_46_Sig_5 : 34|8@1- (1,0) [0|80] "unit5" Diag,Logger
+ SG_ Msg_Flag_46_Sig_6 : 21|12@0+ (1,0) [0|120] "unit6" Logger,Engine
+
+BO_ 400 Msg_Press_47: 8 Logger
+ SG_ Msg_Press_47_Sig_0 : 9|20@1- (1,0) [0|200] "unit0" Engine,ECU
+ SG_ Msg_Press_47_Sig_1 : 40|32@0+ (1,0) [0|320] "unit1" ECU,Display
+ SG_ Msg_Press_47_Sig_2 : 19|1@1- (1,0) [0|10] "unit2" Display,Gateway
+ SG_ Msg_Press_47_Sig_3 : 63|4@0+ (1,0) [0|40] "unit3" Gateway,Diag
+ SG_ Msg_Press_47_Sig_4 : 14|8@1- (1,0) [0|80] "unit4" Diag,Logger
+ SG_ Msg_Press_47_Sig_5 : 1|12@0+ (1,0) [0|120] "unit5" Logger,Engine
+ SG_ Msg_Press_47_Sig_6 : 24|16@1- (1,0) [0|160] "unit6" Engine,ECU
+ SG_ Msg_Press_47_Sig_7 : 51|20@0+ (1,0) [0|200] "unit7" ECU,Display
+
+BO_ 403 Msg_Torque_48: 8 Engine
+ SG_ Msg_Torque_48_Sig_0 : 16|32@0+ (1,0) [0|320] "unit0" ECU,Display
+ SG_ Msg_Torque_48_Sig_1 : 59|1@1- (1,0) [0|10] "unit1" Display,Gateway
+ SG_ Msg_Torque_48_Sig_2 : 39|4@0+ (1,0) [0|40] "unit2" Gateway,Diag
+
+BO_ 406 Msg_Rpm_49: 8 ECU
+ SG_ Msg_Rpm_49_Sig_0 : 23|1@1- (1,0) [0|10] "unit0" Display,Gateway
+ SG_ Msg_Rpm_49_Sig_1 : 3|4@0+ (1,0) [0|40] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_49_Sig_2 : 18|8@1- (1,0) [0|80] "unit2" Diag,Logger
+ SG_ Msg_Rpm_49_Sig_3 : 37|12@0+ (1,0) [0|120] "unit3" Logger,Engine
+VAL_ 406 Msg_Rpm_49_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 409 Msg_Speed_50: 8 Display
+ SG_ Msg_Speed_50_Sig_0 M : 30|4@0+ (1,0) [0|40] "unit0" Gateway,Diag
+ SG_ Msg_Speed_50_Sig_1 m1M : 13|8@1- (1,0) [0|80] "unit1" Diag,Logger
+ SG_ Msg_Speed_50_Sig_2 m2M : 32|12@0+ (1,0) [0|120] "unit2" Logger,Engine
+ SG_ Msg_Speed_50_Sig_3 m0M : 55|16@1- (1,0) [0|160] "unit3" Engine,ECU
+ SG_ Msg_Speed_50_Sig_4 m1M : 50|20@0+ (1,0) [0|200] "unit4" ECU,Display
+
+BO_ 412 Msg_Temp_51: 8 Gateway
+ SG_ Msg_Temp_51_Sig_0 : 5|8@1- (1,0) [0|80] "unit0" Diag,Logger
+ SG_ Msg_Temp_51_Sig_1 : 24|12@0+ (1,0) [0|120] "unit1" Logger,Engine
+ SG_ Msg_Temp_51_Sig_2 : 47|16@1- (1,0) [0|160] "unit2" Engine,ECU
+ SG_ Msg_Temp_51_Sig_3 : 42|20@0+ (1,0) [0|200] "unit3" ECU,Display
+ SG_ Msg_Temp_51_Sig_4 : 9|32@1- (1,0) [0|320] "unit4" Display,Gateway
+ SG_ Msg_Temp_51_Sig_5 : 52|1@0+ (1,0) [0|10] "unit5" Gateway,Diag
+SIG_VALTYPE_ 412 Msg_Temp_51_Sig_1 : 1;
+
+BO_ 415 Msg_Volt_52: 8 Diag
+ SG_ Msg_Volt_52_Sig_0 : 12|12@0+ (1,0) [0|120] "unit0" Logger,Engine
+ SG_ Msg_Volt_52_Sig_1 : 35|16@1- (1,0) [0|160] "unit1" Engine,ECU
+ SG_ Msg_Volt_52_Sig_2 : 30|20@0+ (1,0) [0|200] "unit2" ECU,Display
+ SG_ Msg_Volt_52_Sig_3 : 61|32@1- (1,0) [0|320] "unit3" Display,Gateway
+ SG_ Msg_Volt_52_Sig_4 : 40|1@0+ (1,0) [0|10] "unit4" Gateway,Diag
+ SG_ Msg_Volt_52_Sig_5 : 20|4@1- (1,0) [0|40] "unit5" Diag,Logger
+ SG_ Msg_Volt_52_Sig_6 : 35|8@0+ (1,0) [0|80] "unit6" Logger,Engine
+CM_ SG_ 415 Msg_Volt_52_Sig_1 "Signal 52 comment";
+
+BO_ 418 Msg_Curr_53: 8 Logger
+ SG_ Msg_Curr_53_Sig_0 : 19|16@1- (1,0) [0|160] "unit0" Engine,ECU
+ SG_ Msg_Curr_53_Sig_1 : 46|20@0+ (1,0) [0|200] "unit1" ECU,Display
+ SG_ Msg_Curr_53_Sig_2 : 45|32@1- (1,0) [0|320] "unit2" Display,Gateway
+ SG_ Msg_Curr_53_Sig_3 : 24|1@0+ (1,0) [0|10] "unit3" Gateway,Diag
+ SG_ Msg_Curr_53_Sig_4 : 36|4@1- (1,0) [0|40] "unit4" Diag,Logger
+ SG_ Msg_Curr_53_Sig_5 : 19|8@0+ (1,0) [0|80] "unit5" Logger,Engine
+ SG_ Msg_Curr_53_Sig_6 : 38|12@1- (1,0) [0|120] "unit6" Engine,ECU
+ SG_ Msg_Curr_53_Sig_7 : 29|16@0+ (1,0) [0|160] "unit7" ECU,Display
+
+BO_ 421 Msg_Status_54: 8 Engine
+ SG_ Msg_Status_54_Sig_0 : 26|20@0+ (1,0) [0|200] "unit0" ECU,Display
+ SG_ Msg_Status_54_Sig_1 : 25|32@1- (1,0) [0|320] "unit1" Display,Gateway
+ SG_ Msg_Status_54_Sig_2 : 4|1@0+ (1,0) [0|10] "unit2" Gateway,Diag
+
+BO_ 424 Msg_Count_55: 8 ECU
+ SG_ Msg_Count_55_Sig_0 M : 1|32@1- (1,0) [0|320] "unit0" Display,Gateway
+ SG_ Msg_Count_55_Sig_1 m1M : 44|1@0+ (1,0) [0|10] "unit1" Gateway,Diag
+ SG_ Msg_Count_55_Sig_2 m2M : 56|4@1- (1,0) [0|40] "unit2" Diag,Logger
+ SG_ Msg_Count_55_Sig_3 m0M : 39|8@0+ (1,0) [0|80] "unit3" Logger,Engine
+CM_ BO_ 424 "Message 55 description with "quotes" and symbols";
+
+BO_ 427 Msg_Flag_56: 8 Display
+ SG_ Msg_Flag_56_Sig_0 : 8|1@0+ (1,0) [0|10] "unit0" Gateway,Diag
+ SG_ Msg_Flag_56_Sig_1 : 20|4@1- (1,0) [0|40] "unit1" Diag,Logger
+ SG_ Msg_Flag_56_Sig_2 : 35|8@0+ (1,0) [0|80] "unit2" Logger,Engine
+ SG_ Msg_Flag_56_Sig_3 : 22|12@1- (1,0) [0|120] "unit3" Engine,ECU
+ SG_ Msg_Flag_56_Sig_4 : 45|16@0+ (1,0) [0|160] "unit4" ECU,Display
+VAL_ 427 Msg_Flag_56_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 430 Msg_Press_57: 8 Gateway
+ SG_ Msg_Press_57_Sig_0 : 15|4@1- (1,0) [0|40] "unit0" Diag,Logger
+ SG_ Msg_Press_57_Sig_1 : 30|8@0+ (1,0) [0|80] "unit1" Logger,Engine
+ SG_ Msg_Press_57_Sig_2 : 17|12@1- (1,0) [0|120] "unit2" Engine,ECU
+ SG_ Msg_Press_57_Sig_3 : 40|16@0+ (1,0) [0|160] "unit3" ECU,Display
+ SG_ Msg_Press_57_Sig_4 : 3|20@1- (1,0) [0|200] "unit4" Display,Gateway
+ SG_ Msg_Press_57_Sig_5 : 2|32@0+ (1,0) [0|320] "unit5" Gateway,Diag
+SIG_VALTYPE_ 430 Msg_Press_57_Sig_2 : 2;
+
+BO_ 433 Msg_Torque_58: 8 Diag
+ SG_ Msg_Torque_58_Sig_0 : 22|8@0+ (1,0) [0|80] "unit0" Logger,Engine
+ SG_ Msg_Torque_58_Sig_1 : 9|12@1- (1,0) [0|120] "unit1" Engine,ECU
+ SG_ Msg_Torque_58_Sig_2 : 32|16@0+ (1,0) [0|160] "unit2" ECU,Display
+ SG_ Msg_Torque_58_Sig_3 : 59|20@1- (1,0) [0|200] "unit3" Display,Gateway
+ SG_ Msg_Torque_58_Sig_4 : 58|32@0+ (1,0) [0|320] "unit4" Gateway,Diag
+ SG_ Msg_Torque_58_Sig_5 : 37|1@1- (1,0) [0|10] "unit5" Diag,Logger
+ SG_ Msg_Torque_58_Sig_6 : 49|4@0+ (1,0) [0|40] "unit6" Logger,Engine
+
+BO_ 436 Msg_Rpm_59: 8 Logger
+ SG_ Msg_Rpm_59_Sig_0 : 29|12@1- (1,0) [0|120] "unit0" Engine,ECU
+ SG_ Msg_Rpm_59_Sig_1 : 20|16@0+ (1,0) [0|160] "unit1" ECU,Display
+ SG_ Msg_Rpm_59_Sig_2 : 47|20@1- (1,0) [0|200] "unit2" Display,Gateway
+ SG_ Msg_Rpm_59_Sig_3 : 14|32@0+ (1,0) [0|320] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_59_Sig_4 : 25|1@1- (1,0) [0|10] "unit4" Diag,Logger
+ SG_ Msg_Rpm_59_Sig_5 : 37|4@0+ (1,0) [0|40] "unit5" Logger,Engine
+ SG_ Msg_Rpm_59_Sig_6 : 52|8@1- (1,0) [0|80] "unit6" Engine,ECU
+ SG_ Msg_Rpm_59_Sig_7 : 39|12@0+ (1,0) [0|120] "unit7" ECU,Display
+
+BO_ 439 Msg_Speed_60: 8 Engine
+ SG_ Msg_Speed_60_Sig_0 M : 4|16@0+ (1,0) [0|160] "unit0" ECU,Display
+ SG_ Msg_Speed_60_Sig_1 m1M : 31|20@1- (1,0) [0|200] "unit1" Display,Gateway
+ SG_ Msg_Speed_60_Sig_2 m2M : 62|32@0+ (1,0) [0|320] "unit2" Gateway,Diag
+
+BO_ 442 Msg_Temp_61: 8 ECU
+ SG_ Msg_Temp_61_Sig_0 : 11|20@1- (1,0) [0|200] "unit0" Display,Gateway
+ SG_ Msg_Temp_61_Sig_1 : 42|32@0+ (1,0) [0|320] "unit1" Gateway,Diag
+ SG_ Msg_Temp_61_Sig_2 : 53|1@1- (1,0) [0|10] "unit2" Diag,Logger
+ SG_ Msg_Temp_61_Sig_3 : 1|4@0+ (1,0) [0|40] "unit3" Logger,Engine
+
+BO_ 445 Msg_Volt_62: 8 Display
+ SG_ Msg_Volt_62_Sig_0 : 18|32@0+ (1,0) [0|320] "unit0" Gateway,Diag
+ SG_ Msg_Volt_62_Sig_1 : 61|1@1- (1,0) [0|10] "unit1" Diag,Logger
+ SG_ Msg_Volt_62_Sig_2 : 41|4@0+ (1,0) [0|40] "unit2" Logger,Engine
+ SG_ Msg_Volt_62_Sig_3 : 56|8@1- (1,0) [0|80] "unit3" Engine,ECU
+ SG_ Msg_Volt_62_Sig_4 : 11|12@0+ (1,0) [0|120] "unit4" ECU,Display
+
+BO_ 448 Msg_Curr_63: 8 Gateway
+ SG_ Msg_Curr_63_Sig_0 : 25|1@1- (1,0) [0|10] "unit0" Diag,Logger
+ SG_ Msg_Curr_63_Sig_1 : 5|4@0+ (1,0) [0|40] "unit1" Logger,Engine
+ SG_ Msg_Curr_63_Sig_2 : 20|8@1- (1,0) [0|80] "unit2" Engine,ECU
+ SG_ Msg_Curr_63_Sig_3 : 39|12@0+ (1,0) [0|120] "unit3" ECU,Display
+ SG_ Msg_Curr_63_Sig_4 : 30|16@1- (1,0) [0|160] "unit4" Display,Gateway
+ SG_ Msg_Curr_63_Sig_5 : 57|20@0+ (1,0) [0|200] "unit5" Gateway,Diag
+VAL_ 448 Msg_Curr_63_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 451 Msg_Status_64: 8 Diag
+ SG_ Msg_Status_64_Sig_0 : 0|4@0+ (1,0) [0|40] "unit0" Logger,Engine
+ SG_ Msg_Status_64_Sig_1 : 15|8@1- (1,0) [0|80] "unit1" Engine,ECU
+ SG_ Msg_Status_64_Sig_2 : 34|12@0+ (1,0) [0|120] "unit2" ECU,Display
+ SG_ Msg_Status_64_Sig_3 : 25|16@1- (1,0) [0|160] "unit3" Display,Gateway
+ SG_ Msg_Status_64_Sig_4 : 52|20@0+ (1,0) [0|200] "unit4" Gateway,Diag
+ SG_ Msg_Status_64_Sig_5 : 19|32@1- (1,0) [0|320] "unit5" Diag,Logger
+ SG_ Msg_Status_64_Sig_6 : 30|1@0+ (1,0) [0|10] "unit6" Logger,Engine
+
+BO_ 454 Msg_Count_65: 8 Logger
+ SG_ Msg_Count_65_Sig_0 M : 7|8@1- (1,0) [0|80] "unit0" Engine,ECU
+ SG_ Msg_Count_65_Sig_1 m1M : 26|12@0+ (1,0) [0|120] "unit1" ECU,Display
+ SG_ Msg_Count_65_Sig_2 m2M : 49|16@1- (1,0) [0|160] "unit2" Display,Gateway
+ SG_ Msg_Count_65_Sig_3 m0M : 44|20@0+ (1,0) [0|200] "unit3" Gateway,Diag
+ SG_ Msg_Count_65_Sig_4 m1M : 11|32@1- (1,0) [0|320] "unit4" Diag,Logger
+ SG_ Msg_Count_65_Sig_5 m2M : 54|1@0+ (1,0) [0|10] "unit5" Logger,Engine
+ SG_ Msg_Count_65_Sig_6 m0M : 34|4@1- (1,0) [0|40] "unit6" Engine,ECU
+ SG_ Msg_Count_65_Sig_7 m1M : 49|8@0+ (1,0) [0|80] "unit7" ECU,Display
+CM_ SG_ 454 Msg_Count_65_Sig_1 "Signal 65 comment";
+
+BO_ 457 Msg_Flag_66: 8 Engine
+ SG_ Msg_Flag_66_Sig_0 : 14|12@0+ (1,0) [0|120] "unit0" ECU,Display
+ SG_ Msg_Flag_66_Sig_1 : 37|16@1- (1,0) [0|160] "unit1" Display,Gateway
+ SG_ Msg_Flag_66_Sig_2 : 32|20@0+ (1,0) [0|200] "unit2" Gateway,Diag
+CM_ BO_ 457 "Message 66 description with "quotes" and symbols";
+
+BO_ 460 Msg_Press_67: 8 ECU
+ SG_ Msg_Press_67_Sig_0 : 21|16@1- (1,0) [0|160] "unit0" Display,Gateway
+ SG_ Msg_Press_67_Sig_1 : 16|20@0+ (1,0) [0|200] "unit1" Gateway,Diag
+ SG_ Msg_Press_67_Sig_2 : 47|32@1- (1,0) [0|320] "unit2" Diag,Logger
+ SG_ Msg_Press_67_Sig_3 : 26|1@0+ (1,0) [0|10] "unit3" Logger,Engine
+
+BO_ 463 Msg_Torque_68: 8 Display
+ SG_ Msg_Torque_68_Sig_0 : 28|20@0+ (1,0) [0|200] "unit0" Gateway,Diag
+ SG_ Msg_Torque_68_Sig_1 : 27|32@1- (1,0) [0|320] "unit1" Diag,Logger
+ SG_ Msg_Torque_68_Sig_2 : 6|1@0+ (1,0) [0|10] "unit2" Logger,Engine
+ SG_ Msg_Torque_68_Sig_3 : 18|4@1- (1,0) [0|40] "unit3" Engine,ECU
+ SG_ Msg_Torque_68_Sig_4 : 1|8@0+ (1,0) [0|80] "unit4" ECU,Display
+SIG_VALTYPE_ 463 Msg_Torque_68_Sig_1 : 1;
+
+BO_ 466 Msg_Rpm_69: 8 Gateway
+ SG_ Msg_Rpm_69_Sig_0 : 3|32@1- (1,0) [0|320] "unit0" Diag,Logger
+ SG_ Msg_Rpm_69_Sig_1 : 46|1@0+ (1,0) [0|10] "unit1" Logger,Engine
+ SG_ Msg_Rpm_69_Sig_2 : 58|4@1- (1,0) [0|40] "unit2" Engine,ECU
+ SG_ Msg_Rpm_69_Sig_3 : 41|8@0+ (1,0) [0|80] "unit3" ECU,Display
+ SG_ Msg_Rpm_69_Sig_4 : 60|12@1- (1,0) [0|120] "unit4" Display,Gateway
+ SG_ Msg_Rpm_69_Sig_5 : 19|16@0+ (1,0) [0|160] "unit5" Gateway,Diag
+
+BO_ 469 Msg_Speed_70: 8 Diag
+ SG_ Msg_Speed_70_Sig_0 M : 10|1@0+ (1,0) [0|10] "unit0" Logger,Engine
+ SG_ Msg_Speed_70_Sig_1 m1M : 22|4@1- (1,0) [0|40] "unit1" Engine,ECU
+ SG_ Msg_Speed_70_Sig_2 m2M : 5|8@0+ (1,0) [0|80] "unit2" ECU,Display
+ SG_ Msg_Speed_70_Sig_3 m0M : 24|12@1- (1,0) [0|120] "unit3" Display,Gateway
+ SG_ Msg_Speed_70_Sig_4 m1M : 47|16@0+ (1,0) [0|160] "unit4" Gateway,Diag
+ SG_ Msg_Speed_70_Sig_5 m2M : 42|20@1- (1,0) [0|200] "unit5" Diag,Logger
+ SG_ Msg_Speed_70_Sig_6 m0M : 9|32@0+ (1,0) [0|320] "unit6" Logger,Engine
+VAL_ 469 Msg_Speed_70_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 472 Msg_Temp_71: 8 Logger
+ SG_ Msg_Temp_71_Sig_0 : 17|4@1- (1,0) [0|40] "unit0" Engine,ECU
+ SG_ Msg_Temp_71_Sig_1 : 32|8@0+ (1,0) [0|80] "unit1" ECU,Display
+ SG_ Msg_Temp_71_Sig_2 : 19|12@1- (1,0) [0|120] "unit2" Display,Gateway
+ SG_ Msg_Temp_71_Sig_3 : 42|16@0+ (1,0) [0|160] "unit3" Gateway,Diag
+ SG_ Msg_Temp_71_Sig_4 : 5|20@1- (1,0) [0|200] "unit4" Diag,Logger
+ SG_ Msg_Temp_71_Sig_5 : 4|32@0+ (1,0) [0|320] "unit5" Logger,Engine
+ SG_ Msg_Temp_71_Sig_6 : 47|1@1- (1,0) [0|10] "unit6" Engine,ECU
+ SG_ Msg_Temp_71_Sig_7 : 59|4@0+ (1,0) [0|40] "unit7" ECU,Display
+
+BO_ 475 Msg_Volt_72: 8 Engine
+ SG_ Msg_Volt_72_Sig_0 : 24|8@0+ (1,0) [0|80] "unit0" ECU,Display
+ SG_ Msg_Volt_72_Sig_1 : 11|12@1- (1,0) [0|120] "unit1" Display,Gateway
+ SG_ Msg_Volt_72_Sig_2 : 34|16@0+ (1,0) [0|160] "unit2" Gateway,Diag
+
+BO_ 478 Msg_Curr_73: 8 ECU
+ SG_ Msg_Curr_73_Sig_0 : 31|12@1- (1,0) [0|120] "unit0" Display,Gateway
+ SG_ Msg_Curr_73_Sig_1 : 22|16@0+ (1,0) [0|160] "unit1" Gateway,Diag
+ SG_ Msg_Curr_73_Sig_2 : 49|20@1- (1,0) [0|200] "unit2" Diag,Logger
+ SG_ Msg_Curr_73_Sig_3 : 48|32@0+ (1,0) [0|320] "unit3" Logger,Engine
+
+BO_ 481 Msg_Status_74: 8 Display
+ SG_ Msg_Status_74_Sig_0 : 6|16@0+ (1,0) [0|160] "unit0" Gateway,Diag
+ SG_ Msg_Status_74_Sig_1 : 33|20@1- (1,0) [0|200] "unit1" Diag,Logger
+ SG_ Msg_Status_74_Sig_2 : 0|32@0+ (1,0) [0|320] "unit2" Logger,Engine
+ SG_ Msg_Status_74_Sig_3 : 11|1@1- (1,0) [0|10] "unit3" Engine,ECU
+ SG_ Msg_Status_74_Sig_4 : 23|4@0+ (1,0) [0|40] "unit4" ECU,Display
+
+BO_ 484 Msg_Count_75: 8 Gateway
+ SG_ Msg_Count_75_Sig_0 M : 13|20@1- (1,0) [0|200] "unit0" Diag,Logger
+ SG_ Msg_Count_75_Sig_1 m1M : 44|32@0+ (1,0) [0|320] "unit1" Logger,Engine
+ SG_ Msg_Count_75_Sig_2 m2M : 55|1@1- (1,0) [0|10] "unit2" Engine,ECU
+ SG_ Msg_Count_75_Sig_3 m0M : 3|4@0+ (1,0) [0|40] "unit3" ECU,Display
+ SG_ Msg_Count_75_Sig_4 m1M : 18|8@1- (1,0) [0|80] "unit4" Display,Gateway
+ SG_ Msg_Count_75_Sig_5 m2M : 5|12@0+ (1,0) [0|120] "unit5" Gateway,Diag
+
+BO_ 487 Msg_Flag_76: 8 Diag
+ SG_ Msg_Flag_76_Sig_0 : 20|32@0+ (1,0) [0|320] "unit0" Logger,Engine
+ SG_ Msg_Flag_76_Sig_1 : 63|1@1- (1,0) [0|10] "unit1" Engine,ECU
+ SG_ Msg_Flag_76_Sig_2 : 43|4@0+ (1,0) [0|40] "unit2" ECU,Display
+ SG_ Msg_Flag_76_Sig_3 : 58|8@1- (1,0) [0|80] "unit3" Display,Gateway
+ SG_ Msg_Flag_76_Sig_4 : 45|12@0+ (1,0) [0|120] "unit4" Gateway,Diag
+ SG_ Msg_Flag_76_Sig_5 : 4|16@1- (1,0) [0|160] "unit5" Diag,Logger
+ SG_ Msg_Flag_76_Sig_6 : 31|20@0+ (1,0) [0|200] "unit6" Logger,Engine
+SIG_VALTYPE_ 487 Msg_Flag_76_Sig_2 : 2;
+
+BO_ 490 Msg_Press_77: 8 Logger
+ SG_ Msg_Press_77_Sig_0 : 27|1@1- (1,0) [0|10] "unit0" Engine,ECU
+ SG_ Msg_Press_77_Sig_1 : 7|4@0+ (1,0) [0|40] "unit1" ECU,Display
+ SG_ Msg_Press_77_Sig_2 : 22|8@1- (1,0) [0|80] "unit2" Display,Gateway
+ SG_ Msg_Press_77_Sig_3 : 41|12@0+ (1,0) [0|120] "unit3" Gateway,Diag
+ SG_ Msg_Press_77_Sig_4 : 32|16@1- (1,0) [0|160] "unit4" Diag,Logger
+ SG_ Msg_Press_77_Sig_5 : 59|20@0+ (1,0) [0|200] "unit5" Logger,Engine
+ SG_ Msg_Press_77_Sig_6 : 26|32@1- (1,0) [0|320] "unit6" Engine,ECU
+ SG_ Msg_Press_77_Sig_7 : 37|1@0+ (1,0) [0|10] "unit7" ECU,Display
+VAL_ 490 Msg_Press_77_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+CM_ BO_ 490 "Message 77 description with "quotes" and symbols";
+
+BO_ 493 Msg_Torque_78: 8 Engine
+ SG_ Msg_Torque_78_Sig_0 : 2|4@0+ (1,0) [0|40] "unit0" ECU,Display
+ SG_ Msg_Torque_78_Sig_1 : 17|8@1- (1,0) [0|80] "unit1" Display,Gateway
+ SG_ Msg_Torque_78_Sig_2 : 36|12@0+ (1,0) [0|120] "unit2" Gateway,Diag
+CM_ SG_ 493 Msg_Torque_78_Sig_1 "Signal 78 comment";
+
+BO_ 496 Msg_Rpm_79: 8 ECU
+ SG_ Msg_Rpm_79_Sig_0 : 9|8@1- (1,0) [0|80] "unit0" Display,Gateway
+ SG_ Msg_Rpm_79_Sig_1 : 28|12@0+ (1,0) [0|120] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_79_Sig_2 : 51|16@1- (1,0) [0|160] "unit2" Diag,Logger
+ SG_ Msg_Rpm_79_Sig_3 : 46|20@0+ (1,0) [0|200] "unit3" Logger,Engine
+
+BO_ 499 Msg_Speed_80: 8 Display
+ SG_ Msg_Speed_80_Sig_0 M : 16|12@0+ (1,0) [0|120] "unit0" Gateway,Diag
+ SG_ Msg_Speed_80_Sig_1 m1M : 39|16@1- (1,0) [0|160] "unit1" Diag,Logger
+ SG_ Msg_Speed_80_Sig_2 m2M : 34|20@0+ (1,0) [0|200] "unit2" Logger,Engine
+ SG_ Msg_Speed_80_Sig_3 m0M : 1|32@1- (1,0) [0|320] "unit3" Engine,ECU
+ SG_ Msg_Speed_80_Sig_4 m1M : 44|1@0+ (1,0) [0|10] "unit4" ECU,Display
+
+BO_ 502 Msg_Temp_81: 8 Gateway
+ SG_ Msg_Temp_81_Sig_0 : 23|16@1- (1,0) [0|160] "unit0" Diag,Logger
+ SG_ Msg_Temp_81_Sig_1 : 18|20@0+ (1,0) [0|200] "unit1" Logger,Engine
+ SG_ Msg_Temp_81_Sig_2 : 49|32@1- (1,0) [0|320] "unit2" Engine,ECU
+ SG_ Msg_Temp_81_Sig_3 : 28|1@0+ (1,0) [0|10] "unit3" ECU,Display
+ SG_ Msg_Temp_81_Sig_4 : 8|4@1- (1,0) [0|40] "unit4" Display,Gateway
+ SG_ Msg_Temp_81_Sig_5 : 23|8@0+ (1,0) [0|80] "unit5" Gateway,Diag
+
+BO_ 505 Msg_Volt_82: 8 Diag
+ SG_ Msg_Volt_82_Sig_0 : 30|20@0+ (1,0) [0|200] "unit0" Logger,Engine
+ SG_ Msg_Volt_82_Sig_1 : 29|32@1- (1,0) [0|320] "unit1" Engine,ECU
+ SG_ Msg_Volt_82_Sig_2 : 8|1@0+ (1,0) [0|10] "unit2" ECU,Display
+ SG_ Msg_Volt_82_Sig_3 : 20|4@1- (1,0) [0|40] "unit3" Display,Gateway
+ SG_ Msg_Volt_82_Sig_4 : 3|8@0+ (1,0) [0|80] "unit4" Gateway,Diag
+ SG_ Msg_Volt_82_Sig_5 : 22|12@1- (1,0) [0|120] "unit5" Diag,Logger
+ SG_ Msg_Volt_82_Sig_6 : 13|16@0+ (1,0) [0|160] "unit6" Logger,Engine
+
+BO_ 508 Msg_Curr_83: 8 Logger
+ SG_ Msg_Curr_83_Sig_0 : 5|32@1- (1,0) [0|320] "unit0" Engine,ECU
+ SG_ Msg_Curr_83_Sig_1 : 48|1@0+ (1,0) [0|10] "unit1" ECU,Display
+ SG_ Msg_Curr_83_Sig_2 : 60|4@1- (1,0) [0|40] "unit2" Display,Gateway
+ SG_ Msg_Curr_83_Sig_3 : 43|8@0+ (1,0) [0|80] "unit3" Gateway,Diag
+ SG_ Msg_Curr_83_Sig_4 : 62|12@1- (1,0) [0|120] "unit4" Diag,Logger
+ SG_ Msg_Curr_83_Sig_5 : 21|16@0+ (1,0) [0|160] "unit5" Logger,Engine
+ SG_ Msg_Curr_83_Sig_6 : 16|20@1- (1,0) [0|200] "unit6" Engine,ECU
+ SG_ Msg_Curr_83_Sig_7 : 47|32@0+ (1,0) [0|320] "unit7" ECU,Display
+
+BO_ 511 Msg_Status_84: 8 Engine
+ SG_ Msg_Status_84_Sig_0 : 12|1@0+ (1,0) [0|10] "unit0" ECU,Display
+ SG_ Msg_Status_84_Sig_1 : 24|4@1- (1,0) [0|40] "unit1" Display,Gateway
+ SG_ Msg_Status_84_Sig_2 : 7|8@0+ (1,0) [0|80] "unit2" Gateway,Diag
+VAL_ 511 Msg_Status_84_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 514 Msg_Count_85: 8 ECU
+ SG_ Msg_Count_85_Sig_0 M : 19|4@1- (1,0) [0|40] "unit0" Display,Gateway
+ SG_ Msg_Count_85_Sig_1 m1M : 34|8@0+ (1,0) [0|80] "unit1" Gateway,Diag
+ SG_ Msg_Count_85_Sig_2 m2M : 21|12@1- (1,0) [0|120] "unit2" Diag,Logger
+ SG_ Msg_Count_85_Sig_3 m0M : 44|16@0+ (1,0) [0|160] "unit3" Logger,Engine
+SIG_VALTYPE_ 514 Msg_Count_85_Sig_1 : 1;
+
+BO_ 517 Msg_Flag_86: 8 Display
+ SG_ Msg_Flag_86_Sig_0 : 26|8@0+ (1,0) [0|80] "unit0" Gateway,Diag
+ SG_ Msg_Flag_86_Sig_1 : 13|12@1- (1,0) [0|120] "unit1" Diag,Logger
+ SG_ Msg_Flag_86_Sig_2 : 36|16@0+ (1,0) [0|160] "unit2" Logger,Engine
+ SG_ Msg_Flag_86_Sig_3 : 63|20@1- (1,0) [0|200] "unit3" Engine,ECU
+ SG_ Msg_Flag_86_Sig_4 : 62|32@0+ (1,0) [0|320] "unit4" ECU,Display
+
+BO_ 520 Msg_Press_87: 8 Gateway
+ SG_ Msg_Press_87_Sig_0 : 1|12@1- (1,0) [0|120] "unit0" Diag,Logger
+ SG_ Msg_Press_87_Sig_1 : 24|16@0+ (1,0) [0|160] "unit1" Logger,Engine
+ SG_ Msg_Press_87_Sig_2 : 51|20@1- (1,0) [0|200] "unit2" Engine,ECU
+ SG_ Msg_Press_87_Sig_3 : 50|32@0+ (1,0) [0|320] "unit3" ECU,Display
+ SG_ Msg_Press_87_Sig_4 : 29|1@1- (1,0) [0|10] "unit4" Display,Gateway
+ SG_ Msg_Press_87_Sig_5 : 41|4@0+ (1,0) [0|40] "unit5" Gateway,Diag
+
+BO_ 523 Msg_Torque_88: 8 Diag
+ SG_ Msg_Torque_88_Sig_0 : 8|16@0+ (1,0) [0|160] "unit0" Logger,Engine
+ SG_ Msg_Torque_88_Sig_1 : 35|20@1- (1,0) [0|200] "unit1" Engine,ECU
+ SG_ Msg_Torque_88_Sig_2 : 2|32@0+ (1,0) [0|320] "unit2" ECU,Display
+ SG_ Msg_Torque_88_Sig_3 : 13|1@1- (1,0) [0|10] "unit3" Display,Gateway
+ SG_ Msg_Torque_88_Sig_4 : 25|4@0+ (1,0) [0|40] "unit4" Gateway,Diag
+ SG_ Msg_Torque_88_Sig_5 : 40|8@1- (1,0) [0|80] "unit5" Diag,Logger
+ SG_ Msg_Torque_88_Sig_6 : 27|12@0+ (1,0) [0|120] "unit6" Logger,Engine
+CM_ BO_ 523 "Message 88 description with "quotes" and symbols";
+
+BO_ 526 Msg_Rpm_89: 8 Logger
+ SG_ Msg_Rpm_89_Sig_0 : 15|20@1- (1,0) [0|200] "unit0" Engine,ECU
+ SG_ Msg_Rpm_89_Sig_1 : 46|32@0+ (1,0) [0|320] "unit1" ECU,Display
+ SG_ Msg_Rpm_89_Sig_2 : 57|1@1- (1,0) [0|10] "unit2" Display,Gateway
+ SG_ Msg_Rpm_89_Sig_3 : 5|4@0+ (1,0) [0|40] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_89_Sig_4 : 20|8@1- (1,0) [0|80] "unit4" Diag,Logger
+ SG_ Msg_Rpm_89_Sig_5 : 7|12@0+ (1,0) [0|120] "unit5" Logger,Engine
+ SG_ Msg_Rpm_89_Sig_6 : 30|16@1- (1,0) [0|160] "unit6" Engine,ECU
+ SG_ Msg_Rpm_89_Sig_7 : 57|20@0+ (1,0) [0|200] "unit7" ECU,Display
+
+BO_ 529 Msg_Speed_90: 8 Engine
+ SG_ Msg_Speed_90_Sig_0 M : 22|32@0+ (1,0) [0|320] "unit0" ECU,Display
+ SG_ Msg_Speed_90_Sig_1 m1M : 33|1@1- (1,0) [0|10] "unit1" Display,Gateway
+ SG_ Msg_Speed_90_Sig_2 m2M : 45|4@0+ (1,0) [0|40] "unit2" Gateway,Diag
+
+BO_ 532 Msg_Temp_91: 8 ECU
+ SG_ Msg_Temp_91_Sig_0 : 29|1@1- (1,0) [0|10] "unit0" Display,Gateway
+ SG_ Msg_Temp_91_Sig_1 : 9|4@0+ (1,0) [0|40] "unit1" Gateway,Diag
+ SG_ Msg_Temp_91_Sig_2 : 24|8@1- (1,0) [0|80] "unit2" Diag,Logger
+ SG_ Msg_Temp_91_Sig_3 : 43|12@0+ (1,0) [0|120] "unit3" Logger,Engine
+VAL_ 532 Msg_Temp_91_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+CM_ SG_ 532 Msg_Temp_91_Sig_1 "Signal 91 comment";
+
+BO_ 535 Msg_Volt_92: 8 Display
+ SG_ Msg_Volt_92_Sig_0 : 4|4@0+ (1,0) [0|40] "unit0" Gateway,Diag
+ SG_ Msg_Volt_92_Sig_1 : 19|8@1- (1,0) [0|80] "unit1" Diag,Logger
+ SG_ Msg_Volt_92_Sig_2 : 38|12@0+ (1,0) [0|120] "unit2" Logger,Engine
+ SG_ Msg_Volt_92_Sig_3 : 29|16@1- (1,0) [0|160] "unit3" Engine,ECU
+ SG_ Msg_Volt_92_Sig_4 : 56|20@0+ (1,0) [0|200] "unit4" ECU,Display
+
+BO_ 538 Msg_Curr_93: 8 Gateway
+ SG_ Msg_Curr_93_Sig_0 : 11|8@1- (1,0) [0|80] "unit0" Diag,Logger
+ SG_ Msg_Curr_93_Sig_1 : 30|12@0+ (1,0) [0|120] "unit1" Logger,Engine
+ SG_ Msg_Curr_93_Sig_2 : 21|16@1- (1,0) [0|160] "unit2" Engine,ECU
+ SG_ Msg_Curr_93_Sig_3 : 48|20@0+ (1,0) [0|200] "unit3" ECU,Display
+ SG_ Msg_Curr_93_Sig_4 : 15|32@1- (1,0) [0|320] "unit4" Display,Gateway
+ SG_ Msg_Curr_93_Sig_5 : 26|1@0+ (1,0) [0|10] "unit5" Gateway,Diag
+
+BO_ 541 Msg_Status_94: 8 Diag
+ SG_ Msg_Status_94_Sig_0 : 18|12@0+ (1,0) [0|120] "unit0" Logger,Engine
+ SG_ Msg_Status_94_Sig_1 : 41|16@1- (1,0) [0|160] "unit1" Engine,ECU
+ SG_ Msg_Status_94_Sig_2 : 36|20@0+ (1,0) [0|200] "unit2" ECU,Display
+ SG_ Msg_Status_94_Sig_3 : 3|32@1- (1,0) [0|320] "unit3" Display,Gateway
+ SG_ Msg_Status_94_Sig_4 : 46|1@0+ (1,0) [0|10] "unit4" Gateway,Diag
+ SG_ Msg_Status_94_Sig_5 : 26|4@1- (1,0) [0|40] "unit5" Diag,Logger
+ SG_ Msg_Status_94_Sig_6 : 41|8@0+ (1,0) [0|80] "unit6" Logger,Engine
+
+BO_ 544 Msg_Count_95: 8 Logger
+ SG_ Msg_Count_95_Sig_0 M : 25|16@1- (1,0) [0|160] "unit0" Engine,ECU
+ SG_ Msg_Count_95_Sig_1 m1M : 20|20@0+ (1,0) [0|200] "unit1" ECU,Display
+ SG_ Msg_Count_95_Sig_2 m2M : 51|32@1- (1,0) [0|320] "unit2" Display,Gateway
+ SG_ Msg_Count_95_Sig_3 m0M : 30|1@0+ (1,0) [0|10] "unit3" Gateway,Diag
+ SG_ Msg_Count_95_Sig_4 m1M : 10|4@1- (1,0) [0|40] "unit4" Diag,Logger
+ SG_ Msg_Count_95_Sig_5 m2M : 25|8@0+ (1,0) [0|80] "unit5" Logger,Engine
+ SG_ Msg_Count_95_Sig_6 m0M : 44|12@1- (1,0) [0|120] "unit6" Engine,ECU
+ SG_ Msg_Count_95_Sig_7 m1M : 35|16@0+ (1,0) [0|160] "unit7" ECU,Display
+SIG_VALTYPE_ 544 Msg_Count_95_Sig_2 : 2;
+
+BO_ 547 Msg_Flag_96: 8 Engine
+ SG_ Msg_Flag_96_Sig_0 : 0|20@0+ (1,0) [0|200] "unit0" ECU,Display
+ SG_ Msg_Flag_96_Sig_1 : 31|32@1- (1,0) [0|320] "unit1" Display,Gateway
+ SG_ Msg_Flag_96_Sig_2 : 10|1@0+ (1,0) [0|10] "unit2" Gateway,Diag
+
+BO_ 550 Msg_Press_97: 8 ECU
+ SG_ Msg_Press_97_Sig_0 : 7|32@1- (1,0) [0|320] "unit0" Display,Gateway
+ SG_ Msg_Press_97_Sig_1 : 50|1@0+ (1,0) [0|10] "unit1" Gateway,Diag
+ SG_ Msg_Press_97_Sig_2 : 62|4@1- (1,0) [0|40] "unit2" Diag,Logger
+ SG_ Msg_Press_97_Sig_3 : 45|8@0+ (1,0) [0|80] "unit3" Logger,Engine
+
+BO_ 553 Msg_Torque_98: 8 Display
+ SG_ Msg_Torque_98_Sig_0 : 14|1@0+ (1,0) [0|10] "unit0" Gateway,Diag
+ SG_ Msg_Torque_98_Sig_1 : 26|4@1- (1,0) [0|40] "unit1" Diag,Logger
+ SG_ Msg_Torque_98_Sig_2 : 9|8@0+ (1,0) [0|80] "unit2" Logger,Engine
+ SG_ Msg_Torque_98_Sig_3 : 28|12@1- (1,0) [0|120] "unit3" Engine,ECU
+ SG_ Msg_Torque_98_Sig_4 : 51|16@0+ (1,0) [0|160] "unit4" ECU,Display
+VAL_ 553 Msg_Torque_98_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 556 Msg_Rpm_99: 8 Gateway
+ SG_ Msg_Rpm_99_Sig_0 : 21|4@1- (1,0) [0|40] "unit0" Diag,Logger
+ SG_ Msg_Rpm_99_Sig_1 : 4|8@0+ (1,0) [0|80] "unit1" Logger,Engine
+ SG_ Msg_Rpm_99_Sig_2 : 23|12@1- (1,0) [0|120] "unit2" Engine,ECU
+ SG_ Msg_Rpm_99_Sig_3 : 46|16@0+ (1,0) [0|160] "unit3" ECU,Display
+ SG_ Msg_Rpm_99_Sig_4 : 41|20@1- (1,0) [0|200] "unit4" Display,Gateway
+ SG_ Msg_Rpm_99_Sig_5 : 8|32@0+ (1,0) [0|320] "unit5" Gateway,Diag
+CM_ BO_ 556 "Message 99 description with "quotes" and symbols";
+
+BO_ 559 Msg_Speed_100: 8 Diag
+ SG_ Msg_Speed_100_Sig_0 M : 28|8@0+ (1,0) [0|80] "unit0" Logger,Engine
+ SG_ Msg_Speed_100_Sig_1 m1M : 15|12@1- (1,0) [0|120] "unit1" Engine,ECU
+ SG_ Msg_Speed_100_Sig_2 m2M : 38|16@0+ (1,0) [0|160] "unit2" ECU,Display
+ SG_ Msg_Speed_100_Sig_3 m0M : 1|20@1- (1,0) [0|200] "unit3" Display,Gateway
+ SG_ Msg_Speed_100_Sig_4 m1M : 0|32@0+ (1,0) [0|320] "unit4" Gateway,Diag
+ SG_ Msg_Speed_100_Sig_5 m2M : 43|1@1- (1,0) [0|10] "unit5" Diag,Logger
+ SG_ Msg_Speed_100_Sig_6 m0M : 55|4@0+ (1,0) [0|40] "unit6" Logger,Engine
+
+BO_ 562 Msg_Temp_101: 8 Logger
+ SG_ Msg_Temp_101_Sig_0 : 3|12@1- (1,0) [0|120] "unit0" Engine,ECU
+ SG_ Msg_Temp_101_Sig_1 : 26|16@0+ (1,0) [0|160] "unit1" ECU,Display
+ SG_ Msg_Temp_101_Sig_2 : 53|20@1- (1,0) [0|200] "unit2" Display,Gateway
+ SG_ Msg_Temp_101_Sig_3 : 52|32@0+ (1,0) [0|320] "unit3" Gateway,Diag
+ SG_ Msg_Temp_101_Sig_4 : 31|1@1- (1,0) [0|10] "unit4" Diag,Logger
+ SG_ Msg_Temp_101_Sig_5 : 43|4@0+ (1,0) [0|40] "unit5" Logger,Engine
+ SG_ Msg_Temp_101_Sig_6 : 26|8@1- (1,0) [0|80] "unit6" Engine,ECU
+ SG_ Msg_Temp_101_Sig_7 : 45|12@0+ (1,0) [0|120] "unit7" ECU,Display
+
+BO_ 565 Msg_Volt_102: 8 Engine
+ SG_ Msg_Volt_102_Sig_0 : 10|16@0+ (1,0) [0|160] "unit0" ECU,Display
+ SG_ Msg_Volt_102_Sig_1 : 37|20@1- (1,0) [0|200] "unit1" Display,Gateway
+ SG_ Msg_Volt_102_Sig_2 : 36|32@0+ (1,0) [0|320] "unit2" Gateway,Diag
+SIG_VALTYPE_ 565 Msg_Volt_102_Sig_1 : 1;
+
+BO_ 568 Msg_Curr_103: 8 ECU
+ SG_ Msg_Curr_103_Sig_0 : 17|20@1- (1,0) [0|200] "unit0" Display,Gateway
+ SG_ Msg_Curr_103_Sig_1 : 48|32@0+ (1,0) [0|320] "unit1" Gateway,Diag
+ SG_ Msg_Curr_103_Sig_2 : 59|1@1- (1,0) [0|10] "unit2" Diag,Logger
+ SG_ Msg_Curr_103_Sig_3 : 7|4@0+ (1,0) [0|40] "unit3" Logger,Engine
+
+BO_ 571 Msg_Status_104: 8 Display
+ SG_ Msg_Status_104_Sig_0 : 24|32@0+ (1,0) [0|320] "unit0" Gateway,Diag
+ SG_ Msg_Status_104_Sig_1 : 35|1@1- (1,0) [0|10] "unit1" Diag,Logger
+ SG_ Msg_Status_104_Sig_2 : 47|4@0+ (1,0) [0|40] "unit2" Logger,Engine
+ SG_ Msg_Status_104_Sig_3 : 62|8@1- (1,0) [0|80] "unit3" Engine,ECU
+ SG_ Msg_Status_104_Sig_4 : 49|12@0+ (1,0) [0|120] "unit4" ECU,Display
+CM_ SG_ 571 Msg_Status_104_Sig_1 "Signal 104 comment";
+
+BO_ 574 Msg_Count_105: 8 Gateway
+ SG_ Msg_Count_105_Sig_0 M : 31|1@1- (1,0) [0|10] "unit0" Diag,Logger
+ SG_ Msg_Count_105_Sig_1 m1M : 11|4@0+ (1,0) [0|40] "unit1" Logger,Engine
+ SG_ Msg_Count_105_Sig_2 m2M : 26|8@1- (1,0) [0|80] "unit2" Engine,ECU
+ SG_ Msg_Count_105_Sig_3 m0M : 13|12@0+ (1,0) [0|120] "unit3" ECU,Display
+ SG_ Msg_Count_105_Sig_4 m1M : 36|16@1- (1,0) [0|160] "unit4" Display,Gateway
+ SG_ Msg_Count_105_Sig_5 m2M : 63|20@0+ (1,0) [0|200] "unit5" Gateway,Diag
+VAL_ 574 Msg_Count_105_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 577 Msg_Flag_106: 8 Diag
+ SG_ Msg_Flag_106_Sig_0 : 6|4@0+ (1,0) [0|40] "unit0" Logger,Engine
+ SG_ Msg_Flag_106_Sig_1 : 21|8@1- (1,0) [0|80] "unit1" Engine,ECU
+ SG_ Msg_Flag_106_Sig_2 : 40|12@0+ (1,0) [0|120] "unit2" ECU,Display
+ SG_ Msg_Flag_106_Sig_3 : 31|16@1- (1,0) [0|160] "unit3" Display,Gateway
+ SG_ Msg_Flag_106_Sig_4 : 58|20@0+ (1,0) [0|200] "unit4" Gateway,Diag
+ SG_ Msg_Flag_106_Sig_5 : 25|32@1- (1,0) [0|320] "unit5" Diag,Logger
+ SG_ Msg_Flag_106_Sig_6 : 36|1@0+ (1,0) [0|10] "unit6" Logger,Engine
+
+BO_ 580 Msg_Press_107: 8 Logger
+ SG_ Msg_Press_107_Sig_0 : 13|8@1- (1,0) [0|80] "unit0" Engine,ECU
+ SG_ Msg_Press_107_Sig_1 : 32|12@0+ (1,0) [0|120] "unit1" ECU,Display
+ SG_ Msg_Press_107_Sig_2 : 23|16@1- (1,0) [0|160] "unit2" Display,Gateway
+ SG_ Msg_Press_107_Sig_3 : 50|20@0+ (1,0) [0|200] "unit3" Gateway,Diag
+ SG_ Msg_Press_107_Sig_4 : 17|32@1- (1,0) [0|320] "unit4" Diag,Logger
+ SG_ Msg_Press_107_Sig_5 : 28|1@0+ (1,0) [0|10] "unit5" Logger,Engine
+ SG_ Msg_Press_107_Sig_6 : 40|4@1- (1,0) [0|40] "unit6" Engine,ECU
+ SG_ Msg_Press_107_Sig_7 : 55|8@0+ (1,0) [0|80] "unit7" ECU,Display
+
+BO_ 583 Msg_Torque_108: 8 Engine
+ SG_ Msg_Torque_108_Sig_0 : 20|12@0+ (1,0) [0|120] "unit0" ECU,Display
+ SG_ Msg_Torque_108_Sig_1 : 43|16@1- (1,0) [0|160] "unit1" Display,Gateway
+ SG_ Msg_Torque_108_Sig_2 : 38|20@0+ (1,0) [0|200] "unit2" Gateway,Diag
+
+BO_ 586 Msg_Rpm_109: 8 ECU
+ SG_ Msg_Rpm_109_Sig_0 : 27|16@1- (1,0) [0|160] "unit0" Display,Gateway
+ SG_ Msg_Rpm_109_Sig_1 : 22|20@0+ (1,0) [0|200] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_109_Sig_2 : 53|32@1- (1,0) [0|320] "unit2" Diag,Logger
+ SG_ Msg_Rpm_109_Sig_3 : 32|1@0+ (1,0) [0|10] "unit3" Logger,Engine
+
+BO_ 589 Msg_Speed_110: 8 Display
+ SG_ Msg_Speed_110_Sig_0 M : 2|20@0+ (1,0) [0|200] "unit0" Gateway,Diag
+ SG_ Msg_Speed_110_Sig_1 m1M : 33|32@1- (1,0) [0|320] "unit1" Diag,Logger
+ SG_ Msg_Speed_110_Sig_2 m2M : 12|1@0+ (1,0) [0|10] "unit2" Logger,Engine
+ SG_ Msg_Speed_110_Sig_3 m0M : 56|4@1- (1,0) [0|40] "unit3" Engine,ECU
+ SG_ Msg_Speed_110_Sig_4 m1M : 7|8@0+ (1,0) [0|80] "unit4" ECU,Display
+CM_ BO_ 589 "Message 110 description with "quotes" and symbols";
+
+BO_ 592 Msg_Temp_111: 8 Gateway
+ SG_ Msg_Temp_111_Sig_0 : 9|32@1- (1,0) [0|320] "unit0" Diag,Logger
+ SG_ Msg_Temp_111_Sig_1 : 52|1@0+ (1,0) [0|10] "unit1" Logger,Engine
+ SG_ Msg_Temp_111_Sig_2 : 0|4@1- (1,0) [0|40] "unit2" Engine,ECU
+ SG_ Msg_Temp_111_Sig_3 : 47|8@0+ (1,0) [0|80] "unit3" ECU,Display
+ SG_ Msg_Temp_111_Sig_4 : 2|12@1- (1,0) [0|120] "unit4" Display,Gateway
+ SG_ Msg_Temp_111_Sig_5 : 57|16@0+ (1,0) [0|160] "unit5" Gateway,Diag
+
+BO_ 595 Msg_Volt_112: 8 Diag
+ SG_ Msg_Volt_112_Sig_0 : 16|1@0+ (1,0) [0|10] "unit0" Logger,Engine
+ SG_ Msg_Volt_112_Sig_1 : 28|4@1- (1,0) [0|40] "unit1" Engine,ECU
+ SG_ Msg_Volt_112_Sig_2 : 11|8@0+ (1,0) [0|80] "unit2" ECU,Display
+ SG_ Msg_Volt_112_Sig_3 : 30|12@1- (1,0) [0|120] "unit3" Display,Gateway
+ SG_ Msg_Volt_112_Sig_4 : 53|16@0+ (1,0) [0|160] "unit4" Gateway,Diag
+ SG_ Msg_Volt_112_Sig_5 : 48|20@1- (1,0) [0|200] "unit5" Diag,Logger
+ SG_ Msg_Volt_112_Sig_6 : 15|32@0+ (1,0) [0|320] "unit6" Logger,Engine
+VAL_ 595 Msg_Volt_112_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 598 Msg_Curr_113: 8 Logger
+ SG_ Msg_Curr_113_Sig_0 : 23|4@1- (1,0) [0|40] "unit0" Engine,ECU
+ SG_ Msg_Curr_113_Sig_1 : 6|8@0+ (1,0) [0|80] "unit1" ECU,Display
+ SG_ Msg_Curr_113_Sig_2 : 25|12@1- (1,0) [0|120] "unit2" Display,Gateway
+ SG_ Msg_Curr_113_Sig_3 : 48|16@0+ (1,0) [0|160] "unit3" Gateway,Diag
+ SG_ Msg_Curr_113_Sig_4 : 43|20@1- (1,0) [0|200] "unit4" Diag,Logger
+ SG_ Msg_Curr_113_Sig_5 : 10|32@0+ (1,0) [0|320] "unit5" Logger,Engine
+ SG_ Msg_Curr_113_Sig_6 : 53|1@1- (1,0) [0|10] "unit6" Engine,ECU
+ SG_ Msg_Curr_113_Sig_7 : 33|4@0+ (1,0) [0|40] "unit7" ECU,Display
+
+BO_ 601 Msg_Status_114: 8 Engine
+ SG_ Msg_Status_114_Sig_0 : 30|8@0+ (1,0) [0|80] "unit0" ECU,Display
+ SG_ Msg_Status_114_Sig_1 : 17|12@1- (1,0) [0|120] "unit1" Display,Gateway
+ SG_ Msg_Status_114_Sig_2 : 40|16@0+ (1,0) [0|160] "unit2" Gateway,Diag
+SIG_VALTYPE_ 601 Msg_Status_114_Sig_2 : 2;
+
+BO_ 604 Msg_Count_115: 8 ECU
+ SG_ Msg_Count_115_Sig_0 M : 5|12@1- (1,0) [0|120] "unit0" Display,Gateway
+ SG_ Msg_Count_115_Sig_1 m1M : 28|16@0+ (1,0) [0|160] "unit1" Gateway,Diag
+ SG_ Msg_Count_115_Sig_2 m2M : 55|20@1- (1,0) [0|200] "unit2" Diag,Logger
+ SG_ Msg_Count_115_Sig_3 m0M : 54|32@0+ (1,0) [0|320] "unit3" Logger,Engine
+
+BO_ 607 Msg_Flag_116: 8 Display
+ SG_ Msg_Flag_116_Sig_0 : 12|16@0+ (1,0) [0|160] "unit0" Gateway,Diag
+ SG_ Msg_Flag_116_Sig_1 : 39|20@1- (1,0) [0|200] "unit1" Diag,Logger
+ SG_ Msg_Flag_116_Sig_2 : 38|32@0+ (1,0) [0|320] "unit2" Logger,Engine
+ SG_ Msg_Flag_116_Sig_3 : 17|1@1- (1,0) [0|10] "unit3" Engine,ECU
+ SG_ Msg_Flag_116_Sig_4 : 29|4@0+ (1,0) [0|40] "unit4" ECU,Display
+
+BO_ 610 Msg_Press_117: 8 Gateway
+ SG_ Msg_Press_117_Sig_0 : 19|20@1- (1,0) [0|200] "unit0" Diag,Logger
+ SG_ Msg_Press_117_Sig_1 : 50|32@0+ (1,0) [0|320] "unit1" Logger,Engine
+ SG_ Msg_Press_117_Sig_2 : 61|1@1- (1,0) [0|10] "unit2" Engine,ECU
+ SG_ Msg_Press_117_Sig_3 : 9|4@0+ (1,0) [0|40] "unit3" ECU,Display
+ SG_ Msg_Press_117_Sig_4 : 24|8@1- (1,0) [0|80] "unit4" Display,Gateway
+ SG_ Msg_Press_117_Sig_5 : 11|12@0+ (1,0) [0|120] "unit5" Gateway,Diag
+CM_ SG_ 610 Msg_Press_117_Sig_1 "Signal 117 comment";
+
+BO_ 613 Msg_Torque_118: 8 Diag
+ SG_ Msg_Torque_118_Sig_0 : 26|32@0+ (1,0) [0|320] "unit0" Logger,Engine
+ SG_ Msg_Torque_118_Sig_1 : 37|1@1- (1,0) [0|10] "unit1" Engine,ECU
+ SG_ Msg_Torque_118_Sig_2 : 49|4@0+ (1,0) [0|40] "unit2" ECU,Display
+ SG_ Msg_Torque_118_Sig_3 : 0|8@1- (1,0) [0|80] "unit3" Display,Gateway
+ SG_ Msg_Torque_118_Sig_4 : 51|12@0+ (1,0) [0|120] "unit4" Gateway,Diag
+ SG_ Msg_Torque_118_Sig_5 : 10|16@1- (1,0) [0|160] "unit5" Diag,Logger
+ SG_ Msg_Torque_118_Sig_6 : 37|20@0+ (1,0) [0|200] "unit6" Logger,Engine
+
+BO_ 616 Msg_Rpm_119: 8 Logger
+ SG_ Msg_Rpm_119_Sig_0 : 1|1@1- (1,0) [0|10] "unit0" Engine,ECU
+ SG_ Msg_Rpm_119_Sig_1 : 13|4@0+ (1,0) [0|40] "unit1" ECU,Display
+ SG_ Msg_Rpm_119_Sig_2 : 28|8@1- (1,0) [0|80] "unit2" Display,Gateway
+ SG_ Msg_Rpm_119_Sig_3 : 15|12@0+ (1,0) [0|120] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_119_Sig_4 : 38|16@1- (1,0) [0|160] "unit4" Diag,Logger
+ SG_ Msg_Rpm_119_Sig_5 : 1|20@0+ (1,0) [0|200] "unit5" Logger,Engine
+ SG_ Msg_Rpm_119_Sig_6 : 0|32@1- (1,0) [0|320] "unit6" Engine,ECU
+ SG_ Msg_Rpm_119_Sig_7 : 43|1@0+ (1,0) [0|10] "unit7" ECU,Display
+VAL_ 616 Msg_Rpm_119_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+SIG_VALTYPE_ 616 Msg_Rpm_119_Sig_1 : 1;
+
+BO_ 619 Msg_Speed_120: 8 Engine
+ SG_ Msg_Speed_120_Sig_0 M : 8|4@0+ (1,0) [0|40] "unit0" ECU,Display
+ SG_ Msg_Speed_120_Sig_1 m1M : 23|8@1- (1,0) [0|80] "unit1" Display,Gateway
+ SG_ Msg_Speed_120_Sig_2 m2M : 42|12@0+ (1,0) [0|120] "unit2" Gateway,Diag
+
+BO_ 622 Msg_Temp_121: 8 ECU
+ SG_ Msg_Temp_121_Sig_0 : 15|8@1- (1,0) [0|80] "unit0" Display,Gateway
+ SG_ Msg_Temp_121_Sig_1 : 34|12@0+ (1,0) [0|120] "unit1" Gateway,Diag
+ SG_ Msg_Temp_121_Sig_2 : 25|16@1- (1,0) [0|160] "unit2" Diag,Logger
+ SG_ Msg_Temp_121_Sig_3 : 52|20@0+ (1,0) [0|200] "unit3" Logger,Engine
+CM_ BO_ 622 "Message 121 description with "quotes" and symbols";
+
+BO_ 625 Msg_Volt_122: 8 Display
+ SG_ Msg_Volt_122_Sig_0 : 22|12@0+ (1,0) [0|120] "unit0" Gateway,Diag
+ SG_ Msg_Volt_122_Sig_1 : 13|16@1- (1,0) [0|160] "unit1" Diag,Logger
+ SG_ Msg_Volt_122_Sig_2 : 40|20@0+ (1,0) [0|200] "unit2" Logger,Engine
+ SG_ Msg_Volt_122_Sig_3 : 7|32@1- (1,0) [0|320] "unit3" Engine,ECU
+ SG_ Msg_Volt_122_Sig_4 : 18|1@0+ (1,0) [0|10] "unit4" ECU,Display
+
+BO_ 628 Msg_Curr_123: 8 Gateway
+ SG_ Msg_Curr_123_Sig_0 : 29|16@1- (1,0) [0|160] "unit0" Diag,Logger
+ SG_ Msg_Curr_123_Sig_1 : 24|20@0+ (1,0) [0|200] "unit1" Logger,Engine
+ SG_ Msg_Curr_123_Sig_2 : 55|32@1- (1,0) [0|320] "unit2" Engine,ECU
+ SG_ Msg_Curr_123_Sig_3 : 34|1@0+ (1,0) [0|10] "unit3" ECU,Display
+ SG_ Msg_Curr_123_Sig_4 : 14|4@1- (1,0) [0|40] "unit4" Display,Gateway
+ SG_ Msg_Curr_123_Sig_5 : 29|8@0+ (1,0) [0|80] "unit5" Gateway,Diag
+
+BO_ 631 Msg_Status_124: 8 Diag
+ SG_ Msg_Status_124_Sig_0 : 4|20@0+ (1,0) [0|200] "unit0" Logger,Engine
+ SG_ Msg_Status_124_Sig_1 : 35|32@1- (1,0) [0|320] "unit1" Engine,ECU
+ SG_ Msg_Status_124_Sig_2 : 14|1@0+ (1,0) [0|10] "unit2" ECU,Display
+ SG_ Msg_Status_124_Sig_3 : 58|4@1- (1,0) [0|40] "unit3" Display,Gateway
+ SG_ Msg_Status_124_Sig_4 : 9|8@0+ (1,0) [0|80] "unit4" Gateway,Diag
+ SG_ Msg_Status_124_Sig_5 : 28|12@1- (1,0) [0|120] "unit5" Diag,Logger
+ SG_ Msg_Status_124_Sig_6 : 19|16@0+ (1,0) [0|160] "unit6" Logger,Engine
+
+BO_ 634 Msg_Count_125: 8 Logger
+ SG_ Msg_Count_125_Sig_0 M : 11|32@1- (1,0) [0|320] "unit0" Engine,ECU
+ SG_ Msg_Count_125_Sig_1 m1M : 54|1@0+ (1,0) [0|10] "unit1" ECU,Display
+ SG_ Msg_Count_125_Sig_2 m2M : 34|4@1- (1,0) [0|40] "unit2" Display,Gateway
+ SG_ Msg_Count_125_Sig_3 m0M : 49|8@0+ (1,0) [0|80] "unit3" Gateway,Diag
+ SG_ Msg_Count_125_Sig_4 m1M : 4|12@1- (1,0) [0|120] "unit4" Diag,Logger
+ SG_ Msg_Count_125_Sig_5 m2M : 59|16@0+ (1,0) [0|160] "unit5" Logger,Engine
+ SG_ Msg_Count_125_Sig_6 m0M : 22|20@1- (1,0) [0|200] "unit6" Engine,ECU
+ SG_ Msg_Count_125_Sig_7 m1M : 53|32@0+ (1,0) [0|320] "unit7" ECU,Display
+
+BO_ 637 Msg_Flag_126: 8 Engine
+ SG_ Msg_Flag_126_Sig_0 : 18|1@0+ (1,0) [0|10] "unit0" ECU,Display
+ SG_ Msg_Flag_126_Sig_1 : 30|4@1- (1,0) [0|40] "unit1" Display,Gateway
+ SG_ Msg_Flag_126_Sig_2 : 13|8@0+ (1,0) [0|80] "unit2" Gateway,Diag
+VAL_ 637 Msg_Flag_126_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 640 Msg_Press_127: 8 ECU
+ SG_ Msg_Press_127_Sig_0 : 25|4@1- (1,0) [0|40] "unit0" Display,Gateway
+ SG_ Msg_Press_127_Sig_1 : 8|8@0+ (1,0) [0|80] "unit1" Gateway,Diag
+ SG_ Msg_Press_127_Sig_2 : 27|12@1- (1,0) [0|120] "unit2" Diag,Logger
+ SG_ Msg_Press_127_Sig_3 : 50|16@0+ (1,0) [0|160] "unit3" Logger,Engine
+
+BO_ 643 Msg_Torque_128: 8 Display
+ SG_ Msg_Torque_128_Sig_0 : 0|8@0+ (1,0) [0|80] "unit0" Gateway,Diag
+ SG_ Msg_Torque_128_Sig_1 : 19|12@1- (1,0) [0|120] "unit1" Diag,Logger
+ SG_ Msg_Torque_128_Sig_2 : 42|16@0+ (1,0) [0|160] "unit2" Logger,Engine
+ SG_ Msg_Torque_128_Sig_3 : 37|20@1- (1,0) [0|200] "unit3" Engine,ECU
+ SG_ Msg_Torque_128_Sig_4 : 4|32@0+ (1,0) [0|320] "unit4" ECU,Display
+
+BO_ 646 Msg_Rpm_129: 8 Gateway
+ SG_ Msg_Rpm_129_Sig_0 : 7|12@1- (1,0) [0|120] "unit0" Diag,Logger
+ SG_ Msg_Rpm_129_Sig_1 : 30|16@0+ (1,0) [0|160] "unit1" Logger,Engine
+ SG_ Msg_Rpm_129_Sig_2 : 57|20@1- (1,0) [0|200] "unit2" Engine,ECU
+ SG_ Msg_Rpm_129_Sig_3 : 56|32@0+ (1,0) [0|320] "unit3" ECU,Display
+ SG_ Msg_Rpm_129_Sig_4 : 35|1@1- (1,0) [0|10] "unit4" Display,Gateway
+ SG_ Msg_Rpm_129_Sig_5 : 47|4@0+ (1,0) [0|40] "unit5" Gateway,Diag
+
+BO_ 649 Msg_Speed_130: 8 Diag
+ SG_ Msg_Speed_130_Sig_0 M : 14|16@0+ (1,0) [0|160] "unit0" Logger,Engine
+ SG_ Msg_Speed_130_Sig_1 m1M : 41|20@1- (1,0) [0|200] "unit1" Engine,ECU
+ SG_ Msg_Speed_130_Sig_2 m2M : 40|32@0+ (1,0) [0|320] "unit2" ECU,Display
+ SG_ Msg_Speed_130_Sig_3 m0M : 19|1@1- (1,0) [0|10] "unit3" Display,Gateway
+ SG_ Msg_Speed_130_Sig_4 m1M : 31|4@0+ (1,0) [0|40] "unit4" Gateway,Diag
+ SG_ Msg_Speed_130_Sig_5 m2M : 14|8@1- (1,0) [0|80] "unit5" Diag,Logger
+ SG_ Msg_Speed_130_Sig_6 m0M : 33|12@0+ (1,0) [0|120] "unit6" Logger,Engine
+CM_ SG_ 649 Msg_Speed_130_Sig_1 "Signal 130 comment";
+
+BO_ 652 Msg_Temp_131: 8 Logger
+ SG_ Msg_Temp_131_Sig_0 : 21|20@1- (1,0) [0|200] "unit0" Engine,ECU
+ SG_ Msg_Temp_131_Sig_1 : 20|32@0+ (1,0) [0|320] "unit1" ECU,Display
+ SG_ Msg_Temp_131_Sig_2 : 63|1@1- (1,0) [0|10] "unit2" Display,Gateway
+ SG_ Msg_Temp_131_Sig_3 : 11|4@0+ (1,0) [0|40] "unit3" Gateway,Diag
+ SG_ Msg_Temp_131_Sig_4 : 58|8@1- (1,0) [0|80] "unit4" Diag,Logger
+ SG_ Msg_Temp_131_Sig_5 : 13|12@0+ (1,0) [0|120] "unit5" Logger,Engine
+ SG_ Msg_Temp_131_Sig_6 : 36|16@1- (1,0) [0|160] "unit6" Engine,ECU
+ SG_ Msg_Temp_131_Sig_7 : 31|20@0+ (1,0) [0|200] "unit7" ECU,Display
+
+BO_ 655 Msg_Volt_132: 8 Engine
+ SG_ Msg_Volt_132_Sig_0 : 28|32@0+ (1,0) [0|320] "unit0" ECU,Display
+ SG_ Msg_Volt_132_Sig_1 : 39|1@1- (1,0) [0|10] "unit1" Display,Gateway
+ SG_ Msg_Volt_132_Sig_2 : 51|4@0+ (1,0) [0|40] "unit2" Gateway,Diag
+CM_ BO_ 655 "Message 132 description with "quotes" and symbols";
+
+BO_ 658 Msg_Curr_133: 8 ECU
+ SG_ Msg_Curr_133_Sig_0 : 3|1@1- (1,0) [0|10] "unit0" Display,Gateway
+ SG_ Msg_Curr_133_Sig_1 : 15|4@0+ (1,0) [0|40] "unit1" Gateway,Diag
+ SG_ Msg_Curr_133_Sig_2 : 30|8@1- (1,0) [0|80] "unit2" Diag,Logger
+ SG_ Msg_Curr_133_Sig_3 : 17|12@0+ (1,0) [0|120] "unit3" Logger,Engine
+VAL_ 658 Msg_Curr_133_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+SIG_VALTYPE_ 658 Msg_Curr_133_Sig_2 : 2;
+
+BO_ 661 Msg_Status_134: 8 Display
+ SG_ Msg_Status_134_Sig_0 : 10|4@0+ (1,0) [0|40] "unit0" Gateway,Diag
+ SG_ Msg_Status_134_Sig_1 : 25|8@1- (1,0) [0|80] "unit1" Diag,Logger
+ SG_ Msg_Status_134_Sig_2 : 12|12@0+ (1,0) [0|120] "unit2" Logger,Engine
+ SG_ Msg_Status_134_Sig_3 : 35|16@1- (1,0) [0|160] "unit3" Engine,ECU
+ SG_ Msg_Status_134_Sig_4 : 62|20@0+ (1,0) [0|200] "unit4" ECU,Display
+
+BO_ 664 Msg_Count_135: 8 Gateway
+ SG_ Msg_Count_135_Sig_0 M : 17|8@1- (1,0) [0|80] "unit0" Diag,Logger
+ SG_ Msg_Count_135_Sig_1 m1M : 36|12@0+ (1,0) [0|120] "unit1" Logger,Engine
+ SG_ Msg_Count_135_Sig_2 m2M : 27|16@1- (1,0) [0|160] "unit2" Engine,ECU
+ SG_ Msg_Count_135_Sig_3 m0M : 54|20@0+ (1,0) [0|200] "unit3" ECU,Display
+ SG_ Msg_Count_135_Sig_4 m1M : 21|32@1- (1,0) [0|320] "unit4" Display,Gateway
+ SG_ Msg_Count_135_Sig_5 m2M : 32|1@0+ (1,0) [0|10] "unit5" Gateway,Diag
+
+BO_ 667 Msg_Flag_136: 8 Diag
+ SG_ Msg_Flag_136_Sig_0 : 24|12@0+ (1,0) [0|120] "unit0" Logger,Engine
+ SG_ Msg_Flag_136_Sig_1 : 15|16@1- (1,0) [0|160] "unit1" Engine,ECU
+ SG_ Msg_Flag_136_Sig_2 : 42|20@0+ (1,0) [0|200] "unit2" ECU,Display
+ SG_ Msg_Flag_136_Sig_3 : 9|32@1- (1,0) [0|320] "unit3" Display,Gateway
+ SG_ Msg_Flag_136_Sig_4 : 20|1@0+ (1,0) [0|10] "unit4" Gateway,Diag
+ SG_ Msg_Flag_136_Sig_5 : 32|4@1- (1,0) [0|40] "unit5" Diag,Logger
+ SG_ Msg_Flag_136_Sig_6 : 47|8@0+ (1,0) [0|80] "unit6" Logger,Engine
+SIG_VALTYPE_ 667 Msg_Flag_136_Sig_1 : 1;
+
+BO_ 670 Msg_Press_137: 8 Logger
+ SG_ Msg_Press_137_Sig_0 : 31|16@1- (1,0) [0|160] "unit0" Engine,ECU
+ SG_ Msg_Press_137_Sig_1 : 26|20@0+ (1,0) [0|200] "unit1" ECU,Display
+ SG_ Msg_Press_137_Sig_2 : 57|32@1- (1,0) [0|320] "unit2" Display,Gateway
+ SG_ Msg_Press_137_Sig_3 : 4|1@0+ (1,0) [0|10] "unit3" Gateway,Diag
+ SG_ Msg_Press_137_Sig_4 : 16|4@1- (1,0) [0|40] "unit4" Diag,Logger
+ SG_ Msg_Press_137_Sig_5 : 31|8@0+ (1,0) [0|80] "unit5" Logger,Engine
+ SG_ Msg_Press_137_Sig_6 : 18|12@1- (1,0) [0|120] "unit6" Engine,ECU
+ SG_ Msg_Press_137_Sig_7 : 41|16@0+ (1,0) [0|160] "unit7" ECU,Display
+
+BO_ 673 Msg_Torque_138: 8 Engine
+ SG_ Msg_Torque_138_Sig_0 : 6|20@0+ (1,0) [0|200] "unit0" ECU,Display
+ SG_ Msg_Torque_138_Sig_1 : 37|32@1- (1,0) [0|320] "unit1" Display,Gateway
+ SG_ Msg_Torque_138_Sig_2 : 16|1@0+ (1,0) [0|10] "unit2" Gateway,Diag
+
+BO_ 676 Msg_Rpm_139: 8 ECU
+ SG_ Msg_Rpm_139_Sig_0 : 13|32@1- (1,0) [0|320] "unit0" Display,Gateway
+ SG_ Msg_Rpm_139_Sig_1 : 56|1@0+ (1,0) [0|10] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_139_Sig_2 : 36|4@1- (1,0) [0|40] "unit2" Diag,Logger
+ SG_ Msg_Rpm_139_Sig_3 : 51|8@0+ (1,0) [0|80] "unit3" Logger,Engine
+
+BO_ 679 Msg_Speed_140: 8 Display
+ SG_ Msg_Speed_140_Sig_0 M : 20|1@0+ (1,0) [0|10] "unit0" Gateway,Diag
+ SG_ Msg_Speed_140_Sig_1 m1M : 32|4@1- (1,0) [0|40] "unit1" Diag,Logger
+ SG_ Msg_Speed_140_Sig_2 m2M : 15|8@0+ (1,0) [0|80] "unit2" Logger,Engine
+ SG_ Msg_Speed_140_Sig_3 m0M : 34|12@1- (1,0) [0|120] "unit3" Engine,ECU
+ SG_ Msg_Speed_140_Sig_4 m1M : 25|16@0+ (1,0) [0|160] "unit4" ECU,Display
+VAL_ 679 Msg_Speed_140_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 682 Msg_Temp_141: 8 Gateway
+ SG_ Msg_Temp_141_Sig_0 : 27|4@1- (1,0) [0|40] "unit0" Diag,Logger
+ SG_ Msg_Temp_141_Sig_1 : 10|8@0+ (1,0) [0|80] "unit1" Logger,Engine
+ SG_ Msg_Temp_141_Sig_2 : 29|12@1- (1,0) [0|120] "unit2" Engine,ECU
+ SG_ Msg_Temp_141_Sig_3 : 52|16@0+ (1,0) [0|160] "unit3" ECU,Display
+ SG_ Msg_Temp_141_Sig_4 : 47|20@1- (1,0) [0|200] "unit4" Display,Gateway
+ SG_ Msg_Temp_141_Sig_5 : 14|32@0+ (1,0) [0|320] "unit5" Gateway,Diag
+
+BO_ 685 Msg_Volt_142: 8 Diag
+ SG_ Msg_Volt_142_Sig_0 : 2|8@0+ (1,0) [0|80] "unit0" Logger,Engine
+ SG_ Msg_Volt_142_Sig_1 : 21|12@1- (1,0) [0|120] "unit1" Engine,ECU
+ SG_ Msg_Volt_142_Sig_2 : 44|16@0+ (1,0) [0|160] "unit2" ECU,Display
+ SG_ Msg_Volt_142_Sig_3 : 39|20@1- (1,0) [0|200] "unit3" Display,Gateway
+ SG_ Msg_Volt_142_Sig_4 : 6|32@0+ (1,0) [0|320] "unit4" Gateway,Diag
+ SG_ Msg_Volt_142_Sig_5 : 49|1@1- (1,0) [0|10] "unit5" Diag,Logger
+ SG_ Msg_Volt_142_Sig_6 : 29|4@0+ (1,0) [0|40] "unit6" Logger,Engine
+
+BO_ 688 Msg_Curr_143: 8 Logger
+ SG_ Msg_Curr_143_Sig_0 : 9|12@1- (1,0) [0|120] "unit0" Engine,ECU
+ SG_ Msg_Curr_143_Sig_1 : 32|16@0+ (1,0) [0|160] "unit1" ECU,Display
+ SG_ Msg_Curr_143_Sig_2 : 59|20@1- (1,0) [0|200] "unit2" Display,Gateway
+ SG_ Msg_Curr_143_Sig_3 : 58|32@0+ (1,0) [0|320] "unit3" Gateway,Diag
+ SG_ Msg_Curr_143_Sig_4 : 37|1@1- (1,0) [0|10] "unit4" Diag,Logger
+ SG_ Msg_Curr_143_Sig_5 : 17|4@0+ (1,0) [0|40] "unit5" Logger,Engine
+ SG_ Msg_Curr_143_Sig_6 : 32|8@1- (1,0) [0|80] "unit6" Engine,ECU
+ SG_ Msg_Curr_143_Sig_7 : 51|12@0+ (1,0) [0|120] "unit7" ECU,Display
+CM_ BO_ 688 "Message 143 description with "quotes" and symbols";
+CM_ SG_ 688 Msg_Curr_143_Sig_1 "Signal 143 comment";
+
+BO_ 691 Msg_Status_144: 8 Engine
+ SG_ Msg_Status_144_Sig_0 : 16|16@0+ (1,0) [0|160] "unit0" ECU,Display
+ SG_ Msg_Status_144_Sig_1 : 43|20@1- (1,0) [0|200] "unit1" Display,Gateway
+ SG_ Msg_Status_144_Sig_2 : 42|32@0+ (1,0) [0|320] "unit2" Gateway,Diag
+
+BO_ 694 Msg_Count_145: 8 ECU
+ SG_ Msg_Count_145_Sig_0 M : 23|20@1- (1,0) [0|200] "unit0" Display,Gateway
+ SG_ Msg_Count_145_Sig_1 m1M : 22|32@0+ (1,0) [0|320] "unit1" Gateway,Diag
+ SG_ Msg_Count_145_Sig_2 m2M : 1|1@1- (1,0) [0|10] "unit2" Diag,Logger
+ SG_ Msg_Count_145_Sig_3 m0M : 13|4@0+ (1,0) [0|40] "unit3" Logger,Engine
+
+BO_ 697 Msg_Flag_146: 8 Display
+ SG_ Msg_Flag_146_Sig_0 : 30|32@0+ (1,0) [0|320] "unit0" Gateway,Diag
+ SG_ Msg_Flag_146_Sig_1 : 41|1@1- (1,0) [0|10] "unit1" Diag,Logger
+ SG_ Msg_Flag_146_Sig_2 : 53|4@0+ (1,0) [0|40] "unit2" Logger,Engine
+ SG_ Msg_Flag_146_Sig_3 : 4|8@1- (1,0) [0|80] "unit3" Engine,ECU
+ SG_ Msg_Flag_146_Sig_4 : 55|12@0+ (1,0) [0|120] "unit4" ECU,Display
+
+BO_ 700 Msg_Press_147: 8 Gateway
+ SG_ Msg_Press_147_Sig_0 : 5|1@1- (1,0) [0|10] "unit0" Diag,Logger
+ SG_ Msg_Press_147_Sig_1 : 17|4@0+ (1,0) [0|40] "unit1" Logger,Engine
+ SG_ Msg_Press_147_Sig_2 : 32|8@1- (1,0) [0|80] "unit2" Engine,ECU
+ SG_ Msg_Press_147_Sig_3 : 19|12@0+ (1,0) [0|120] "unit3" ECU,Display
+ SG_ Msg_Press_147_Sig_4 : 42|16@1- (1,0) [0|160] "unit4" Display,Gateway
+ SG_ Msg_Press_147_Sig_5 : 5|20@0+ (1,0) [0|200] "unit5" Gateway,Diag
+VAL_ 700 Msg_Press_147_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ 703 Msg_Torque_148: 8 Diag
+ SG_ Msg_Torque_148_Sig_0 : 12|4@0+ (1,0) [0|40] "unit0" Logger,Engine
+ SG_ Msg_Torque_148_Sig_1 : 27|8@1- (1,0) [0|80] "unit1" Engine,ECU
+ SG_ Msg_Torque_148_Sig_2 : 14|12@0+ (1,0) [0|120] "unit2" ECU,Display
+ SG_ Msg_Torque_148_Sig_3 : 37|16@1- (1,0) [0|160] "unit3" Display,Gateway
+ SG_ Msg_Torque_148_Sig_4 : 0|20@0+ (1,0) [0|200] "unit4" Gateway,Diag
+ SG_ Msg_Torque_148_Sig_5 : 63|32@1- (1,0) [0|320] "unit5" Diag,Logger
+ SG_ Msg_Torque_148_Sig_6 : 42|1@0+ (1,0) [0|10] "unit6" Logger,Engine
+
+BO_ 706 Msg_Rpm_149: 8 Logger
+ SG_ Msg_Rpm_149_Sig_0 : 19|8@1- (1,0) [0|80] "unit0" Engine,ECU
+ SG_ Msg_Rpm_149_Sig_1 : 38|12@0+ (1,0) [0|120] "unit1" ECU,Display
+ SG_ Msg_Rpm_149_Sig_2 : 29|16@1- (1,0) [0|160] "unit2" Display,Gateway
+ SG_ Msg_Rpm_149_Sig_3 : 56|20@0+ (1,0) [0|200] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_149_Sig_4 : 23|32@1- (1,0) [0|320] "unit4" Diag,Logger
+ SG_ Msg_Rpm_149_Sig_5 : 34|1@0+ (1,0) [0|10] "unit5" Logger,Engine
+ SG_ Msg_Rpm_149_Sig_6 : 46|4@1- (1,0) [0|40] "unit6" Engine,ECU
+ SG_ Msg_Rpm_149_Sig_7 : 29|8@0+ (1,0) [0|80] "unit7" ECU,Display
+
+BO_ -2147483392 Msg_Speed_150: 8 Engine
+ SG_ Msg_Speed_150_Sig_0 M : 26|12@0+ (1,0) [0|120] "unit0" ECU,Display
+ SG_ Msg_Speed_150_Sig_1 m1M : 17|16@1- (1,0) [0|160] "unit1" Display,Gateway
+ SG_ Msg_Speed_150_Sig_2 m2M : 44|20@0+ (1,0) [0|200] "unit2" Gateway,Diag
+
+BO_ -2147483385 Msg_Temp_151: 8 ECU
+ SG_ Msg_Temp_151_Sig_0 : 1|16@1- (1,0) [0|160] "unit0" Display,Gateway
+ SG_ Msg_Temp_151_Sig_1 : 28|20@0+ (1,0) [0|200] "unit1" Gateway,Diag
+ SG_ Msg_Temp_151_Sig_2 : 59|32@1- (1,0) [0|320] "unit2" Diag,Logger
+ SG_ Msg_Temp_151_Sig_3 : 6|1@0+ (1,0) [0|10] "unit3" Logger,Engine
+
+BO_ -2147483378 Msg_Volt_152: 8 Display
+ SG_ Msg_Volt_152_Sig_0 : 8|20@0+ (1,0) [0|200] "unit0" Gateway,Diag
+ SG_ Msg_Volt_152_Sig_1 : 39|32@1- (1,0) [0|320] "unit1" Diag,Logger
+ SG_ Msg_Volt_152_Sig_2 : 18|1@0+ (1,0) [0|10] "unit2" Logger,Engine
+ SG_ Msg_Volt_152_Sig_3 : 62|4@1- (1,0) [0|40] "unit3" Engine,ECU
+ SG_ Msg_Volt_152_Sig_4 : 13|8@0+ (1,0) [0|80] "unit4" ECU,Display
+SIG_VALTYPE_ -2147483378 Msg_Volt_152_Sig_2 : 2;
+
+BO_ -2147483371 Msg_Curr_153: 8 Gateway
+ SG_ Msg_Curr_153_Sig_0 : 15|32@1- (1,0) [0|320] "unit0" Diag,Logger
+ SG_ Msg_Curr_153_Sig_1 : 58|1@0+ (1,0) [0|10] "unit1" Logger,Engine
+ SG_ Msg_Curr_153_Sig_2 : 38|4@1- (1,0) [0|40] "unit2" Engine,ECU
+ SG_ Msg_Curr_153_Sig_3 : 53|8@0+ (1,0) [0|80] "unit3" ECU,Display
+ SG_ Msg_Curr_153_Sig_4 : 8|12@1- (1,0) [0|120] "unit4" Display,Gateway
+ SG_ Msg_Curr_153_Sig_5 : 63|16@0+ (1,0) [0|160] "unit5" Gateway,Diag
+SIG_VALTYPE_ -2147483371 Msg_Curr_153_Sig_1 : 1;
+
+BO_ -2147483364 Msg_Status_154: 8 Diag
+ SG_ Msg_Status_154_Sig_0 : 22|1@0+ (1,0) [0|10] "unit0" Logger,Engine
+ SG_ Msg_Status_154_Sig_1 : 2|4@1- (1,0) [0|40] "unit1" Engine,ECU
+ SG_ Msg_Status_154_Sig_2 : 17|8@0+ (1,0) [0|80] "unit2" ECU,Display
+ SG_ Msg_Status_154_Sig_3 : 36|12@1- (1,0) [0|120] "unit3" Display,Gateway
+ SG_ Msg_Status_154_Sig_4 : 27|16@0+ (1,0) [0|160] "unit4" Gateway,Diag
+ SG_ Msg_Status_154_Sig_5 : 54|20@1- (1,0) [0|200] "unit5" Diag,Logger
+ SG_ Msg_Status_154_Sig_6 : 21|32@0+ (1,0) [0|320] "unit6" Logger,Engine
+VAL_ -2147483364 Msg_Status_154_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+CM_ BO_ -2147483364 "Message 154 description with "quotes" and symbols";
+
+BO_ -2147483357 Msg_Count_155: 8 Logger
+ SG_ Msg_Count_155_Sig_0 M : 29|4@1- (1,0) [0|40] "unit0" Engine,ECU
+ SG_ Msg_Count_155_Sig_1 m1M : 12|8@0+ (1,0) [0|80] "unit1" ECU,Display
+ SG_ Msg_Count_155_Sig_2 m2M : 31|12@1- (1,0) [0|120] "unit2" Display,Gateway
+ SG_ Msg_Count_155_Sig_3 m0M : 54|16@0+ (1,0) [0|160] "unit3" Gateway,Diag
+ SG_ Msg_Count_155_Sig_4 m1M : 49|20@1- (1,0) [0|200] "unit4" Diag,Logger
+ SG_ Msg_Count_155_Sig_5 m2M : 16|32@0+ (1,0) [0|320] "unit5" Logger,Engine
+ SG_ Msg_Count_155_Sig_6 m0M : 59|1@1- (1,0) [0|10] "unit6" Engine,ECU
+ SG_ Msg_Count_155_Sig_7 m1M : 39|4@0+ (1,0) [0|40] "unit7" ECU,Display
+
+BO_ -2147483350 Msg_Flag_156: 8 Engine
+ SG_ Msg_Flag_156_Sig_0 : 4|8@0+ (1,0) [0|80] "unit0" ECU,Display
+ SG_ Msg_Flag_156_Sig_1 : 23|12@1- (1,0) [0|120] "unit1" Display,Gateway
+ SG_ Msg_Flag_156_Sig_2 : 46|16@0+ (1,0) [0|160] "unit2" Gateway,Diag
+CM_ SG_ -2147483350 Msg_Flag_156_Sig_1 "Signal 156 comment";
+
+BO_ -2147483343 Msg_Press_157: 8 ECU
+ SG_ Msg_Press_157_Sig_0 : 11|12@1- (1,0) [0|120] "unit0" Display,Gateway
+ SG_ Msg_Press_157_Sig_1 : 34|16@0+ (1,0) [0|160] "unit1" Gateway,Diag
+ SG_ Msg_Press_157_Sig_2 : 29|20@1- (1,0) [0|200] "unit2" Diag,Logger
+ SG_ Msg_Press_157_Sig_3 : 60|32@0+ (1,0) [0|320] "unit3" Logger,Engine
+
+BO_ -2147483336 Msg_Torque_158: 8 Display
+ SG_ Msg_Torque_158_Sig_0 : 18|16@0+ (1,0) [0|160] "unit0" Gateway,Diag
+ SG_ Msg_Torque_158_Sig_1 : 45|20@1- (1,0) [0|200] "unit1" Diag,Logger
+ SG_ Msg_Torque_158_Sig_2 : 44|32@0+ (1,0) [0|320] "unit2" Logger,Engine
+ SG_ Msg_Torque_158_Sig_3 : 23|1@1- (1,0) [0|10] "unit3" Engine,ECU
+ SG_ Msg_Torque_158_Sig_4 : 35|4@0+ (1,0) [0|40] "unit4" ECU,Display
+
+BO_ -2147483329 Msg_Rpm_159: 8 Gateway
+ SG_ Msg_Rpm_159_Sig_0 : 25|20@1- (1,0) [0|200] "unit0" Diag,Logger
+ SG_ Msg_Rpm_159_Sig_1 : 24|32@0+ (1,0) [0|320] "unit1" Logger,Engine
+ SG_ Msg_Rpm_159_Sig_2 : 3|1@1- (1,0) [0|10] "unit2" Engine,ECU
+ SG_ Msg_Rpm_159_Sig_3 : 15|4@0+ (1,0) [0|40] "unit3" ECU,Display
+ SG_ Msg_Rpm_159_Sig_4 : 62|8@1- (1,0) [0|80] "unit4" Display,Gateway
+ SG_ Msg_Rpm_159_Sig_5 : 17|12@0+ (1,0) [0|120] "unit5" Gateway,Diag
+
+BO_ -2147483322 Msg_Speed_160: 8 Diag
+ SG_ Msg_Speed_160_Sig_0 M : 0|32@0+ (1,0) [0|320] "unit0" Logger,Engine
+ SG_ Msg_Speed_160_Sig_1 m1M : 43|1@1- (1,0) [0|10] "unit1" Engine,ECU
+ SG_ Msg_Speed_160_Sig_2 m2M : 55|4@0+ (1,0) [0|40] "unit2" ECU,Display
+ SG_ Msg_Speed_160_Sig_3 m0M : 38|8@1- (1,0) [0|80] "unit3" Display,Gateway
+ SG_ Msg_Speed_160_Sig_4 m1M : 57|12@0+ (1,0) [0|120] "unit4" Gateway,Diag
+ SG_ Msg_Speed_160_Sig_5 m2M : 16|16@1- (1,0) [0|160] "unit5" Diag,Logger
+ SG_ Msg_Speed_160_Sig_6 m0M : 11|20@0+ (1,0) [0|200] "unit6" Logger,Engine
+
+BO_ -2147483315 Msg_Temp_161: 8 Logger
+ SG_ Msg_Temp_161_Sig_0 : 7|1@1- (1,0) [0|10] "unit0" Engine,ECU
+ SG_ Msg_Temp_161_Sig_1 : 19|4@0+ (1,0) [0|40] "unit1" ECU,Display
+ SG_ Msg_Temp_161_Sig_2 : 34|8@1- (1,0) [0|80] "unit2" Display,Gateway
+ SG_ Msg_Temp_161_Sig_3 : 21|12@0+ (1,0) [0|120] "unit3" Gateway,Diag
+ SG_ Msg_Temp_161_Sig_4 : 44|16@1- (1,0) [0|160] "unit4" Diag,Logger
+ SG_ Msg_Temp_161_Sig_5 : 7|20@0+ (1,0) [0|200] "unit5" Logger,Engine
+ SG_ Msg_Temp_161_Sig_6 : 6|32@1- (1,0) [0|320] "unit6" Engine,ECU
+ SG_ Msg_Temp_161_Sig_7 : 49|1@0+ (1,0) [0|10] "unit7" ECU,Display
+VAL_ -2147483315 Msg_Temp_161_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ -2147483308 Msg_Volt_162: 8 Engine
+ SG_ Msg_Volt_162_Sig_0 : 14|4@0+ (1,0) [0|40] "unit0" ECU,Display
+ SG_ Msg_Volt_162_Sig_1 : 29|8@1- (1,0) [0|80] "unit1" Display,Gateway
+ SG_ Msg_Volt_162_Sig_2 : 16|12@0+ (1,0) [0|120] "unit2" Gateway,Diag
+
+BO_ -2147483301 Msg_Curr_163: 8 ECU
+ SG_ Msg_Curr_163_Sig_0 : 21|8@1- (1,0) [0|80] "unit0" Display,Gateway
+ SG_ Msg_Curr_163_Sig_1 : 8|12@0+ (1,0) [0|120] "unit1" Gateway,Diag
+ SG_ Msg_Curr_163_Sig_2 : 31|16@1- (1,0) [0|160] "unit2" Diag,Logger
+ SG_ Msg_Curr_163_Sig_3 : 58|20@0+ (1,0) [0|200] "unit3" Logger,Engine
+
+BO_ -2147483294 Msg_Status_164: 8 Display
+ SG_ Msg_Status_164_Sig_0 : 28|12@0+ (1,0) [0|120] "unit0" Gateway,Diag
+ SG_ Msg_Status_164_Sig_1 : 19|16@1- (1,0) [0|160] "unit1" Diag,Logger
+ SG_ Msg_Status_164_Sig_2 : 46|20@0+ (1,0) [0|200] "unit2" Logger,Engine
+ SG_ Msg_Status_164_Sig_3 : 13|32@1- (1,0) [0|320] "unit3" Engine,ECU
+ SG_ Msg_Status_164_Sig_4 : 24|1@0+ (1,0) [0|10] "unit4" ECU,Display
+
+BO_ -2147483287 Msg_Count_165: 8 Gateway
+ SG_ Msg_Count_165_Sig_0 M : 3|16@1- (1,0) [0|160] "unit0" Diag,Logger
+ SG_ Msg_Count_165_Sig_1 m1M : 30|20@0+ (1,0) [0|200] "unit1" Logger,Engine
+ SG_ Msg_Count_165_Sig_2 m2M : 61|32@1- (1,0) [0|320] "unit2" Engine,ECU
+ SG_ Msg_Count_165_Sig_3 m0M : 8|1@0+ (1,0) [0|10] "unit3" ECU,Display
+ SG_ Msg_Count_165_Sig_4 m1M : 20|4@1- (1,0) [0|40] "unit4" Display,Gateway
+ SG_ Msg_Count_165_Sig_5 m2M : 35|8@0+ (1,0) [0|80] "unit5" Gateway,Diag
+CM_ BO_ -2147483287 "Message 165 description with "quotes" and symbols";
+
+BO_ -2147483280 Msg_Flag_166: 8 Diag
+ SG_ Msg_Flag_166_Sig_0 : 10|20@0+ (1,0) [0|200] "unit0" Logger,Engine
+ SG_ Msg_Flag_166_Sig_1 : 41|32@1- (1,0) [0|320] "unit1" Engine,ECU
+ SG_ Msg_Flag_166_Sig_2 : 52|1@0+ (1,0) [0|10] "unit2" ECU,Display
+ SG_ Msg_Flag_166_Sig_3 : 0|4@1- (1,0) [0|40] "unit3" Display,Gateway
+ SG_ Msg_Flag_166_Sig_4 : 15|8@0+ (1,0) [0|80] "unit4" Gateway,Diag
+ SG_ Msg_Flag_166_Sig_5 : 2|12@1- (1,0) [0|120] "unit5" Diag,Logger
+ SG_ Msg_Flag_166_Sig_6 : 25|16@0+ (1,0) [0|160] "unit6" Logger,Engine
+
+BO_ -2147483273 Msg_Press_167: 8 Logger
+ SG_ Msg_Press_167_Sig_0 : 17|32@1- (1,0) [0|320] "unit0" Engine,ECU
+ SG_ Msg_Press_167_Sig_1 : 60|1@0+ (1,0) [0|10] "unit1" ECU,Display
+ SG_ Msg_Press_167_Sig_2 : 40|4@1- (1,0) [0|40] "unit2" Display,Gateway
+ SG_ Msg_Press_167_Sig_3 : 55|8@0+ (1,0) [0|80] "unit3" Gateway,Diag
+ SG_ Msg_Press_167_Sig_4 : 10|12@1- (1,0) [0|120] "unit4" Diag,Logger
+ SG_ Msg_Press_167_Sig_5 : 1|16@0+ (1,0) [0|160] "unit5" Logger,Engine
+ SG_ Msg_Press_167_Sig_6 : 28|20@1- (1,0) [0|200] "unit6" Engine,ECU
+ SG_ Msg_Press_167_Sig_7 : 59|32@0+ (1,0) [0|320] "unit7" ECU,Display
+
+BO_ -2147483266 Msg_Torque_168: 8 Engine
+ SG_ Msg_Torque_168_Sig_0 : 24|1@0+ (1,0) [0|10] "unit0" ECU,Display
+ SG_ Msg_Torque_168_Sig_1 : 4|4@1- (1,0) [0|40] "unit1" Display,Gateway
+ SG_ Msg_Torque_168_Sig_2 : 19|8@0+ (1,0) [0|80] "unit2" Gateway,Diag
+VAL_ -2147483266 Msg_Torque_168_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ -2147483259 Msg_Rpm_169: 8 ECU
+ SG_ Msg_Rpm_169_Sig_0 : 31|4@1- (1,0) [0|40] "unit0" Display,Gateway
+ SG_ Msg_Rpm_169_Sig_1 : 14|8@0+ (1,0) [0|80] "unit1" Gateway,Diag
+ SG_ Msg_Rpm_169_Sig_2 : 33|12@1- (1,0) [0|120] "unit2" Diag,Logger
+ SG_ Msg_Rpm_169_Sig_3 : 24|16@0+ (1,0) [0|160] "unit3" Logger,Engine
+CM_ SG_ -2147483259 Msg_Rpm_169_Sig_1 "Signal 169 comment";
+
+BO_ -2147483252 Msg_Speed_170: 8 Display
+ SG_ Msg_Speed_170_Sig_0 M : 6|8@0+ (1,0) [0|80] "unit0" Gateway,Diag
+ SG_ Msg_Speed_170_Sig_1 m1M : 25|12@1- (1,0) [0|120] "unit1" Diag,Logger
+ SG_ Msg_Speed_170_Sig_2 m2M : 48|16@0+ (1,0) [0|160] "unit2" Logger,Engine
+ SG_ Msg_Speed_170_Sig_3 m0M : 43|20@1- (1,0) [0|200] "unit3" Engine,ECU
+ SG_ Msg_Speed_170_Sig_4 m1M : 10|32@0+ (1,0) [0|320] "unit4" ECU,Display
+SIG_VALTYPE_ -2147483252 Msg_Speed_170_Sig_1 : 1;
+
+BO_ -2147483245 Msg_Temp_171: 8 Gateway
+ SG_ Msg_Temp_171_Sig_0 : 13|12@1- (1,0) [0|120] "unit0" Diag,Logger
+ SG_ Msg_Temp_171_Sig_1 : 36|16@0+ (1,0) [0|160] "unit1" Logger,Engine
+ SG_ Msg_Temp_171_Sig_2 : 31|20@1- (1,0) [0|200] "unit2" Engine,ECU
+ SG_ Msg_Temp_171_Sig_3 : 62|32@0+ (1,0) [0|320] "unit3" ECU,Display
+ SG_ Msg_Temp_171_Sig_4 : 41|1@1- (1,0) [0|10] "unit4" Display,Gateway
+ SG_ Msg_Temp_171_Sig_5 : 21|4@0+ (1,0) [0|40] "unit5" Gateway,Diag
+SIG_VALTYPE_ -2147483245 Msg_Temp_171_Sig_2 : 2;
+
+BO_ -2147483238 Msg_Volt_172: 8 Diag
+ SG_ Msg_Volt_172_Sig_0 : 20|16@0+ (1,0) [0|160] "unit0" Logger,Engine
+ SG_ Msg_Volt_172_Sig_1 : 47|20@1- (1,0) [0|200] "unit1" Engine,ECU
+ SG_ Msg_Volt_172_Sig_2 : 46|32@0+ (1,0) [0|320] "unit2" ECU,Display
+ SG_ Msg_Volt_172_Sig_3 : 25|1@1- (1,0) [0|10] "unit3" Display,Gateway
+ SG_ Msg_Volt_172_Sig_4 : 5|4@0+ (1,0) [0|40] "unit4" Gateway,Diag
+ SG_ Msg_Volt_172_Sig_5 : 20|8@1- (1,0) [0|80] "unit5" Diag,Logger
+ SG_ Msg_Volt_172_Sig_6 : 39|12@0+ (1,0) [0|120] "unit6" Logger,Engine
+
+BO_ -2147483231 Msg_Curr_173: 8 Logger
+ SG_ Msg_Curr_173_Sig_0 : 27|20@1- (1,0) [0|200] "unit0" Engine,ECU
+ SG_ Msg_Curr_173_Sig_1 : 26|32@0+ (1,0) [0|320] "unit1" ECU,Display
+ SG_ Msg_Curr_173_Sig_2 : 5|1@1- (1,0) [0|10] "unit2" Display,Gateway
+ SG_ Msg_Curr_173_Sig_3 : 17|4@0+ (1,0) [0|40] "unit3" Gateway,Diag
+ SG_ Msg_Curr_173_Sig_4 : 0|8@1- (1,0) [0|80] "unit4" Diag,Logger
+ SG_ Msg_Curr_173_Sig_5 : 19|12@0+ (1,0) [0|120] "unit5" Logger,Engine
+ SG_ Msg_Curr_173_Sig_6 : 42|16@1- (1,0) [0|160] "unit6" Engine,ECU
+ SG_ Msg_Curr_173_Sig_7 : 37|20@0+ (1,0) [0|200] "unit7" ECU,Display
+
+BO_ -2147483224 Msg_Status_174: 8 Engine
+ SG_ Msg_Status_174_Sig_0 : 2|32@0+ (1,0) [0|320] "unit0" ECU,Display
+ SG_ Msg_Status_174_Sig_1 : 45|1@1- (1,0) [0|10] "unit1" Display,Gateway
+ SG_ Msg_Status_174_Sig_2 : 57|4@0+ (1,0) [0|40] "unit2" Gateway,Diag
+
+BO_ -2147483217 Msg_Count_175: 8 ECU
+ SG_ Msg_Count_175_Sig_0 M : 9|1@1- (1,0) [0|10] "unit0" Display,Gateway
+ SG_ Msg_Count_175_Sig_1 m1M : 21|4@0+ (1,0) [0|40] "unit1" Gateway,Diag
+ SG_ Msg_Count_175_Sig_2 m2M : 36|8@1- (1,0) [0|80] "unit2" Diag,Logger
+ SG_ Msg_Count_175_Sig_3 m0M : 23|12@0+ (1,0) [0|120] "unit3" Logger,Engine
+VAL_ -2147483217 Msg_Count_175_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BO_ -2147483210 Msg_Flag_176: 8 Display
+ SG_ Msg_Flag_176_Sig_0 : 16|4@0+ (1,0) [0|40] "unit0" Gateway,Diag
+ SG_ Msg_Flag_176_Sig_1 : 31|8@1- (1,0) [0|80] "unit1" Diag,Logger
+ SG_ Msg_Flag_176_Sig_2 : 18|12@0+ (1,0) [0|120] "unit2" Logger,Engine
+ SG_ Msg_Flag_176_Sig_3 : 41|16@1- (1,0) [0|160] "unit3" Engine,ECU
+ SG_ Msg_Flag_176_Sig_4 : 4|20@0+ (1,0) [0|200] "unit4" ECU,Display
+CM_ BO_ -2147483210 "Message 176 description with "quotes" and symbols";
+
+BO_ -2147483203 Msg_Press_177: 8 Gateway
+ SG_ Msg_Press_177_Sig_0 : 23|8@1- (1,0) [0|80] "unit0" Diag,Logger
+ SG_ Msg_Press_177_Sig_1 : 10|12@0+ (1,0) [0|120] "unit1" Logger,Engine
+ SG_ Msg_Press_177_Sig_2 : 33|16@1- (1,0) [0|160] "unit2" Engine,ECU
+ SG_ Msg_Press_177_Sig_3 : 60|20@0+ (1,0) [0|200] "unit3" ECU,Display
+ SG_ Msg_Press_177_Sig_4 : 59|32@1- (1,0) [0|320] "unit4" Display,Gateway
+ SG_ Msg_Press_177_Sig_5 : 38|1@0+ (1,0) [0|10] "unit5" Gateway,Diag
+
+BO_ -2147483196 Msg_Torque_178: 8 Diag
+ SG_ Msg_Torque_178_Sig_0 : 30|12@0+ (1,0) [0|120] "unit0" Logger,Engine
+ SG_ Msg_Torque_178_Sig_1 : 21|16@1- (1,0) [0|160] "unit1" Engine,ECU
+ SG_ Msg_Torque_178_Sig_2 : 48|20@0+ (1,0) [0|200] "unit2" ECU,Display
+ SG_ Msg_Torque_178_Sig_3 : 15|32@1- (1,0) [0|320] "unit3" Display,Gateway
+ SG_ Msg_Torque_178_Sig_4 : 26|1@0+ (1,0) [0|10] "unit4" Gateway,Diag
+ SG_ Msg_Torque_178_Sig_5 : 38|4@1- (1,0) [0|40] "unit5" Diag,Logger
+ SG_ Msg_Torque_178_Sig_6 : 21|8@0+ (1,0) [0|80] "unit6" Logger,Engine
+
+BO_ -2147483189 Msg_Rpm_179: 8 Logger
+ SG_ Msg_Rpm_179_Sig_0 : 5|16@1- (1,0) [0|160] "unit0" Engine,ECU
+ SG_ Msg_Rpm_179_Sig_1 : 32|20@0+ (1,0) [0|200] "unit1" ECU,Display
+ SG_ Msg_Rpm_179_Sig_2 : 63|32@1- (1,0) [0|320] "unit2" Display,Gateway
+ SG_ Msg_Rpm_179_Sig_3 : 10|1@0+ (1,0) [0|10] "unit3" Gateway,Diag
+ SG_ Msg_Rpm_179_Sig_4 : 22|4@1- (1,0) [0|40] "unit4" Diag,Logger
+ SG_ Msg_Rpm_179_Sig_5 : 37|8@0+ (1,0) [0|80] "unit5" Logger,Engine
+ SG_ Msg_Rpm_179_Sig_6 : 24|12@1- (1,0) [0|120] "unit6" Engine,ECU
+ SG_ Msg_Rpm_179_Sig_7 : 47|16@0+ (1,0) [0|160] "unit7" ECU,Display
+
+BO_ -2147483182 Msg_Speed_180: 8 Engine
+ SG_ Msg_Speed_180_Sig_0 M : 12|20@0+ (1,0) [0|200] "unit0" ECU,Display
+ SG_ Msg_Speed_180_Sig_1 m1M : 43|32@1- (1,0) [0|320] "unit1" Display,Gateway
+ SG_ Msg_Speed_180_Sig_2 m2M : 54|1@0+ (1,0) [0|10] "unit2" Gateway,Diag
+
+BO_ -2147483175 Msg_Temp_181: 8 ECU
+ SG_ Msg_Temp_181_Sig_0 : 19|32@1- (1,0) [0|320] "unit0" Display,Gateway
+ SG_ Msg_Temp_181_Sig_1 : 62|1@0+ (1,0) [0|10] "unit1" Gateway,Diag
+ SG_ Msg_Temp_181_Sig_2 : 42|4@1- (1,0) [0|40] "unit2" Diag,Logger
+ SG_ Msg_Temp_181_Sig_3 : 57|8@0+ (1,0) [0|80] "unit3" Logger,Engine
+
+BO_ -2147483168 Msg_Volt_182: 8 Display
+ SG_ Msg_Volt_182_Sig_0 : 26|1@0+ (1,0) [0|10] "unit0" Gateway,Diag
+ SG_ Msg_Volt_182_Sig_1 : 6|4@1- (1,0) [0|40] "unit1" Diag,Logger
+ SG_ Msg_Volt_182_Sig_2 : 21|8@0+ (1,0) [0|80] "unit2" Logger,Engine
+ SG_ Msg_Volt_182_Sig_3 : 40|12@1- (1,0) [0|120] "unit3" Engine,ECU
+ SG_ Msg_Volt_182_Sig_4 : 31|16@0+ (1,0) [0|160] "unit4" ECU,Display
+VAL_ -2147483168 Msg_Volt_182_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+CM_ SG_ -2147483168 Msg_Volt_182_Sig_1 "Signal 182 comment";
+
+BO_ -2147483161 Msg_Curr_183: 8 Gateway
+ SG_ Msg_Curr_183_Sig_0 : 1|4@1- (1,0) [0|40] "unit0" Diag,Logger
+ SG_ Msg_Curr_183_Sig_1 : 16|8@0+ (1,0) [0|80] "unit1" Logger,Engine
+ SG_ Msg_Curr_183_Sig_2 : 35|12@1- (1,0) [0|120] "unit2" Engine,ECU
+ SG_ Msg_Curr_183_Sig_3 : 26|16@0+ (1,0) [0|160] "unit3" ECU,Display
+ SG_ Msg_Curr_183_Sig_4 : 53|20@1- (1,0) [0|200] "unit4" Display,Gateway
+ SG_ Msg_Curr_183_Sig_5 : 20|32@0+ (1,0) [0|320] "unit5" Gateway,Diag
+
+BO_ -2147483154 Msg_Status_184: 8 Diag
+ SG_ Msg_Status_184_Sig_0 : 8|8@0+ (1,0) [0|80] "unit0" Logger,Engine
+ SG_ Msg_Status_184_Sig_1 : 27|12@1- (1,0) [0|120] "unit1" Engine,ECU
+ SG_ Msg_Status_184_Sig_2 : 50|16@0+ (1,0) [0|160] "unit2" ECU,Display
+ SG_ Msg_Status_184_Sig_3 : 45|20@1- (1,0) [0|200] "unit3" Display,Gateway
+ SG_ Msg_Status_184_Sig_4 : 12|32@0+ (1,0) [0|320] "unit4" Gateway,Diag
+ SG_ Msg_Status_184_Sig_5 : 55|1@1- (1,0) [0|10] "unit5" Diag,Logger
+ SG_ Msg_Status_184_Sig_6 : 35|4@0+ (1,0) [0|40] "unit6" Logger,Engine
+
+BO_ -2147483147 Msg_Count_185: 8 Logger
+ SG_ Msg_Count_185_Sig_0 M : 15|12@1- (1,0) [0|120] "unit0" Engine,ECU
+ SG_ Msg_Count_185_Sig_1 m1M : 38|16@0+ (1,0) [0|160] "unit1" ECU,Display
+ SG_ Msg_Count_185_Sig_2 m2M : 33|20@1- (1,0) [0|200] "unit2" Display,Gateway
+ SG_ Msg_Count_185_Sig_3 m0M : 0|32@0+ (1,0) [0|320] "unit3" Gateway,Diag
+ SG_ Msg_Count_185_Sig_4 m1M : 43|1@1- (1,0) [0|10] "unit4" Diag,Logger
+ SG_ Msg_Count_185_Sig_5 m2M : 23|4@0+ (1,0) [0|40] "unit5" Logger,Engine
+ SG_ Msg_Count_185_Sig_6 m0M : 38|8@1- (1,0) [0|80] "unit6" Engine,ECU
+ SG_ Msg_Count_185_Sig_7 m1M : 57|12@0+ (1,0) [0|120] "unit7" ECU,Display
+
+BO_ -2147483140 Msg_Flag_186: 8 Engine
+ SG_ Msg_Flag_186_Sig_0 : 22|16@0+ (1,0) [0|160] "unit0" ECU,Display
+ SG_ Msg_Flag_186_Sig_1 : 17|20@1- (1,0) [0|200] "unit1" Display,Gateway
+ SG_ Msg_Flag_186_Sig_2 : 48|32@0+ (1,0) [0|320] "unit2" Gateway,Diag
+
+BO_ -2147483133 Msg_Press_187: 8 ECU
+ SG_ Msg_Press_187_Sig_0 : 29|20@1- (1,0) [0|200] "unit0" Display,Gateway
+ SG_ Msg_Press_187_Sig_1 : 28|32@0+ (1,0) [0|320] "unit1" Gateway,Diag
+ SG_ Msg_Press_187_Sig_2 : 7|1@1- (1,0) [0|10] "unit2" Diag,Logger
+ SG_ Msg_Press_187_Sig_3 : 19|4@0+ (1,0) [0|40] "unit3" Logger,Engine
+CM_ BO_ -2147483133 "Message 187 description with "quotes" and symbols";
+SIG_VALTYPE_ -2147483133 Msg_Press_187_Sig_1 : 1;
+
+BO_ -2147483126 Msg_Torque_188: 8 Display
+ SG_ Msg_Torque_188_Sig_0 : 4|32@0+ (1,0) [0|320] "unit0" Gateway,Diag
+ SG_ Msg_Torque_188_Sig_1 : 47|1@1- (1,0) [0|10] "unit1" Diag,Logger
+ SG_ Msg_Torque_188_Sig_2 : 59|4@0+ (1,0) [0|40] "unit2" Logger,Engine
+ SG_ Msg_Torque_188_Sig_3 : 42|8@1- (1,0) [0|80] "unit3" Engine,ECU
+ SG_ Msg_Torque_188_Sig_4 : 61|12@0+ (1,0) [0|120] "unit4" ECU,Display
+
+BO_ -2147483119 Msg_Rpm_189: 8 Gateway
+ SG_ Msg_Rpm_189_Sig_0 : 11|1@1- (1,0) [0|10] "unit0" Diag,Logger
+ SG_ Msg_Rpm_189_Sig_1 : 23|4@0+ (1,0) [0|40] "unit1" Logger,Engine
+ SG_ Msg_Rpm_189_Sig_2 : 6|8@1- (1,0) [0|80] "unit2" Engine,ECU
+ SG_ Msg_Rpm_189_Sig_3 : 25|12@0+ (1,0) [0|120] "unit3" ECU,Display
+ SG_ Msg_Rpm_189_Sig_4 : 48|16@1- (1,0) [0|160] "unit4" Display,Gateway
+ SG_ Msg_Rpm_189_Sig_5 : 43|20@0+ (1,0) [0|200] "unit5" Gateway,Diag
+VAL_ -2147483119 Msg_Rpm_189_Sig_0 0 "Off" 1 "On" 2 "Fault" 3 "Reserved" ;
+
+BA_ "GenMsgCycleTime" BO_ 259 10;
+BA_ "GenMsgCycleTime" BO_ 262 15;
+BA_ "GenMsgCycleTime" BO_ 265 20;
+BA_ "GenMsgCycleTime" BO_ 268 25;
+BA_ "GenMsgCycleTime" BO_ 271 30;
+BA_ "GenMsgCycleTime" BO_ 274 35;
+BA_ "GenMsgCycleTime" BO_ 277 40;
+BA_ "GenMsgCycleTime" BO_ 280 45;
+BA_ "GenMsgCycleTime" BO_ 283 50;
+BA_ "GenMsgCycleTime" BO_ 286 55;
+BA_ "GenMsgCycleTime" BO_ 289 60;
+BA_ "GenMsgCycleTime" BO_ 292 65;
+BA_ "GenMsgCycleTime" BO_ 295 70;
+BA_ "GenMsgCycleTime" BO_ 298 75;
+BA_ "GenMsgCycleTime" BO_ 301 80;
+BA_ "GenMsgCycleTime" BO_ 304 85;
+BA_ "GenMsgCycleTime" BO_ 307 90;
+BA_ "GenMsgCycleTime" BO_ 310 95;
+BA_ "GenMsgCycleTime" BO_ 313 100;
+BA_ "GenMsgCycleTime" BO_ 316 105;
+BA_ "GenMsgCycleTime" BO_ 319 110;
+BA_ "GenMsgCycleTime" BO_ 322 115;
+BA_ "GenMsgCycleTime" BO_ 325 120;
+BA_ "GenMsgCycleTime" BO_ 328 125;
+BA_ "GenMsgCycleTime" BO_ 331 130;
+BA_ "GenMsgCycleTime" BO_ 334 135;
+BA_ "GenMsgCycleTime" BO_ 337 140;
+BA_ "GenMsgCycleTime" BO_ 340 145;
+BA_ "GenMsgCycleTime" BO_ 343 150;
+BA_ "GenMsgCycleTime" BO_ 346 155;
+BA_ "GenMsgCycleTime" BO_ 349 160;
+BA_ "GenMsgCycleTime" BO_ 352 165;
+BA_ "GenMsgCycleTime" BO_ 355 170;
+BA_ "GenMsgCycleTime" BO_ 358 175;
+BA_ "GenMsgCycleTime" BO_ 361 180;
+BA_ "GenMsgCycleTime" BO_ 364 185;
+BA_ "GenMsgCycleTime" BO_ 367 190;
+BA_ "GenMsgCycleTime" BO_ 370 195;
+BA_ "GenMsgCycleTime" BO_ 373 200;
+BA_ "GenMsgCycleTime" BO_ 376 205;
+VAL_TABLE_ 259 TableA 0 "xxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 262 TableB 10 "xxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 265 TableC 20 "xxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 268 TableA 30 "xxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 271 TableB 40 "xxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 274 TableC 50 "xxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 277 TableA 60 "xxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 280 TableB 70 "xxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 283 TableC 80 "xxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 286 TableA 90 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 289 TableB 100 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 292 TableC 110 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 295 TableA 120 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 298 TableB 130 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 301 TableC 140 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 304 TableA 150 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 307 TableB 160 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 310 TableC 170 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 313 TableA 180 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 316 TableB 190 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 319 TableC 200 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 322 TableA 210 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 325 TableB 220 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 328 TableC 230 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 331 TableA 240 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 334 TableB 250 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 337 TableC 260 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 340 TableA 270 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 343 TableB 280 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;
+VAL_TABLE_ 346 TableC 290 "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ;

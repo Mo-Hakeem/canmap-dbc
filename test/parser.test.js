@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const {parseDbc}=require('../out/parser.js');const fx=n=>path.join(__dirname,'fixtures',n);
+test('parseDbc heavy sample',()=>{const d=parseDbc(fs.readFileSync(fx('vehicle.dbc'),'utf8'));assert.ok(d.messages.length>=100);assert.ok(d.ecus.length>=6);assert.ok(d.messages.some(m=>m.signals.length>0));assert.ok(d.messages.some(m=>m.signals.some(s=>s.values&&s.values.length)));});
