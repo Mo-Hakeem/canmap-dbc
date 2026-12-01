@@ -73,9 +73,15 @@ class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
       }
     });
 
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleLoad = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 250);
+    };
     const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(vscode.Uri.file(path.dirname(fsPath)), baseName));
-    watcher.onDidChange(() => { void load(); });
-    webviewPanel.onDidDispose(() => { watcher.dispose(); msgSub.dispose(); });
+    watcher.onDidChange(scheduleLoad);
+    watcher.onDidCreate(scheduleLoad);
+    webviewPanel.onDidDispose(() => { if (timer) clearTimeout(timer); watcher.dispose(); msgSub.dispose(); });
   }
 }
 

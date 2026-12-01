@@ -11,6 +11,7 @@ export interface DbcSignal {
   max: number;
   unit: string;
   receivers: string[];
+  valueType?: 'integer' | 'float' | 'double';
   comment?: string;
   values?: { val: number; label: string }[];
 }
@@ -29,6 +30,11 @@ export interface ParsedDbc {
   version?: string;
   ecus: string[];
   messages: DbcMessage[];
+}
+
+function parseFloatOrZero(s: string): number {
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : 0;
 }
 
 export function parseDbc(text: string): ParsedDbc {
@@ -70,7 +76,7 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const sgM = /^SG_\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:(M|m\d+)\s+)?:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]+)\|([^\]]+)\]\s*"([^"]*)"\s*(.*)$/.exec(trimmed);
+    const sgM = /^SG_\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:(M|m\d+M?)\s+)?:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]*)\|([^\]]*)\]\s*"([^"]*)"\s*(.*)$/.exec(trimmed);
     if (sgM && curMsg) {
       curMsg.signals.push({
         name: sgM[1],
@@ -79,13 +85,24 @@ export function parseDbc(text: string): ParsedDbc {
         bitLen: parseInt(sgM[4], 10),
         endian: sgM[5] === '0' ? 'Motorola' : 'Intel',
         signed: sgM[6] === '-',
-        scale: parseFloat(sgM[7]),
-        offset: parseFloat(sgM[8]),
-        min: parseFloat(sgM[9]),
-        max: parseFloat(sgM[10]),
+        scale: parseFloatOrZero(sgM[7]),
+        offset: parseFloatOrZero(sgM[8]),
+        min: parseFloatOrZero(sgM[9]),
+        max: parseFloatOrZero(sgM[10]),
         unit: sgM[11],
         receivers: sgM[12].split(',').map((s) => s.trim()).filter(Boolean),
       });
+      continue;
+    }
+
+    const sigValM = /^SIG_VALTYPE_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s*;/.exec(trimmed);
+    if (sigValM) {
+      const msg = msgMap.get(parseInt(sigValM[1], 10));
+      const sig = msg?.signals.find((s) => s.name === sigValM[2]);
+      if (sig) {
+        const t = parseInt(sigValM[3], 10);
+        sig.valueType = t === 1 ? 'float' : t === 2 ? 'double' : 'integer';
+      }
       continue;
     }
 

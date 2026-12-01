@@ -163,7 +163,7 @@ function renderMessages(q) {
             '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong></td>' +
             '<td class="num mono val-num">' + s.startBit + '</td>' +
             '<td class="num mono val-num">' + s.bitLen + '</td>' +
-            '<td class="mono muted">' + s.endian + ' ' + (s.signed ? 'i' : 'u') + '</td>' +
+            '<td class="mono muted">' + s.endian + ' ' + (s.signed ? 'i' : 'u') + (s.valueType && s.valueType !== 'integer' ? ' ' + s.valueType : '') + '</td>' +
             '<td class="mono val-num">' + s.scale + ' / ' + s.offset + '</td>' +
             '<td class="mono muted">[' + s.min + '..' + s.max + ']</td>' +
             '<td class="mono val-hex">' + esc(s.unit || '-') + '</td>' +
