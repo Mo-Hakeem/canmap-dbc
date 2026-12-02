@@ -23,6 +23,8 @@ export interface DbcMessage {
   dlc: number;
   transmitter: string;
   comment?: string;
+  cycleTimeMs?: number;
+  sendType?: string;
   signals: DbcSignal[];
 }
 
@@ -118,6 +120,19 @@ export function parseDbc(text: string): ParsedDbc {
         const t = parseInt(sigValM[3], 10);
         sig.valueType = t === 1 ? 'float' : t === 2 ? 'double' : 'integer';
       }
+      continue;
+    }
+
+    const baCycleM = /^BA_\s+"GenMsgCycleTime"\s+BO_\s+(\d+)\s+(\d+)\s*;/.exec(trimmed);
+    if (baCycleM) {
+      const msg = msgMap.get(parseInt(baCycleM[1], 10));
+      if (msg) msg.cycleTimeMs = parseInt(baCycleM[2], 10);
+      continue;
+    }
+    const baSendM = /^BA_\s+"GenMsgSendType"\s+BO_\s+(\d+)\s+"([^"]*)"\s*;/.exec(trimmed);
+    if (baSendM) {
+      const msg = msgMap.get(parseInt(baSendM[1], 10));
+      if (msg) msg.sendType = baSendM[2];
       continue;
     }
 

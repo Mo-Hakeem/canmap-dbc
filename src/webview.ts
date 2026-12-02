@@ -146,6 +146,7 @@ function renderTabs() {
   const tabs = [
     { id: 'messages', label: 'Messages', count: DATA.messages.length },
     { id: 'signals', label: 'All Signals', count: sigCount },
+    { id: 'busload', label: 'Bus Load', count: DATA.messages.length },
     { id: 'ecus', label: 'ECUs', count: DATA.ecus.length },
   ];
   tabsEl.innerHTML = tabs.map(t =>
@@ -240,6 +241,38 @@ function renderSignals(q) {
   return html;
 }
 
+function renderBusLoad(q) {
+  const BITRATE = 500000;
+  const OVERHEAD = 47;
+  const rows = DATA.messages
+    .map(m => {
+      const cycle = m.cycleTimeMs || 0;
+      const bits = m.dlc * 8 + OVERHEAD;
+      const load = cycle > 0 ? bits * (1000 / cycle) / BITRATE * 100 : 0;
+      return { m, cycle, bits, load };
+    })
+    .filter(r => !q || r.m.name.toLowerCase().includes(q) || r.m.sendType?.toLowerCase().includes(q))
+    .sort((a, b) => b.load - a.load);
+  const total = rows.reduce((a, r) => a + r.load, 0);
+  let html = '<div class="card"><div class="card-title">CAN Bus Load @ 500 kbit/s (overhead ' + OVERHEAD + ' bits/frame)</div>' +
+    '<div class="mono" style="font-size:15px;font-weight:600;margin:4px 0 8px;">Total: ' + total.toFixed(1) + '% of bus capacity</div>' +
+    '<table><thead><tr><th>Message</th><th class="num">ID</th><th class="num">DLC</th><th class="num">Cycle (ms)</th><th>Send Type</th><th class="num">Frame bits</th><th class="num">Load %</th></tr></thead><tbody>';
+  for (const r of rows.slice(0, 500)) {
+    const idHex = '0x' + r.m.id.toString(16).toUpperCase().padStart(r.m.isExtended ? 8 : 3, '0');
+    html += '<tr>' +
+      '<td class="mono sec-name">' + esc(r.m.name) + '</td>' +
+      '<td class="num mono val-hex copyable" data-copy="' + idHex + '">' + idHex + '</td>' +
+      '<td class="num mono val-num">' + r.m.dlc + '</td>' +
+      '<td class="num mono val-num">' + (r.cycle || '-') + '</td>' +
+      '<td class="mono muted">' + esc(r.m.sendType || '-') + '</td>' +
+      '<td class="num mono val-num">' + r.bits + '</td>' +
+      '<td class="num mono" style="color:' + (r.load > 5 ? '#f48771' : r.load > 2 ? '#dcdcaa' : '#4ec9b0') + ';">' + r.load.toFixed(2) + '%</td>' +
+    '</tr>';
+  }
+  html += '</tbody></table>' + (rows.length > 500 ? '<div class="muted" style="margin-top:6px;">Showing 500 of ' + rows.length.toLocaleString() + '</div>' : '') + '</div>';
+  return html;
+}
+
 function renderEcus(q) {
   const ecus = DATA.ecus.filter(e => !q || e.toLowerCase().includes(q));
   return '<div class="card"><div class="mono">' +
@@ -308,6 +341,7 @@ function render() {
   let html;
   if (activeTab === 'messages') html = renderMessages(q);
   else if (activeTab === 'signals') html = renderSignals(q);
+  else if (activeTab === 'busload') html = renderBusLoad(q);
   else html = renderEcus(q);
   contentEl.innerHTML = diagBanner() + html;
 }
