@@ -253,7 +253,7 @@ function renderSignals(q) {
 
 function muxValueOf(s) {
   if (!s.multiplexer) return null;
-  const m = /^m(\d+)M?$/.exec(s.multiplexer);
+  const m = /^m(\\d+)M?$/.exec(s.multiplexer);
   return m ? parseInt(m[1], 10) : null;
 }
 
@@ -352,7 +352,7 @@ function generateCHeader() {
     '',
   ];
   const cIdent = (s) => String(s).toUpperCase().replace(/[^A-Z0-9_]/g, '_');
-  const cComment = (s) => '/* ' + String(s).replace(/\*\//g, '* /').replace(/\s+/g, ' ').trim() + ' */';
+  const cComment = (s) => '/* ' + String(s).replace(/\\*\\//g, '* /').replace(/\\s+/g, ' ').trim() + ' */';
   for (const m of DATA.messages) {
     const up = cIdent(m.name);
     const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
