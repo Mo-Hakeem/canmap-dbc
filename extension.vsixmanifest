@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Language="en-US" Id="canmap-dbc" Version="0.3.1" Publisher="MohamedHakeem" />
+    <Identity Language="en-US" Id="canmap-dbc" Version="0.4.0" Publisher="MohamedHakeem" />
     <DisplayName>CanMap — CAN DBC Syntax &amp; Analyzer</DisplayName>
     <Description xml:space="preserve">Syntax highlighting, outline symbols, hover docs, bit-layout visualizer, and C header/CSV export for CAN DBC (.dbc) files.</Description>
     <Tags>can,dbc,canbus,automotive,embedded,firmware</Tags>
