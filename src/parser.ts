@@ -38,6 +38,20 @@ function parseFloatOrZero(s: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+function dbcBitPositions(s: { startBit: number; bitLen: number; endian: string }): number[] {
+  const bits: number[] = [];
+  if (s.endian === 'Intel') {
+    for (let i = 0; i < s.bitLen; i++) bits.push(s.startBit + i);
+  } else {
+    let bit = s.startBit;
+    for (let i = 0; i < s.bitLen; i++) {
+      bits.push(bit);
+      bit = (bit % 8 === 0) ? bit + 15 : bit - 1;
+    }
+  }
+  return bits;
+}
+
 export function parseDbc(text: string): ParsedDbc {
   const lines = text.split(/\r?\n/);
   let version: string | undefined;
@@ -158,11 +172,21 @@ export function parseDbc(text: string): ParsedDbc {
       diagnostics.push('Message ' + m.name + ': unknown transmitter "' + m.transmitter + '"');
     }
     const sigNames = new Set<string>();
+    const bitOwner = new Map<number, string>();
     for (const s of m.signals) {
       if (sigNames.has(s.name)) diagnostics.push('Message ' + m.name + ': duplicate signal "' + s.name + '"');
       sigNames.add(s.name);
       if (s.bitLen <= 0 || s.bitLen > 64) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': invalid bit length ' + s.bitLen);
       if (s.startBit >= m.dlc * 8) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': start bit ' + s.startBit + ' exceeds DLC ' + m.dlc);
+      const positions = dbcBitPositions(s);
+      for (const p of positions) {
+        const other = bitOwner.get(p);
+        if (other && other !== s.name) {
+          diagnostics.push('Message ' + m.name + ': signal ' + s.name + ' overlaps ' + other);
+          break;
+        }
+      }
+      for (const p of positions) bitOwner.set(p, s.name);
       for (const r of s.receivers) {
         if (ecus.length && !ecuSet.has(r)) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': unknown receiver "' + r + '"');
       }
