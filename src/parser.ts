@@ -42,7 +42,7 @@ function parseFloatOrZero(s: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-function dbcBitPositions(s: { startBit: number; bitLen: number; endian: string }): number[] {
+export function dbcBitPositions(s: { startBit: number; bitLen: number; endian: string }): number[] {
   const bits: number[] = [];
   if (s.endian === 'Intel') {
     for (let i = 0; i < s.bitLen; i++) bits.push(s.startBit + i);

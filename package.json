@@ -27,7 +27,8 @@
     "commands": [
       { "command": "canmap.openAnalyzer", "title": "Open CanMap DBC Analyzer", "icon": "$(graph)" },
       { "command": "canmap.setBaseline", "title": "Set DBC Baseline for Diff" },
-      { "command": "canmap.clearBaseline", "title": "Clear DBC Baseline" }
+      { "command": "canmap.clearBaseline", "title": "Clear DBC Baseline" },
+      { "command": "canmap.decodeTrace", "title": "Decode CAN Trace (.log/.asc/.csv)" }
     ],
     "menus": {
       "editor/title": [

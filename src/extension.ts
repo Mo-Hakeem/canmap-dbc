@@ -1,7 +1,9 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { diffDbc, parseDbc } from './parser';
+import { decodeFrames, parseTrace } from './trace';
 import { getDbcWebviewContent } from './webview';
+import { getTraceWebviewContent } from './traceWebview';
 
 class DbcSymbolProvider implements vscode.DocumentSymbolProvider {
   public provideDocumentSymbols(document: vscode.TextDocument): vscode.DocumentSymbol[] {
@@ -193,6 +195,42 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('canmap.clearBaseline', async () => {
       await context.workspaceState.update('canmap.baselineDbc', undefined);
       vscode.window.showInformationMessage('CanMap baseline cleared.');
+    }),
+    vscode.commands.registerCommand('canmap.decodeTrace', async () => {
+      const traceUris = await vscode.window.showOpenDialog({
+        canSelectMany: false,
+        filters: { 'CAN traces': ['log', 'txt', 'asc', 'csv', 'blf'], 'All files': ['*'] },
+        title: 'Select CAN trace file (candump / Vector ASC / CSV)',
+      });
+      if (!traceUris || !traceUris[0]) return;
+      const dbcUris = await vscode.window.showOpenDialog({
+        canSelectMany: false,
+        filters: { 'DBC files': ['dbc'] },
+        title: 'Select DBC file for decoding',
+      });
+      if (!dbcUris || !dbcUris[0]) return;
+      try {
+        const traceRaw = await vscode.workspace.fs.readFile(traceUris[0]);
+        const dbcRaw = await vscode.workspace.fs.readFile(dbcUris[0]);
+        let dbcText = Buffer.from(dbcRaw).toString('utf8');
+        if (dbcText.includes('�')) {
+          try { dbcText = new TextDecoder('windows-1252').decode(dbcRaw); } catch { /* keep */ }
+        }
+        const { frames, format } = parseTrace(Buffer.from(traceRaw).toString('utf8'));
+        if (!frames.length) {
+          vscode.window.showWarningMessage('No CAN frames recognized in ' + traceUris[0].fsPath);
+          return;
+        }
+        const decoded = decodeFrames(parseDbc(dbcText), frames);
+        const panel = vscode.window.createWebviewPanel(
+          'canmap.traceView', 'Trace: ' + path.basename(traceUris[0].fsPath),
+          vscode.ViewColumn.Beside, { enableScripts: false });
+        panel.webview.html = getTraceWebviewContent(
+          path.basename(traceUris[0].fsPath) + ' (' + format + ')',
+          path.basename(dbcUris[0].fsPath), decoded);
+      } catch (err) {
+        vscode.window.showErrorMessage('Trace decode failed: ' + String(err));
+      }
     })
   );
 }
