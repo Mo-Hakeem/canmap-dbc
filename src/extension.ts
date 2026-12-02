@@ -12,7 +12,11 @@ class DbcSymbolProvider implements vscode.DocumentSymbolProvider {
       const bo = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)/.exec(line);
       if (bo) {
         const r = document.lineAt(i).range;
-        curMsg = new vscode.DocumentSymbol(bo[2], `0x${parseInt(bo[1], 10).toString(16)}`, vscode.SymbolKind.Struct, r, r);
+        const rawId = parseInt(bo[1], 10);
+        const isExt = (rawId & 0x80000000) !== 0;
+        const id = isExt ? (rawId & 0x1fffffff) >>> 0 : rawId;
+        const detail = '0x' + id.toString(16).toUpperCase().padStart(isExt ? 8 : 3, '0') + (isExt ? ' (Ext)' : '');
+        curMsg = new vscode.DocumentSymbol(bo[2], detail, vscode.SymbolKind.Struct, r, r);
         symbols.push(curMsg);
         continue;
       }
@@ -23,6 +27,74 @@ class DbcSymbolProvider implements vscode.DocumentSymbolProvider {
       }
     }
     return symbols;
+  }
+}
+
+class DbcHoverProvider implements vscode.HoverProvider {
+  public provideHover(document: vscode.TextDocument, position: vscode.Position): vscode.Hover | undefined {
+    const line = document.lineAt(position.line).text;
+    const trimmed = line.trim();
+    const md = new vscode.MarkdownString();
+    md.isTrusted = true;
+
+    const bo = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
+    if (bo) {
+      const rawId = parseInt(bo[1], 10);
+      const isExt = (rawId & 0x80000000) !== 0;
+      const id = isExt ? (rawId & 0x1fffffff) >>> 0 : rawId;
+      const idHex = '0x' + id.toString(16).toUpperCase().padStart(isExt ? 8 : 3, '0');
+      md.appendMarkdown(`**Message** \`${bo[2]}\`\n\n- ID: \`${idHex}\`${isExt ? ' (extended)' : ''}\n- DLC: ${bo[3]} bytes\n- Transmitter: \`${bo[4]}\`\n`);
+      return new vscode.Hover(md);
+    }
+
+    const sg = /^\s*SG_\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:(M|m\d+M?)\s+)?:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]*)\|([^\]]*)\]\s*"([^"]*)"\s*(.*)$/.exec(line);
+    if (sg) {
+      let msgName = '';
+      let msgIdHex = '';
+      for (let i = position.line; i >= 0; i--) {
+        const l = document.lineAt(i).text.trim();
+        const m = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:/.exec(l);
+        if (m) {
+          const rawId = parseInt(m[1], 10);
+          const isExt = (rawId & 0x80000000) !== 0;
+          const id = isExt ? (rawId & 0x1fffffff) >>> 0 : rawId;
+          msgIdHex = '0x' + id.toString(16).toUpperCase().padStart(isExt ? 8 : 3, '0');
+          msgName = m[2];
+          break;
+        }
+      }
+      md.appendMarkdown(`**Signal** \`${sg[1]}\` in \`${msgName || '?'}\` (${msgIdHex})\n\n`);
+      md.appendMarkdown(`- Start bit: ${sg[3]} | Length: ${sg[4]}\n`);
+      md.appendMarkdown(`- Byte order: ${sg[5] === '0' ? 'Motorola (big-endian)' : 'Intel (little-endian)'} | ${sg[6] === '-' ? 'signed' : 'unsigned'}\n`);
+      md.appendMarkdown(`- Factor: ${sg[7]} | Offset: ${sg[8]}\n`);
+      md.appendMarkdown(`- Range: [${sg[9]} | ${sg[10]}]${sg[11] ? ` | Unit: ${sg[11]}` : ''}\n`);
+      const receivers = sg[12].split(',').map((s) => s.trim()).filter(Boolean);
+      if (receivers.length) md.appendMarkdown(`- Receivers: ${receivers.map((r) => '`' + r + '`').join(', ')}\n`);
+      if (sg[2]) md.appendMarkdown(`- Multiplexer: \`${sg[2]}\`\n`);
+      return new vscode.Hover(md);
+    }
+
+    const val = /^VAL_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
+    if (val) {
+      const entries: string[] = [];
+      const re = /(-?\d+)\s+"((?:[^"\\]|\\.)*)"/g;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(val[3])) !== null) entries.push(`${m[1]} = ${m[2]}`);
+      md.appendMarkdown(`**Value table** for \`${val[2]}\` (message id ${val[1]})\n\n` +
+        entries.slice(0, 20).map((e) => '`' + e + '`').join('<br>') +
+        (entries.length > 20 ? `<br>… ${entries.length - 20} more` : ''));
+      return new vscode.Hover(md);
+    }
+
+    const cm = /^CM_\s+(BO_|SG_)\s+(\d+)(?:\s+([A-Za-z_][A-Za-z0-9_]*))?\s+"((?:[^"\\]|\\.)*)"/.exec(trimmed);
+    if (cm) {
+      const kind = cm[1] === 'BO_' ? 'Message' : 'Signal';
+      const name = cm[3] ? `\`${cm[3]}\`` : `id ${cm[2]}`;
+      md.appendMarkdown(`**Comment** (${kind} ${name})\n\n${cm[4].replace(/\\"/g, '"')}`);
+      return new vscode.Hover(md);
+    }
+
+    return undefined;
   }
 }
 
@@ -43,7 +115,11 @@ class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
     const load = async () => {
       try {
         const raw = await vscode.workspace.fs.readFile(document.uri);
-        const parsed = parseDbc(Buffer.from(raw).toString('utf8'));
+        let text = Buffer.from(raw).toString('utf8');
+        if (text.includes('�')) {
+          try { text = new TextDecoder('windows-1252').decode(raw); } catch { /* keep utf8 */ }
+        }
+        const parsed = parseDbc(text);
         if (!initialized) {
           initialized = true;
           webviewPanel.webview.html = getDbcWebviewContent(parsed, baseName);
@@ -52,7 +128,7 @@ class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
         }
       } catch (err) {
         initialized = false;
-        webviewPanel.webview.html = `<!DOCTYPE html><body style="font-family:sans-serif;padding:16px;color:#f48771">Failed to parse DBC: ${String(err)}</body>`;
+        webviewPanel.webview.html = `<!DOCTYPE html><body style="font-family:sans-serif;padding:16px;color:#f48771">Failed to parse DBC: ${String(err).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</body>`;
       }
     };
     await load();
@@ -88,6 +164,7 @@ class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.languages.registerDocumentSymbolProvider({ language: 'dbc' }, new DbcSymbolProvider()),
+    vscode.languages.registerHoverProvider({ language: 'dbc' }, new DbcHoverProvider()),
     vscode.window.registerCustomEditorProvider(DbcViewProvider.viewType, new DbcViewProvider(), { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.commands.registerCommand('canmap.openAnalyzer', async (uri?: vscode.Uri) => {
       const target = uri ?? vscode.window.activeTextEditor?.document.uri;

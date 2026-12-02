@@ -122,19 +122,24 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const cmMsgM = /^CM_\s+BO_\s+(\d+)\s+"([^"]*)"\s*;/.exec(trimmed);
-    if (cmMsgM) {
-      const msg = msgMap.get(parseInt(cmMsgM[1], 10));
-      if (msg) msg.comment = cmMsgM[2];
-      continue;
-    }
+  }
 
-    const cmSigM = /^CM_\s+SG_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+"([^"]*)"\s*;/.exec(trimmed);
-    if (cmSigM) {
-      const msg = msgMap.get(parseInt(cmSigM[1], 10));
-      const sig = msg?.signals.find((s) => s.name === cmSigM[2]);
-      if (sig) sig.comment = cmSigM[3];
-    }
+  const unescapeDbc = (s: string): string =>
+    s.replace(/\\(["\\])/g, '$1').replace(/\\n/g, '\n').replace(/\\r/g, '\r');
+
+  const cmBoRe = /CM_\s+BO_\s+(\d+)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
+  let cmM: RegExpExecArray | null;
+  while ((cmM = cmBoRe.exec(text)) !== null) {
+    const msg = msgMap.get(parseInt(cmM[1], 10));
+    if (msg) msg.comment = unescapeDbc(cmM[2]);
+  }
+
+  const cmSgRe = /CM_\s+SG_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
+  while ((cmM = cmSgRe.exec(text)) !== null) {
+    const cm = cmM;
+    const msg = msgMap.get(parseInt(cm[1], 10));
+    const sig = msg?.signals.find((s) => s.name === cm[2]);
+    if (sig) sig.comment = unescapeDbc(cm[3]);
   }
 
   return { version, ecus, messages };

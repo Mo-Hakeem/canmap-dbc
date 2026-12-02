@@ -63,7 +63,7 @@ export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string): strin
   .val-hex { color: var(--vscode-textLink-foreground, #569cd6); }
   .val-num { color: var(--vscode-debugTokenExpression-number, #b5cea8); }
   .pill { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; background: rgba(86,156,214,0.16); color: #9cdcfe; }
-  .bit-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top: 6px; max-width: 680px; }
+  .bit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 2px; margin-top: 6px; }
   .bit-cell { padding: 3px 4px; border-radius: 3px; font-size: 10px; text-align: center; background: rgba(86,156,214,0.16); border: 1px solid rgba(86,156,214,0.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bit-empty { background: rgba(128,128,128,0.08); border: 1px dashed rgba(128,128,128,0.25); color: #777; }
   .copyable { cursor: pointer; }
@@ -110,6 +110,28 @@ function showToast(msg) {
   clearTimeout(showToast._t); showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1400);
 }
 
+function signalBitPositions(s) {
+  const bits = [];
+  if (s.endian === 'Intel') {
+    for (let i = 0; i < s.bitLen; i++) bits.push(s.startBit + i);
+  } else {
+    let bit = s.startBit;
+    for (let i = 0; i < s.bitLen; i++) {
+      bits.push(bit);
+      bit = (bit % 8 === 0) ? bit + 15 : bit - 1;
+    }
+  }
+  return bits;
+}
+function signalBytes(s, limit) {
+  const set = new Set();
+  for (const b of signalBitPositions(s)) {
+    const byte = Math.floor(b / 8);
+    if (byte >= 0 && byte < limit && byte < 64) set.add(byte);
+  }
+  return Array.from(set).sort((a, b) => a - b);
+}
+
 function renderTabs() {
   const sigCount = DATA.messages.reduce((a, m) => a + m.signals.length, 0);
   const tabs = [
@@ -137,11 +159,10 @@ function renderMessages(q) {
   for (const m of rows.slice(0, 250)) {
     const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
     const isCol = collapsedMsgs.has(m.id + ':' + m.name);
-    const byteSlots = Array.from({ length: Math.min(8, m.dlc) }, () => []);
+    const maxBytes = Math.min(Math.max(m.dlc, 0), 64);
+    const byteSlots = Array.from({ length: maxBytes }, () => []);
     for (const s of m.signals) {
-      const sb = Math.floor(s.startBit / 8);
-      const eb = Math.min(7, Math.floor((s.startBit + s.bitLen - 1) / 8));
-      for (let b = sb; b <= eb && b < byteSlots.length; b++) byteSlots[b].push(s.name);
+      for (const b of signalBytes(s, maxBytes)) byteSlots[b].push(s.name);
     }
     html += '<div class="card">' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;' + (isCol ? '' : 'margin-bottom:6px;') + '">' +
@@ -151,16 +172,19 @@ function renderMessages(q) {
         '<span class="mono">TX: <strong>' + esc(m.transmitter) + '</strong></span>' +
         '<span class="mono muted">DLC: ' + m.dlc + ' B &bull; ' + m.signals.length + ' signals</span>' +
       '</div>';
+    if (m.comment) {
+      html += '<div class="muted" style="margin:2px 0 6px;white-space:pre-wrap;">' + esc(m.comment) + '</div>';
+    }
     if (!isCol) {
       html += '<div class="bit-grid">' + byteSlots.map((names, bi) =>
-        '<div class="bit-cell mono' + (names.length ? '' : ' bit-empty') + '" title="' + esc(names.join(', ') || 'unused') + '">B' + bi + (names.length ? ': ' + esc(names[0]) : '') + '</div>'
+        '<div class="bit-cell mono' + (names.length ? '' : ' bit-empty') + '" title="' + esc(names.join(', ') || 'unused') + '">B' + bi + (names.length ? ': ' + esc(names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) : '') + '</div>'
       ).join('') + '</div>';
       if (m.signals.length) {
         html += '<table style="margin-top:8px;"><thead><tr><th>Signal</th><th class="num">Start</th><th class="num">Len</th><th>Endian/Sign</th><th>Scale / Offset</th><th>Range</th><th>Unit</th><th>Values</th></tr></thead><tbody>';
         for (const s of m.signals) {
           const vals = s.values ? s.values.slice(0, 6).map(v => v.val + '=' + v.label).join(', ') + (s.values.length > 6 ? '...' : '') : '-';
           html += '<tr>' +
-            '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong></td>' +
+            '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong>' + (s.comment ? '<div class="muted" style="font-size:10px;white-space:pre-wrap;">' + esc(s.comment) + '</div>' : '') + '</td>' +
             '<td class="num mono val-num">' + s.startBit + '</td>' +
             '<td class="num mono val-num">' + s.bitLen + '</td>' +
             '<td class="mono muted">' + s.endian + ' ' + (s.signed ? 'i' : 'u') + (s.valueType && s.valueType !== 'integer' ? ' ' + s.valueType : '') + '</td>' +
@@ -175,6 +199,7 @@ function renderMessages(q) {
     }
     html += '</div>';
   }
+  if (rows.length > 250) html += '<div class="muted" style="margin-top:8px;">Showing first 250 of ' + rows.length + ' messages. Refine the search to narrow results.</div>';
   return html;
 }
 
@@ -191,7 +216,7 @@ function renderSignals(q) {
   for (const { m, s } of rows.slice(0, 1000)) {
     html += '<tr>' +
       '<td class="mono sec-name">' + esc(m.name) + '</td>' +
-      '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong></td>' +
+      '<td class="mono copyable" data-copy="' + esc(s.name) + '"><strong>' + esc(s.name) + '</strong>' + (s.comment ? '<div class="muted" style="font-size:10px;white-space:pre-wrap;">' + esc(s.comment) + '</div>' : '') + '</td>' +
       '<td class="num mono val-num">' + s.startBit + '</td>' +
       '<td class="num mono val-num">' + s.bitLen + '</td>' +
       '<td class="mono val-num">' + s.scale + ' / ' + s.offset + '</td>' +
@@ -200,6 +225,7 @@ function renderSignals(q) {
     '</tr>';
   }
   html += '</tbody></table>';
+  if (rows.length > 1000) html += '<div class="muted" style="margin-top:8px;">Showing first 1000 of ' + rows.length + ' signals. Refine the search to narrow results.</div>';
   return html;
 }
 
@@ -211,16 +237,44 @@ function renderEcus(q) {
 }
 
 function generateCHeader() {
-  const lines = ['/* Auto-generated by CanMap from ' + DATA.fileName + ' */', '#pragma once', '#include <stdint.h>', ''];
+  const lines = [
+    '/* Auto-generated by CanMap from ' + DATA.fileName + ' */',
+    '#pragma once',
+    '#include <stdint.h>',
+    '',
+    '#define CAN_ENDIAN_INTEL 1',
+    '#define CAN_ENDIAN_MOTOROLA 0',
+    '',
+  ];
+  const cIdent = (s) => String(s).toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+  const cComment = (s) => '/* ' + String(s).replace(/\*\//g, '* /').replace(/\s+/g, ' ').trim() + ' */';
   for (const m of DATA.messages) {
-    const up = m.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+    const up = cIdent(m.name);
     const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
-    lines.push('#define CAN_ID_' + up + ' ' + idHex + 'u');
-    lines.push('#define CAN_DLC_' + up + ' ' + m.dlc + 'u');
+    lines.push('/* Message ' + m.name + ' */');
+    lines.push('#define CAN_' + up + '_ID ' + idHex + 'u' + (m.isExtended ? ' /* extended */' : ''));
+    lines.push('#define CAN_' + up + '_DLC ' + m.dlc + 'u');
+    lines.push('#define CAN_' + up + '_EXTENDED ' + (m.isExtended ? '1' : '0'));
+    if (m.comment) lines.push(cComment(m.comment));
     for (const s of m.signals) {
-      const sup = s.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
-      lines.push('#define CAN_SIG_' + sup + '_START ' + s.startBit + 'u');
-      lines.push('#define CAN_SIG_' + sup + '_LEN ' + s.bitLen + 'u');
+      const sup = cIdent(s.name);
+      const p = 'CAN_' + up + '_' + sup;
+      lines.push('#define ' + p + '_START ' + s.startBit + 'u');
+      lines.push('#define ' + p + '_LEN ' + s.bitLen + 'u');
+      lines.push('#define ' + p + '_ENDIAN ' + (s.endian === 'Intel' ? 'CAN_ENDIAN_INTEL' : 'CAN_ENDIAN_MOTOROLA'));
+      lines.push('#define ' + p + '_SIGNED ' + (s.signed ? '1' : '0'));
+      lines.push('#define ' + p + '_SCALE ' + s.scale);
+      lines.push('#define ' + p + '_OFFSET ' + s.offset);
+      if (s.unit) lines.push('#define ' + p + '_UNIT "' + String(s.unit).replace(/"/g, '\\"') + '"');
+      if (s.values && s.values.length) {
+        lines.push('typedef enum {');
+        for (const v of s.values) {
+          const vn = v.val < 0 ? 'NEG' + (-v.val) : String(v.val);
+          lines.push('  ' + p + '_VAL_' + vn + ' = ' + v.val + ', ' + cComment(v.label));
+        }
+        lines.push('} ' + p + '_Val_t;');
+      }
+      if (s.comment) lines.push(cComment(s.comment));
     }
     lines.push('');
   }
