@@ -25,6 +25,8 @@ export interface DbcMessage {
   comment?: string;
   cycleTimeMs?: number;
   sendType?: string;
+  attrs?: Record<string, string>;
+  sigGroups?: { name: string; signals: string[] }[];
   signals: DbcSignal[];
 }
 
@@ -133,6 +135,26 @@ export function parseDbc(text: string): ParsedDbc {
     if (baSendM) {
       const msg = msgMap.get(parseInt(baSendM[1], 10));
       if (msg) msg.sendType = baSendM[2];
+      continue;
+    }
+
+    const baGenM = /^BA_\s+"([^"]+)"\s+BO_\s+(\d+)\s+(.+?)\s*;/.exec(trimmed);
+    if (baGenM) {
+      const msg = msgMap.get(parseInt(baGenM[2], 10));
+      if (msg) {
+        if (!msg.attrs) msg.attrs = {};
+        msg.attrs[baGenM[1]] = baGenM[3].replace(/^"|"$/g, '');
+      }
+      continue;
+    }
+
+    const sigGrpM = /^SIG_GROUP_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.+?)\s*;/.exec(trimmed);
+    if (sigGrpM) {
+      const msg = msgMap.get(parseInt(sigGrpM[1], 10));
+      if (msg) {
+        if (!msg.sigGroups) msg.sigGroups = [];
+        msg.sigGroups.push({ name: sigGrpM[2], signals: sigGrpM[3].split(/\s+/).filter(Boolean) });
+      }
       continue;
     }
 

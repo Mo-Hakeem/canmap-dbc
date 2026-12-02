@@ -188,6 +188,14 @@ function renderMessages(q) {
     if (m.comment) {
       html += '<div class="muted" style="margin:2px 0 6px;white-space:pre-wrap;">' + esc(m.comment) + '</div>';
     }
+    if (m.attrs && Object.keys(m.attrs).length) {
+      html += '<div class="muted mono" style="margin:2px 0 6px;font-size:11px;">' +
+        Object.keys(m.attrs).map(k => '<span class="pill" style="margin:2px;">' + esc(k) + ': ' + esc(m.attrs[k]) + '</span>').join('') + '</div>';
+    }
+    if (m.sigGroups && m.sigGroups.length) {
+      html += '<div class="muted" style="margin:2px 0 6px;font-size:11px;">Groups: ' +
+        m.sigGroups.map(g => '<span class="pill" style="margin:2px;">' + esc(g.name) + ' (' + g.signals.length + ')</span>').join('') + '</div>';
+    }
     if (!isCol) {
       html += '<div class="bit-grid">' + byteSlots.map((names, bi) =>
         '<div class="bit-cell mono' + (names.length ? '' : ' bit-empty') + '" title="' + esc(names.join(', ') || 'unused') + '">B' + bi + (names.length ? ': ' + esc(names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) : '') + '</div>'
