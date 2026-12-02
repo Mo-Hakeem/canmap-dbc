@@ -1,7 +1,7 @@
 import { ParsedDbc } from './parser';
 
-export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string): string {
-  const payload = JSON.stringify({ fileName, ...parsed }).replace(/<\//g, '<\\/');
+export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string, baselineDiff?: unknown): string {
+  const payload = JSON.stringify({ fileName, ...parsed, baselineDiff }).replace(/<\//g, '<\\/');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -334,6 +334,21 @@ function diagBanner() {
     '</ul></div>';
 }
 
+function diffBannerHtml() {
+  const d = DATA.baselineDiff;
+  if (!d) return '';
+  const list = (label, items, color) => items && items.length ? '<span style="color:' + color + ';">' + label + ' ' + items.length + '</span> ' + esc(items.slice(0, 6).join(', ')) + (items.length > 6 ? '…' : '') : '';
+  const parts = [
+    list('+msg', d.addedMessages, '#6a9955'),
+    list('-msg', d.removedMessages, '#f48771'),
+    list('~msg', (d.changedMessages || []).map(c => c.name), '#dcdcaa'),
+    list('+ecu', d.addedEcus, '#6a9955'),
+    list('-ecu', d.removedEcus, '#f48771'),
+  ].filter(Boolean);
+  const txt = parts.join(' &nbsp;|&nbsp; ');
+  return '<div class="warn-banner" style="margin-bottom:8px;"><strong>DBC baseline diff:</strong> ' + (txt || 'No differences vs baseline.') + '</div>';
+}
+
 function render() {
   titleEl.textContent = DATA.fileName;
   renderTabs();
@@ -343,7 +358,7 @@ function render() {
   else if (activeTab === 'signals') html = renderSignals(q);
   else if (activeTab === 'busload') html = renderBusLoad(q);
   else html = renderEcus(q);
-  contentEl.innerHTML = diagBanner() + html;
+  contentEl.innerHTML = diagBanner() + diffBannerHtml() + html;
 }
 
 tabsEl.addEventListener('click', (e) => {

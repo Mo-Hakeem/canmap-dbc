@@ -210,3 +210,35 @@ export function parseDbc(text: string): ParsedDbc {
 
   return { version, ecus, messages, diagnostics };
 }
+
+export interface DbcDiff {
+  addedMessages: string[];
+  removedMessages: string[];
+  changedMessages: { name: string; addedSignals: string[]; removedSignals: string[] }[];
+  addedEcus: string[];
+  removedEcus: string[];
+}
+
+export function diffDbc(current: ParsedDbc, baseline: ParsedDbc): DbcDiff {
+  const cm = new Map(current.messages.map((m) => [m.name, m]));
+  const bm = new Map(baseline.messages.map((m) => [m.name, m]));
+  const ce = new Set(current.ecus);
+  const be = new Set(baseline.ecus);
+  const changedMessages: DbcDiff['changedMessages'] = [];
+  for (const [name, m] of cm) {
+    const b = bm.get(name);
+    if (!b) continue;
+    const cs = new Set(m.signals.map((s) => s.name));
+    const bs = new Set(b.signals.map((s) => s.name));
+    const addedSignals = [...cs].filter((n) => !bs.has(n));
+    const removedSignals = [...bs].filter((n) => !cs.has(n));
+    if (addedSignals.length || removedSignals.length) changedMessages.push({ name, addedSignals, removedSignals });
+  }
+  return {
+    addedMessages: [...cm.keys()].filter((n) => !bm.has(n)),
+    removedMessages: [...bm.keys()].filter((n) => !cm.has(n)),
+    changedMessages,
+    addedEcus: [...ce].filter((n) => !be.has(n)),
+    removedEcus: [...be].filter((n) => !ce.has(n)),
+  };
+}

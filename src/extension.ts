@@ -1,6 +1,6 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { parseDbc } from './parser';
+import { diffDbc, parseDbc } from './parser';
 import { getDbcWebviewContent } from './webview';
 
 class DbcSymbolProvider implements vscode.DocumentSymbolProvider {
@@ -101,6 +101,19 @@ class DbcHoverProvider implements vscode.HoverProvider {
 class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
   public static readonly viewType = 'canmap.dbcView';
 
+  constructor(private context: vscode.ExtensionContext) {}
+
+  private async computeBaselineDiff(parsed: ReturnType<typeof parseDbc>) {
+    const bp = this.context.workspaceState.get<string>('canmap.baselineDbc');
+    if (!bp) return undefined;
+    try {
+      const raw = await vscode.workspace.fs.readFile(vscode.Uri.file(bp));
+      return diffDbc(parsed, parseDbc(Buffer.from(raw).toString('utf8')));
+    } catch {
+      return undefined;
+    }
+  }
+
   public openCustomDocument(uri: vscode.Uri): vscode.CustomDocument {
     return { uri, dispose: () => {} };
   }
@@ -120,11 +133,12 @@ class DbcViewProvider implements vscode.CustomReadonlyEditorProvider {
           try { text = new TextDecoder('windows-1252').decode(raw); } catch { /* keep utf8 */ }
         }
         const parsed = parseDbc(text);
+        const baselineDiff = await this.computeBaselineDiff(parsed);
         if (!initialized) {
           initialized = true;
-          webviewPanel.webview.html = getDbcWebviewContent(parsed, baseName);
+          webviewPanel.webview.html = getDbcWebviewContent(parsed, baseName, baselineDiff);
         } else {
-          void webviewPanel.webview.postMessage({ type: 'update', payload: { fileName: baseName, ...parsed } });
+          void webviewPanel.webview.postMessage({ type: 'update', payload: { fileName: baseName, ...parsed, baselineDiff } });
         }
       } catch (err) {
         initialized = false;
@@ -165,10 +179,21 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.languages.registerDocumentSymbolProvider({ language: 'dbc' }, new DbcSymbolProvider()),
     vscode.languages.registerHoverProvider({ language: 'dbc' }, new DbcHoverProvider()),
-    vscode.window.registerCustomEditorProvider(DbcViewProvider.viewType, new DbcViewProvider(), { webviewOptions: { retainContextWhenHidden: true } }),
+    vscode.window.registerCustomEditorProvider(DbcViewProvider.viewType, new DbcViewProvider(context), { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.commands.registerCommand('canmap.openAnalyzer', async (uri?: vscode.Uri) => {
       const target = uri ?? vscode.window.activeTextEditor?.document.uri;
       if (target) await vscode.commands.executeCommand('vscode.openWith', target, DbcViewProvider.viewType);
+    }),
+    vscode.commands.registerCommand('canmap.setBaseline', async () => {
+      const uris = await vscode.window.showOpenDialog({ canSelectMany: false, filters: { 'DBC files': ['dbc'] } });
+      if (uris && uris[0]) {
+        await context.workspaceState.update('canmap.baselineDbc', uris[0].fsPath);
+        vscode.window.showInformationMessage('CanMap baseline set: ' + uris[0].fsPath);
+      }
+    }),
+    vscode.commands.registerCommand('canmap.clearBaseline', async () => {
+      await context.workspaceState.update('canmap.baselineDbc', undefined);
+      vscode.window.showInformationMessage('CanMap baseline cleared.');
     })
   );
 }
