@@ -143,9 +143,11 @@ function signalBytes(s, limit) {
 
 function renderTabs() {
   const sigCount = DATA.messages.reduce((a, m) => a + m.signals.length, 0);
+  const muxMsgs = DATA.messages.filter(m => m.signals.some(s => s.multiplexer)).length;
   const tabs = [
     { id: 'messages', label: 'Messages', count: DATA.messages.length },
     { id: 'signals', label: 'All Signals', count: sigCount },
+    { id: 'mux', label: 'Mux', count: muxMsgs },
     { id: 'busload', label: 'Bus Load', count: DATA.messages.length },
     { id: 'ecus', label: 'ECUs', count: DATA.ecus.length },
   ];
@@ -238,6 +240,57 @@ function renderSignals(q) {
   }
   html += '</tbody></table>';
   if (rows.length > 1000) html += '<div class="muted" style="margin-top:8px;">Showing first 1000 of ' + rows.length + ' signals. Refine the search to narrow results.</div>';
+  return html;
+}
+
+function muxValueOf(s) {
+  if (!s.multiplexer) return null;
+  const m = /^m(\d+)M?$/.exec(s.multiplexer);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+function renderMux(q) {
+  const msgs = DATA.messages.filter(m => m.signals.some(s => s.multiplexer));
+  let html = '<div class="muted" style="margin-bottom:8px;">Multiplexed messages: ' + msgs.length +
+    '. Muxor signals marked <span class="pill">M</span>; branches grouped by mux value.</div>';
+  for (const m of msgs) {
+    if (q && !(m.name.toLowerCase().includes(q) || m.signals.some(s => s.name.toLowerCase().includes(q)))) continue;
+    const muxors = m.signals.filter(s => s.multiplexer === 'M' || /M$/.test(s.multiplexer || ''));
+    const always = m.signals.filter(s => !s.multiplexer);
+    const groups = new Map();
+    for (const s of m.signals) {
+      const v = muxValueOf(s);
+      if (v === null) continue;
+      if (!groups.has(v)) groups.set(v, []);
+      groups.get(v).push(s);
+    }
+    const keys = Array.from(groups.keys()).sort((a, b) => a - b);
+    html += '<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+      '<span class="mono sec-name" style="font-size:13px;">' + esc(m.name) + '</span>' +
+      '<span class="mono muted">ID ' + '0x' + m.id.toString(16).toUpperCase() + ' &bull; ' + keys.length + ' mux branches</span>' +
+      '</div>';
+    if (muxors.length) {
+      html += '<div style="margin:6px 0;">' + muxors.map(s =>
+        '<span class="pill mono" title="Multiplexor">M: ' + esc(s.name) + '</span>').join(' ') + '</div>';
+    }
+    if (always.length) {
+      html += '<div class="muted" style="margin:4px 0;">Always present: ' +
+        always.map(s => '<span class="mono">' + esc(s.name) + '</span>').join(', ') + '</div>';
+    }
+    for (const k of keys) {
+      html += '<div style="margin-top:8px;"><span class="pill" style="background:rgba(78,201,176,0.16);color:#4ec9b0;">mux = ' + k + '</span>' +
+        '<table style="margin-top:4px;"><tbody>';
+      for (const s of groups.get(k)) {
+        html += '<tr><td class="mono">' + esc(s.name) + '</td>' +
+          '<td class="num mono muted">' + s.startBit + '|' + s.bitLen + '</td>' +
+          '<td class="mono muted">' + s.endian + ' ' + (s.signed ? 'i' : 'u') + '</td>' +
+          '<td class="mono val-num">' + s.scale + ' / ' + s.offset + '</td>' +
+          '<td class="mono val-hex">' + esc(s.unit || '-') + '</td></tr>';
+      }
+      html += '</tbody></table></div>';
+    }
+    html += '</div>';
+  }
   return html;
 }
 
@@ -356,6 +409,7 @@ function render() {
   let html;
   if (activeTab === 'messages') html = renderMessages(q);
   else if (activeTab === 'signals') html = renderSignals(q);
+  else if (activeTab === 'mux') html = renderMux(q);
   else if (activeTab === 'busload') html = renderBusLoad(q);
   else html = renderEcus(q);
   contentEl.innerHTML = diagBanner() + diffBannerHtml() + html;
