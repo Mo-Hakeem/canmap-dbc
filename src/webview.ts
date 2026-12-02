@@ -66,6 +66,11 @@ export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string): strin
   .bit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 2px; margin-top: 6px; }
   .bit-cell { padding: 3px 4px; border-radius: 3px; font-size: 10px; text-align: center; background: rgba(86,156,214,0.16); border: 1px solid rgba(86,156,214,0.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bit-empty { background: rgba(128,128,128,0.08); border: 1px dashed rgba(128,128,128,0.25); color: #777; }
+  .can-codec { margin-top:8px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .can-codec input.can-pay { width:280px; }
+  .can-out { width:100%; display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .can-sv { display:inline-flex; gap:4px; align-items:center; }
+  .can-sv input { width:70px; }
   .copyable { cursor: pointer; }
   .copyable:hover { text-decoration: underline; }
   .muted { color: var(--vscode-descriptionForeground, #888); }
@@ -100,6 +105,7 @@ const vscode = typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : nul
 let DATA = ${payload};
 let activeTab = 'messages';
 let collapsedMsgs = new Set();
+const msgSigCache = {};
 
 const titleEl = document.getElementById('title');
 const searchEl = document.getElementById('search');
@@ -162,6 +168,7 @@ function renderMessages(q) {
   for (const m of rows.slice(0, 250)) {
     const idHex = '0x' + m.id.toString(16).toUpperCase().padStart(m.isExtended ? 8 : 3, '0');
     const isCol = collapsedMsgs.has(m.id + ':' + m.name);
+    msgSigCache[m.name] = m.signals;
     const maxBytes = Math.min(Math.max(m.dlc, 0), 64);
     const byteSlots = Array.from({ length: maxBytes }, () => []);
     for (const s of m.signals) {
@@ -182,6 +189,7 @@ function renderMessages(q) {
       html += '<div class="bit-grid">' + byteSlots.map((names, bi) =>
         '<div class="bit-cell mono' + (names.length ? '' : ' bit-empty') + '" title="' + esc(names.join(', ') || 'unused') + '">B' + bi + (names.length ? ': ' + esc(names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) : '') + '</div>'
       ).join('') + '</div>';
+      html += canCodecHtml(m);
       if (m.signals.length) {
         html += '<table style="margin-top:8px;"><thead><tr><th>Signal</th><th class="num">Start</th><th class="num">Len</th><th>Endian/Sign</th><th>Scale / Offset</th><th>Range</th><th>Unit</th><th>Values</th></tr></thead><tbody>';
         for (const s of m.signals) {
@@ -334,6 +342,52 @@ document.getElementById('expCsvBtn').addEventListener('click', () => {
     for (const s of m.signals) lines.push([JSON.stringify(m.name), '0x' + m.id.toString(16), m.dlc, JSON.stringify(s.name), s.startBit, s.bitLen, s.endian, s.scale, s.offset, JSON.stringify(s.unit)].join(','));
   }
   if (vscode) vscode.postMessage({ type: 'exportFile', ext: 'csv', content: lines.join('\\n') });
+});
+
+function canCodecHtml(m) {
+  if (!m.signals.length) return '';
+  return '<div class="can-codec" data-mname="' + esc(m.name) + '">' +
+    '<input class="can-pay" type="text" placeholder="CAN payload hex">' +
+    '<button class="can-dec" type="button">Decode</button>' +
+    '<button class="can-enc" type="button">Encode</button>' +
+    '<div class="can-out"></div></div>';
+}
+function canBitGet(bytes, pos) { return (bytes[pos >> 3] >> (pos & 7)) & 1; }
+function canBitsGet(bytes, positions) { let v = 0; for (let i = 0; i < positions.length; i++) v |= canBitGet(bytes, positions[i]) << i; return v >>> 0; }
+function canParseHex(s) { let h = String(s || '').replace(/[^0-9a-fA-F]/g, ''); if (h.length % 2) h += '0'; const o = []; for (let i = 0; i < h.length; i += 2) o.push(parseInt(h.substr(i, 2), 16)); return o; }
+function canDecode(panel) {
+  const sigs = msgSigCache[panel.dataset.mname] || [];
+  const bytes = canParseHex(panel.querySelector('.can-pay').value);
+  panel.querySelector('.can-out').innerHTML = sigs.map(s => {
+    const pos = signalBitPositions(s);
+    const raw = canBitsGet(bytes, pos);
+    let val = raw;
+    if (s.signed && s.bitLen < 32 && (raw & (1 << (s.bitLen - 1)))) val = raw - (1 << s.bitLen);
+    const phys = val * (s.scale || 1) + (s.offset || 0);
+    return '<span class="can-sv"><span class="muted">' + esc(s.name) + '</span><input class="can-svin" data-o="' + pos.join(',') + '" data-z="' + s.bitLen + '" data-signed="' + (s.signed ? 1 : 0) + '" data-scale="' + (s.scale || 1) + '" data-off="' + (s.offset || 0) + '" value="' + phys + '"></span>';
+  }).join('');
+}
+function canEncode(panel) {
+  const sigs = msgSigCache[panel.dataset.mname] || [];
+  const bytes = new Array(64).fill(0);
+  for (const inp of panel.querySelectorAll('.can-svin')) {
+    const pos = inp.dataset.o.split(',').map(Number);
+    const scale = parseFloat(inp.dataset.scale) || 1, off = parseFloat(inp.dataset.off) || 0;
+    let raw = Math.round((parseFloat(inp.value) || 0 - off) / scale);
+    raw = raw >>> 0;
+    for (let i = 0; i < pos.length; i++) {
+      const p = pos[i]; if (p >= bytes.length * 8) break;
+      if ((raw >>> i) & 1) bytes[p >> 3] |= (1 << (p & 7)); else bytes[p >> 3] &= ~(1 << (p & 7));
+    }
+  }
+  const used = Math.max(8, ...sigs.map(s => Math.max(...signalBitPositions(s))) + 1);
+  const nbytes = Math.min(64, Math.ceil(used / 8));
+  panel.querySelector('.can-pay').value = bytes.slice(0, nbytes).map(b => b.toString(16).padStart(2, '0')).join(' ').toUpperCase();
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.can-dec'); const n = e.target.closest('.can-enc');
+  if (d) { const p = d.closest('.can-codec'); if (p) canDecode(p); }
+  if (n) { const p = n.closest('.can-codec'); if (p) canEncode(p); }
 });
 document.getElementById('openRawBtn').addEventListener('click', () => { if (vscode) vscode.postMessage({ type: 'openRaw' }); });
 searchEl.addEventListener('input', render);
