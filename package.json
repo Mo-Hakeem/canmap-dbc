@@ -2,7 +2,7 @@
   "name": "canmap-dbc",
   "displayName": "CanMap — CAN DBC Syntax & Analyzer",
   "description": "Syntax highlighting, outline symbols, hover docs, bit-layout visualizer, and C header/CSV export for CAN DBC (.dbc) files.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "MohamedHakeem",
   "license": "MIT",
   "icon": "icon.png",
