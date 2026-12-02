@@ -76,6 +76,9 @@ export function getDbcWebviewContent(parsed: ParsedDbc, fileName: string): strin
     font-size: 11px; opacity: 0; pointer-events: none; transition: opacity 0.15s;
   }
   #toast.show { opacity: 1; }
+  .warn-banner { background: rgba(216, 160, 40, 0.12); border: 1px solid rgba(216, 160, 40, 0.45); border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; }
+  .warn-banner ul { margin: 6px 0 0; padding-left: 18px; }
+  .warn-banner li { margin: 2px 0; }
 </style>
 </head>
 <body>
@@ -281,13 +284,24 @@ function generateCHeader() {
   return lines.join('\\n');
 }
 
+function diagBanner() {
+  const d = DATA.diagnostics || [];
+  if (!d.length) return '';
+  return '<div class="warn-banner"><strong>' + d.length + ' DBC diagnostic(s)</strong><ul>' +
+    d.slice(0, 50).map(x => '<li>' + esc(x) + '</li>').join('') +
+    (d.length > 50 ? '<li class="muted">... ' + (d.length - 50) + ' more</li>' : '') +
+    '</ul></div>';
+}
+
 function render() {
   titleEl.textContent = DATA.fileName;
   renderTabs();
   const q = searchEl.value.trim().toLowerCase();
-  if (activeTab === 'messages') contentEl.innerHTML = renderMessages(q);
-  else if (activeTab === 'signals') contentEl.innerHTML = renderSignals(q);
-  else contentEl.innerHTML = renderEcus(q);
+  let html;
+  if (activeTab === 'messages') html = renderMessages(q);
+  else if (activeTab === 'signals') html = renderSignals(q);
+  else html = renderEcus(q);
+  contentEl.innerHTML = diagBanner() + html;
 }
 
 tabsEl.addEventListener('click', (e) => {

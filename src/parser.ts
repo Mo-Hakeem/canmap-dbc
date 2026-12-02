@@ -30,6 +30,7 @@ export interface ParsedDbc {
   version?: string;
   ecus: string[];
   messages: DbcMessage[];
+  diagnostics?: string[];
 }
 
 function parseFloatOrZero(s: string): number {
@@ -142,5 +143,31 @@ export function parseDbc(text: string): ParsedDbc {
     if (sig) sig.comment = unescapeDbc(cm[3]);
   }
 
-  return { version, ecus, messages };
+  const diagnostics: string[] = [];
+  const ecuSet = new Set(ecus);
+  const seenMsg = new Map<string, string>();
+  for (const m of messages) {
+    const key = (m.isExtended ? 'x' : 's') + ':' + m.id;
+    const prev = seenMsg.get(key);
+    if (prev !== undefined) {
+      diagnostics.push('Duplicate message ID 0x' + m.id.toString(16).toUpperCase() + ' (' + m.name + ' duplicates ' + prev + ')');
+    } else {
+      seenMsg.set(key, m.name);
+    }
+    if (ecus.length && !ecuSet.has(m.transmitter)) {
+      diagnostics.push('Message ' + m.name + ': unknown transmitter "' + m.transmitter + '"');
+    }
+    const sigNames = new Set<string>();
+    for (const s of m.signals) {
+      if (sigNames.has(s.name)) diagnostics.push('Message ' + m.name + ': duplicate signal "' + s.name + '"');
+      sigNames.add(s.name);
+      if (s.bitLen <= 0 || s.bitLen > 64) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': invalid bit length ' + s.bitLen);
+      if (s.startBit >= m.dlc * 8) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': start bit ' + s.startBit + ' exceeds DLC ' + m.dlc);
+      for (const r of s.receivers) {
+        if (ecus.length && !ecuSet.has(r)) diagnostics.push('Message ' + m.name + ' signal ' + s.name + ': unknown receiver "' + r + '"');
+      }
+    }
+  }
+
+  return { version, ecus, messages, diagnostics };
 }
