@@ -9,7 +9,7 @@ class DbcSymbolProvider implements vscode.DocumentSymbolProvider {
     let curMsg: vscode.DocumentSymbol | null = null;
     for (let i = 0; i < document.lineCount; i++) {
       const line = document.lineAt(i).text;
-      const bo = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)/.exec(line);
+      const bo = /^BO_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)/.exec(line);
       if (bo) {
         const r = document.lineAt(i).range;
         const rawId = parseInt(bo[1], 10);
@@ -35,9 +35,8 @@ class DbcHoverProvider implements vscode.HoverProvider {
     const line = document.lineAt(position.line).text;
     const trimmed = line.trim();
     const md = new vscode.MarkdownString();
-    md.isTrusted = true;
 
-    const bo = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
+    const bo = /^BO_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
     if (bo) {
       const rawId = parseInt(bo[1], 10);
       const isExt = (rawId & 0x80000000) !== 0;
@@ -53,7 +52,7 @@ class DbcHoverProvider implements vscode.HoverProvider {
       let msgIdHex = '';
       for (let i = position.line; i >= 0; i--) {
         const l = document.lineAt(i).text.trim();
-        const m = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:/.exec(l);
+        const m = /^BO_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:/.exec(l);
         if (m) {
           const rawId = parseInt(m[1], 10);
           const isExt = (rawId & 0x80000000) !== 0;
@@ -74,7 +73,7 @@ class DbcHoverProvider implements vscode.HoverProvider {
       return new vscode.Hover(md);
     }
 
-    const val = /^VAL_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
+    const val = /^VAL_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
     if (val) {
       const entries: string[] = [];
       const re = /(-?\d+)\s+"((?:[^"\\]|\\.)*)"/g;
@@ -86,7 +85,7 @@ class DbcHoverProvider implements vscode.HoverProvider {
       return new vscode.Hover(md);
     }
 
-    const cm = /^CM_\s+(BO_|SG_)\s+(\d+)(?:\s+([A-Za-z_][A-Za-z0-9_]*))?\s+"((?:[^"\\]|\\.)*)"/.exec(trimmed);
+    const cm = /^CM_\s+(BO_|SG_)\s+(-?\d+)(?:\s+([A-Za-z_][A-Za-z0-9_]*))?\s+"((?:[^"\\]|\\.)*)"/.exec(trimmed);
     if (cm) {
       const kind = cm[1] === 'BO_' ? 'Message' : 'Signal';
       const name = cm[3] ? `\`${cm[3]}\`` : `id ${cm[2]}`;

@@ -77,7 +77,7 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const boM = /^BO_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
+    const boM = /^BO_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s+(\S+)/.exec(trimmed);
     if (boM) {
       const rawId = parseInt(boM[1], 10);
       const isExtended = (rawId & 0x80000000) !== 0;
@@ -114,7 +114,7 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const sigValM = /^SIG_VALTYPE_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s*;/.exec(trimmed);
+    const sigValM = /^SIG_VALTYPE_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\d+)\s*;/.exec(trimmed);
     if (sigValM) {
       const msg = msgMap.get(parseInt(sigValM[1], 10));
       const sig = msg?.signals.find((s) => s.name === sigValM[2]);
@@ -125,20 +125,20 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const baCycleM = /^BA_\s+"GenMsgCycleTime"\s+BO_\s+(\d+)\s+(\d+)\s*;/.exec(trimmed);
+    const baCycleM = /^BA_\s+"GenMsgCycleTime"\s+BO_\s+(-?\d+)\s+(\d+)\s*;/.exec(trimmed);
     if (baCycleM) {
       const msg = msgMap.get(parseInt(baCycleM[1], 10));
       if (msg) msg.cycleTimeMs = parseInt(baCycleM[2], 10);
       continue;
     }
-    const baSendM = /^BA_\s+"GenMsgSendType"\s+BO_\s+(\d+)\s+"([^"]*)"\s*;/.exec(trimmed);
+    const baSendM = /^BA_\s+"GenMsgSendType"\s+BO_\s+(-?\d+)\s+"([^"]*)"\s*;/.exec(trimmed);
     if (baSendM) {
       const msg = msgMap.get(parseInt(baSendM[1], 10));
       if (msg) msg.sendType = baSendM[2];
       continue;
     }
 
-    const baGenM = /^BA_\s+"([^"]+)"\s+BO_\s+(\d+)\s+(.+?)\s*;/.exec(trimmed);
+    const baGenM = /^BA_\s+"([^"]+)"\s+BO_\s+(-?\d+)\s+(.+?)\s*;/.exec(trimmed);
     if (baGenM) {
       const msg = msgMap.get(parseInt(baGenM[2], 10));
       if (msg) {
@@ -148,7 +148,7 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const sigGrpM = /^SIG_GROUP_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.+?)\s*;/.exec(trimmed);
+    const sigGrpM = /^SIG_GROUP_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.+?)\s*;/.exec(trimmed);
     if (sigGrpM) {
       const msg = msgMap.get(parseInt(sigGrpM[1], 10));
       if (msg) {
@@ -158,7 +158,7 @@ export function parseDbc(text: string): ParsedDbc {
       continue;
     }
 
-    const valM = /^VAL_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
+    const valM = /^VAL_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(.+?)\s*;/.exec(trimmed);
     if (valM) {
       const msg = msgMap.get(parseInt(valM[1], 10));
       const sig = msg?.signals.find((s) => s.name === valM[2]);
@@ -179,14 +179,14 @@ export function parseDbc(text: string): ParsedDbc {
   const unescapeDbc = (s: string): string =>
     s.replace(/\\(["\\])/g, '$1').replace(/\\n/g, '\n').replace(/\\r/g, '\r');
 
-  const cmBoRe = /CM_\s+BO_\s+(\d+)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
+  const cmBoRe = /CM_\s+BO_\s+(-?\d+)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
   let cmM: RegExpExecArray | null;
   while ((cmM = cmBoRe.exec(text)) !== null) {
     const msg = msgMap.get(parseInt(cmM[1], 10));
     if (msg) msg.comment = unescapeDbc(cmM[2]);
   }
 
-  const cmSgRe = /CM_\s+SG_\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
+  const cmSgRe = /CM_\s+SG_\s+(-?\d+)\s+([A-Za-z_][A-Za-z0-9_]*)\s+"((?:[^"\\]|\\.)*)"\s*;/g;
   while ((cmM = cmSgRe.exec(text)) !== null) {
     const cm = cmM;
     const msg = msgMap.get(parseInt(cm[1], 10));

@@ -124,11 +124,13 @@ function signalBitPositions(s) {
   if (s.endian === 'Intel') {
     for (let i = 0; i < s.bitLen; i++) bits.push(s.startBit + i);
   } else {
+    // Motorola: startBit is the MSB; walk produces MSB->LSB, reverse so index 0 is LSB
     let bit = s.startBit;
     for (let i = 0; i < s.bitLen; i++) {
       bits.push(bit);
       bit = (bit % 8 === 0) ? bit + 15 : bit - 1;
     }
+    bits.reverse();
   }
   return bits;
 }
@@ -473,9 +475,13 @@ function canDecode(panel) {
     const pos = signalBitPositions(s);
     const raw = canBitsGet(bytes, pos);
     let val = raw;
-    if (s.signed && s.bitLen < 32 && (raw & (1 << (s.bitLen - 1)))) val = raw - (1 << s.bitLen);
-    const phys = val * (s.scale || 1) + (s.offset || 0);
-    return '<span class="can-sv"><span class="muted">' + esc(s.name) + '</span><input class="can-svin" data-o="' + pos.join(',') + '" data-z="' + s.bitLen + '" data-signed="' + (s.signed ? 1 : 0) + '" data-scale="' + (s.scale || 1) + '" data-off="' + (s.offset || 0) + '" value="' + phys + '"></span>';
+    if (s.signed) {
+      const signBit = s.bitLen >= 31 ? (raw >>> 31) & 1 : (raw & (1 << (s.bitLen - 1))) !== 0 ? 1 : 0;
+      if (signBit) val = raw - Math.pow(2, s.bitLen);
+    }
+    const scale = s.scale === 0 ? 0 : (s.scale || 1);
+    const phys = val * scale + (s.offset || 0);
+    return '<span class="can-sv"><span class="muted">' + esc(s.name) + '</span><input class="can-svin" data-o="' + pos.join(',') + '" data-z="' + s.bitLen + '" data-signed="' + (s.signed ? 1 : 0) + '" data-scale="' + scale + '" data-off="' + (s.offset || 0) + '" value="' + phys + '"></span>';
   }).join('');
 }
 function canEncode(panel) {
@@ -483,16 +489,20 @@ function canEncode(panel) {
   const bytes = new Array(64).fill(0);
   for (const inp of panel.querySelectorAll('.can-svin')) {
     const pos = inp.dataset.o.split(',').map(Number);
-    const scale = parseFloat(inp.dataset.scale) || 1, off = parseFloat(inp.dataset.off) || 0;
-    let raw = Math.round((parseFloat(inp.value) || 0 - off) / scale);
+    const scale = parseFloat(inp.dataset.scale);
+    const sc = Number.isFinite(scale) && scale !== 0 ? scale : 1;
+    const off = parseFloat(inp.dataset.off) || 0;
+    const physVal = parseFloat(inp.value);
+    let raw = Math.round(((Number.isFinite(physVal) ? physVal : 0) - off) / sc);
     raw = raw >>> 0;
     for (let i = 0; i < pos.length; i++) {
       const p = pos[i]; if (p >= bytes.length * 8) break;
       if ((raw >>> i) & 1) bytes[p >> 3] |= (1 << (p & 7)); else bytes[p >> 3] &= ~(1 << (p & 7));
     }
   }
-  const used = Math.max(8, ...sigs.map(s => Math.max(...signalBitPositions(s))) + 1);
-  const nbytes = Math.min(64, Math.ceil(used / 8));
+  let used = 0;
+  for (const s of sigs) for (const p of signalBitPositions(s)) if (p + 1 > used) used = p + 1;
+  const nbytes = Math.min(64, Math.max(1, Math.ceil(used / 8)));
   panel.querySelector('.can-pay').value = bytes.slice(0, nbytes).map(b => b.toString(16).padStart(2, '0')).join(' ').toUpperCase();
 }
 document.addEventListener('click', (e) => {
